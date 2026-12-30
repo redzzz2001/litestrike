@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-num" content="54"><meta name="strike-versao" content="20261230154710"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-num" content="55"><meta name="strike-versao" content="20261230155122"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
 (async function setupLiteManifest(){
  const url=new URL("./lite-strick.webmanifest?v=3",location.href);
  const link=document.createElement("link");
@@ -632,7 +632,7 @@ body.edita-hud>:not(#gpu-canvas):not(#mobile-hud){visibility:hidden!important}
 #sala-copia,.ps-cod button{font:700 15px ui-monospace,monospace;letter-spacing:2px;background:#1a2532;border:1px solid #f0b84a;color:#f7d48b;padding:4px 10px;cursor:pointer}
 .sala-j{display:flex;align-items:center;gap:8px}.sala-j i{width:8px;height:8px;border-radius:50%;background:#5b6b7c}.sala-j i.on{background:#4ade80}
 .sala-cfg{display:grid;gap:6px;border-top:1px solid #ffffff1f;padding-top:8px}.sala-cfg label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b9c7d5}.sala-cfg select{width:150px;background:#1a2532;color:#eef3f8;border:1px solid #ffffff2e;padding:4px 6px;font-size:12px}.sala-cfg select:disabled{opacity:.75}
-.sala-pe{display:flex;gap:6px;flex-wrap:wrap}.sala-pe .btn{flex:1}.sala-esp{padding:8px;text-align:center;color:#b9c7d5;background:#1a2532}
+#sala-voz{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;background:#1a2532;border:1px solid #ffffff2e;color:#eef3f8;font:600 12px system-ui,sans-serif;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}#sala-voz.fala{background:#1c7a43;border-color:#8df0ae}.sala-j i.voz{box-shadow:0 0 0 4px #4ade8055,0 0 10px #4ade80}#voz-selo{position:fixed;left:18px;bottom:20px;z-index:9800;display:flex;flex-direction:column;gap:6px;pointer-events:none}#voz-selo div{background:#0f1620f0;border-left:3px solid;padding:7px 13px;font:700 13px system-ui,sans-serif}.sala-pe{display:flex;gap:6px;flex-wrap:wrap}.sala-pe .btn{flex:1}.sala-esp{padding:8px;text-align:center;color:#b9c7d5;background:#1a2532}
 #main-menu.dupla.vivo #cs2-hero-pedestal{translate:-18vh}#sala-ped{display:none;position:absolute;bottom:18px;left:50%;margin-left:10vh}#main-menu.dupla #sala-ped{display:flex}
 #sala-aviso{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#0f1620f2;border:1px solid #ffffff3d;color:#eef3f8;padding:10px 18px;font-size:14px;z-index:9900;opacity:0;pointer-events:none;transition:opacity .2s}#sala-aviso.on{opacity:1}
 #pausa-sala:empty{display:none}#pausa-sala{font-size:12px;display:grid;gap:8px}.ps-cod{display:flex;justify-content:space-between;align-items:center}.ps-am{max-height:180px;overflow:auto;display:grid;gap:6px;color:#b9c7d5}.ps-am>div{display:flex;justify-content:space-between;align-items:center}.ps-am span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5b6b7c;margin-right:8px}.ps-am span.on:before{background:#4ade80}
@@ -706,7 +706,7 @@ html.lite-phone #lite-turn{display:flex;position:fixed;inset:0;z-index:214748364
  }
 })();
 </script>
-</head><body><div id="carrega" role="status" data-total="18130721"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
+</head><body><div id="carrega" role="status" data-total="18135799"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
 /* tela de carregamento: aparece antes de tudo e mede quanto da pagina ja chegou */
 window.CARREGA=(function(){
  var d=document.getElementById("carrega"),bar=d.querySelector("i"),tx=d.querySelector("small"),im=d.querySelector("img"),ic=document.querySelector('link[rel~="icon"]')||document.querySelector('link[rel="apple-touch-icon"]'),tot=+d.dataset.total||1,at=0,vivo=true;
@@ -843,7 +843,7 @@ window.CARREGA=(function(){
   </div>
 
   <button id="btn-reset-save" class="btn btn-sm" style="border-color:#7f1d1d;color:#fca5a5">Resetar Dados Locais</button>
-</div></section><section id="panel-news" class="menu-panel hidden"><div class="st-cab" style="padding:0"><div><h2 class="st-h">Notícias</h2></div></div><div class="st-news"><article class="st-novo"><p id="st-versao" class="st-versao"></p><h3>O que mudou nesta versão</h3><ul><!--NOVIDADES--><li>Online: bots andam com animação, MVP e locutor funcionam para quem entra na sala. Passos mais baixos.</li><li>Botões laterais do mouse (4 e 5) não tiram mais você do jogo ao configurar teclas.</li><li>Voz com o time: segure K para falar com o amigo que joga com você na sala online. No celular há um botão de microfone.</li><li>Pool Day agora é só do mata-mata em equipe, sem bombs.</li><li>Ícones das armas já vêm prontos da tela de carregamento.</li><li>Grand Mirage de visual novo e três mapas novos: Factory, Porto e Nevasca.</li><li>Bots escoltam quem leva a bomba, protegem a bomba caída e desarmam em cima de caixas.</li><li>Movimento mais liso em qualquer resolução, inclusive 4:3.</li><!--/NOVIDADES--></ul></article><article class="p"><h3>Dust2 chegou às salas online</h3><img id="st-news-img" alt="Corvo, personagem do Lite Strike"><p>Entre em Jogar, escolha Dust2 e abra Salas online para criar sua partida. Em Treinamento, pratique as rotas com bots sem alterar a patente.</p><button class="btn btn-primary" data-ir="play">Escolher um mapa</button></article><article><h3>Escolha suas teclas</h3><p>Agora dá para trocar cada comando, inclusive para os botões extras do mouse.</p><button class="btn" data-ir="settings">Abrir configurações</button></article><article><h3>Resolução e proporção</h3><p>Jogue em 16:9, 16:10 ou 4:3, com a imagem esticada ou com barras.</p></article><article><h3>Suas preferências ficam salvas</h3><p>Brilho, contraste, qualidade e mira não voltam mais ao padrão quando a página recarrega.</p></article></div></section></main><footer class="statusbar mono"><span id="gpu-status">Initializing WebGPU...</span></footer></div><div id="locker-preview-hud" class="hidden"><div class="row" style="justify-content:space-between;margin-bottom:4px"><strong id="locker-cur-name">AK-47</strong><div class="row" style="gap:6px"><button id="btn-locker-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">🏷️ Oficina</button><button id="btn-locker-inspect" class="btn btn-sm">Inspect (F)</button></div></div><div id="locker-cur-skin" style="color:var(--gold);font-size:12px;margin-bottom:4px">Asiimov Cyber</div><div id="locker-stats" class="mono" style="font-size:10px;color:var(--tx2)"></div><div class="row" style="gap:5px;margin-top:8px" id="locker-view-modes"><button class="btn btn-sm active" data-lvm="weapon" style="flex:1;font-size:10.5px;padding:4px 6px">🔫 Só Arma</button><button class="btn btn-sm" data-lvm="hands" style="flex:1;font-size:10.5px;padding:4px 6px">🧤 Com Mãos</button><button class="btn btn-sm" data-lvm="fps" style="flex:1;font-size:10.5px;padding:4px 6px">👁️ 1ª Pessoa</button></div><div id="locker-view-hint" style="font-size:10px;color:var(--tx2);margin-top:5px">Arraste o fundo para girar · [F] Inspecionar</div></div><div id="case-open-overlay" class="hidden"><div style="text-align:center"><div id="co-title" style="font-size:26px;font-weight:900;letter-spacing:.05em;color:#fff">Caixa do CS2</div><div id="co-sub" style="font-size:13px;color:#cbd5e1;margin-top:2px">Girando recipiente... boa sorte!</div></div><div id="co-case-art"></div><div class="case-roulette-wrap"><div class="case-roulette-line"></div><div id="co-track" class="case-roulette-track"></div></div><div id="co-win-box" class="case-win-box hidden"><div id="co-win-rar" class="mono" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">COVERT</div><img id="co-win-img" style="width:260px;height:130px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.75))"><div id="co-win-name" style="font-size:20px;font-weight:900;color:#fff">AK-47 | Asiimov</div><div id="co-win-note" class="mono" style="font-size:11px;color:#4ade80">Adicionada ao seu Inventário!</div><div style="display:flex;gap:10px;margin-top:6px"><button id="btn-co-equip" class="btn btn-primary">EQUIPAR AGORA</button><button id="btn-co-3d" class="btn">INSPECIONAR 3D</button><button id="btn-co-again" class="btn" style="border-color:#4ade80;color:#4ade80">ABRIR OUTRA</button><button id="btn-co-close" class="btn">FECHAR</button></div></div><button id="btn-co-abort" class="btn btn-sm">Cancelar / Fechar</button></div><div id="premier-veto-overlay" class="hidden"><div class="veto-box"><div class="veto-head"><div><div class="veto-title">PREMIER 5v5 · PICK &amp; BAN DE MAPAS</div><div id="veto-sub" style="font-size:12px;color:#9ca3af;margin-top:2px">Sua vez: clique em 1 mapa para BANIR</div></div><div class="veto-stakes"><span id="veto-win-pts" style="color:#4ade80">+320</span><span style="color:#6b7280">/</span><span id="veto-loss-pts" style="color:#f87171">-160</span></div></div><div id="veto-maps" class="veto-maps"></div><div id="veto-side-wrap" class="hidden" style="text-align:center"><div style="font-size:12px;color:#d1d5db;margin-bottom:8px;font-weight:600">Mapa selecionado! Escolha o lado inicial:</div><div class="veto-side-row"><button id="veto-side-ct" class="btn" style="border-color:#5da9e9;color:#5da9e9;min-width:160px">COUNTER-TERRORISTS (CT)</button><button id="veto-side-t" class="btn" style="border-color:#e8a838;color:#e8a838;min-width:160px">TERRORISTS (TR)</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262a34;padding-top:10px"><span id="veto-log" class="mono" style="font-size:11px;color:#9ca3af">MR12 · Primeiro a 13 rounds · Overtime em 12×12</span><button id="veto-cancel" class="btn btn-sm">Cancelar</button></div></div></div><div id="team-select" class="hidden"><div class="ts-top"><div id="ts-timer" class="ts-timer mono">10s</div></div><div class="ts-split"><div id="ts-pick-t" class="ts-side ts-side-t"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg></div><div class="ts-title">TERRORISTS</div><div id="ts-count-t" class="ts-sub mono">0 Players · 4 Bots</div><div id="ts-roster-t" class="ts-roster mono"></div><div class="ts-cta">JOIN TERRORISTS [1]</div></div><div id="ts-pick-ct" class="ts-side ts-side-ct"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"/></svg></div><div class="ts-title">COUNTER-TERRORISTS</div><div id="ts-count-ct" class="ts-sub mono">0 Players · 5 Bots</div><div id="ts-roster-ct" class="ts-roster mono"></div><div class="ts-cta">JOIN COUNTER-TERRORISTS [2]</div></div></div><div class="ts-foot"><span id="ts-map-label" class="mono" style="color:var(--tx2)">MIRAGE SECTOR · 5V5 COMPETITIVE</span><div class="row"><button id="ts-cancel" class="btn btn-sm">Back to Menu</button><button id="ts-auto" class="btn btn-sm btn-primary">Auto Select</button></div></div></div><div id="buy-overlay" class="hidden"><div class="buy-panel"><div class="buy-head"><div class="mono" style="font-size:18px;font-weight:800;color:var(--gold)" id="buy-cash">$800</div><div class="mono" style="font-size:12px;color:#d1d5db">BUY TIME REMAINING <strong id="buy-timer-val" style="color:#fff">00:20</strong></div><button id="btn-close-buy" class="btn btn-sm">[ESC / B] Back</button></div><div id="buy-grid"></div><div class="buy-foot mono"><span>Click to buy · Right-click or [DEL] to refund</span><div class="row" style="gap:6px"><button id="btn-refund" class="btn btn-sm">[DEL] Refund</button><button id="btn-autobuy" class="btn btn-sm">[F3] Auto Buy</button></div></div></div></div><div id="devmode-panel" class="hidden">
+</div></section><section id="panel-news" class="menu-panel hidden"><div class="st-cab" style="padding:0"><div><h2 class="st-h">Notícias</h2></div></div><div class="st-news"><article class="st-novo"><p id="st-versao" class="st-versao"></p><h3>O que mudou nesta versão</h3><ul><!--NOVIDADES--><li>Voz também no menu: na sala com amigos, segure K ou o botão do microfone. A conversa continua quando a partida começa.</li><li>Online: bots andam com animação, MVP e locutor funcionam para quem entra na sala. Passos mais baixos.</li><li>Botões laterais do mouse (4 e 5) não tiram mais você do jogo ao configurar teclas.</li><li>Voz com o time: segure K para falar com o amigo que joga com você na sala online. No celular há um botão de microfone.</li><li>Pool Day agora é só do mata-mata em equipe, sem bombs.</li><li>Ícones das armas já vêm prontos da tela de carregamento.</li><li>Grand Mirage de visual novo e três mapas novos: Factory, Porto e Nevasca.</li><li>Bots escoltam quem leva a bomba, protegem a bomba caída e desarmam em cima de caixas.</li><li>Movimento mais liso em qualquer resolução, inclusive 4:3.</li><!--/NOVIDADES--></ul></article><article class="p"><h3>Dust2 chegou às salas online</h3><img id="st-news-img" alt="Corvo, personagem do Lite Strike"><p>Entre em Jogar, escolha Dust2 e abra Salas online para criar sua partida. Em Treinamento, pratique as rotas com bots sem alterar a patente.</p><button class="btn btn-primary" data-ir="play">Escolher um mapa</button></article><article><h3>Escolha suas teclas</h3><p>Agora dá para trocar cada comando, inclusive para os botões extras do mouse.</p><button class="btn" data-ir="settings">Abrir configurações</button></article><article><h3>Resolução e proporção</h3><p>Jogue em 16:9, 16:10 ou 4:3, com a imagem esticada ou com barras.</p></article><article><h3>Suas preferências ficam salvas</h3><p>Brilho, contraste, qualidade e mira não voltam mais ao padrão quando a página recarrega.</p></article></div></section></main><footer class="statusbar mono"><span id="gpu-status">Initializing WebGPU...</span></footer></div><div id="locker-preview-hud" class="hidden"><div class="row" style="justify-content:space-between;margin-bottom:4px"><strong id="locker-cur-name">AK-47</strong><div class="row" style="gap:6px"><button id="btn-locker-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">🏷️ Oficina</button><button id="btn-locker-inspect" class="btn btn-sm">Inspect (F)</button></div></div><div id="locker-cur-skin" style="color:var(--gold);font-size:12px;margin-bottom:4px">Asiimov Cyber</div><div id="locker-stats" class="mono" style="font-size:10px;color:var(--tx2)"></div><div class="row" style="gap:5px;margin-top:8px" id="locker-view-modes"><button class="btn btn-sm active" data-lvm="weapon" style="flex:1;font-size:10.5px;padding:4px 6px">🔫 Só Arma</button><button class="btn btn-sm" data-lvm="hands" style="flex:1;font-size:10.5px;padding:4px 6px">🧤 Com Mãos</button><button class="btn btn-sm" data-lvm="fps" style="flex:1;font-size:10.5px;padding:4px 6px">👁️ 1ª Pessoa</button></div><div id="locker-view-hint" style="font-size:10px;color:var(--tx2);margin-top:5px">Arraste o fundo para girar · [F] Inspecionar</div></div><div id="case-open-overlay" class="hidden"><div style="text-align:center"><div id="co-title" style="font-size:26px;font-weight:900;letter-spacing:.05em;color:#fff">Caixa do CS2</div><div id="co-sub" style="font-size:13px;color:#cbd5e1;margin-top:2px">Girando recipiente... boa sorte!</div></div><div id="co-case-art"></div><div class="case-roulette-wrap"><div class="case-roulette-line"></div><div id="co-track" class="case-roulette-track"></div></div><div id="co-win-box" class="case-win-box hidden"><div id="co-win-rar" class="mono" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">COVERT</div><img id="co-win-img" style="width:260px;height:130px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.75))"><div id="co-win-name" style="font-size:20px;font-weight:900;color:#fff">AK-47 | Asiimov</div><div id="co-win-note" class="mono" style="font-size:11px;color:#4ade80">Adicionada ao seu Inventário!</div><div style="display:flex;gap:10px;margin-top:6px"><button id="btn-co-equip" class="btn btn-primary">EQUIPAR AGORA</button><button id="btn-co-3d" class="btn">INSPECIONAR 3D</button><button id="btn-co-again" class="btn" style="border-color:#4ade80;color:#4ade80">ABRIR OUTRA</button><button id="btn-co-close" class="btn">FECHAR</button></div></div><button id="btn-co-abort" class="btn btn-sm">Cancelar / Fechar</button></div><div id="premier-veto-overlay" class="hidden"><div class="veto-box"><div class="veto-head"><div><div class="veto-title">PREMIER 5v5 · PICK &amp; BAN DE MAPAS</div><div id="veto-sub" style="font-size:12px;color:#9ca3af;margin-top:2px">Sua vez: clique em 1 mapa para BANIR</div></div><div class="veto-stakes"><span id="veto-win-pts" style="color:#4ade80">+320</span><span style="color:#6b7280">/</span><span id="veto-loss-pts" style="color:#f87171">-160</span></div></div><div id="veto-maps" class="veto-maps"></div><div id="veto-side-wrap" class="hidden" style="text-align:center"><div style="font-size:12px;color:#d1d5db;margin-bottom:8px;font-weight:600">Mapa selecionado! Escolha o lado inicial:</div><div class="veto-side-row"><button id="veto-side-ct" class="btn" style="border-color:#5da9e9;color:#5da9e9;min-width:160px">COUNTER-TERRORISTS (CT)</button><button id="veto-side-t" class="btn" style="border-color:#e8a838;color:#e8a838;min-width:160px">TERRORISTS (TR)</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262a34;padding-top:10px"><span id="veto-log" class="mono" style="font-size:11px;color:#9ca3af">MR12 · Primeiro a 13 rounds · Overtime em 12×12</span><button id="veto-cancel" class="btn btn-sm">Cancelar</button></div></div></div><div id="team-select" class="hidden"><div class="ts-top"><div id="ts-timer" class="ts-timer mono">10s</div></div><div class="ts-split"><div id="ts-pick-t" class="ts-side ts-side-t"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg></div><div class="ts-title">TERRORISTS</div><div id="ts-count-t" class="ts-sub mono">0 Players · 4 Bots</div><div id="ts-roster-t" class="ts-roster mono"></div><div class="ts-cta">JOIN TERRORISTS [1]</div></div><div id="ts-pick-ct" class="ts-side ts-side-ct"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"/></svg></div><div class="ts-title">COUNTER-TERRORISTS</div><div id="ts-count-ct" class="ts-sub mono">0 Players · 5 Bots</div><div id="ts-roster-ct" class="ts-roster mono"></div><div class="ts-cta">JOIN COUNTER-TERRORISTS [2]</div></div></div><div class="ts-foot"><span id="ts-map-label" class="mono" style="color:var(--tx2)">MIRAGE SECTOR · 5V5 COMPETITIVE</span><div class="row"><button id="ts-cancel" class="btn btn-sm">Back to Menu</button><button id="ts-auto" class="btn btn-sm btn-primary">Auto Select</button></div></div></div><div id="buy-overlay" class="hidden"><div class="buy-panel"><div class="buy-head"><div class="mono" style="font-size:18px;font-weight:800;color:var(--gold)" id="buy-cash">$800</div><div class="mono" style="font-size:12px;color:#d1d5db">BUY TIME REMAINING <strong id="buy-timer-val" style="color:#fff">00:20</strong></div><button id="btn-close-buy" class="btn btn-sm">[ESC / B] Back</button></div><div id="buy-grid"></div><div class="buy-foot mono"><span>Click to buy · Right-click or [DEL] to refund</span><div class="row" style="gap:6px"><button id="btn-refund" class="btn btn-sm">[DEL] Refund</button><button id="btn-autobuy" class="btn btn-sm">[F3] Auto Buy</button></div></div></div></div><div id="devmode-panel" class="hidden">
   <div class="dm-h"><span>DEVMODE // DEBUG</span><button id="dm-close" class="btn btn-sm" style="padding:1px 6px;font-size:10px">✕</button></div>
   <div class="dm-sec">Visuals (ESP)</div>
   <div class="dm-row"><label><input id="dm-esp" type="checkbox"><span>ESP Boxes + HP + Dist</span></label></div>
@@ -1015,7 +1015,16 @@ const cfg = (k) => { const v = window.__cfgS && window.__cfgS[k]; return v === u
 const VOZ = {
   pc: null, id: "", mic: null, tr: null, som: null, botao: !1, alterna: !1, aviso: "", avisoT: 0, fila: [], prox: 0, ruim: 0, pedindo: !1, negado: !1, nivel: 0,
   /* so vale com outra pessoa, no mesmo time */
-  colega(a) { const q = a.players[1]; return a.inMatch && a.net && "offline" !== a.net.role && a.net.connected && q && q.active && q.isRemote && q.team === a.players[0].team ? q : null; },
+  colega(a) {
+    if (a.inMatch) { const q = a.players[1]; return a.net && "offline" !== a.net.role && a.net.connected && q && q.active && q.isRemote && q.team === a.players[0].team ? q : null; }
+    const S = window.__SALA__; return (S && S.outro()) || null;
+  },
+  /* por onde vao os recados de conexao. O dono da sala do menu tambem e o dono da partida, entao o canal continua o mesmo */
+  meio(a) {
+    if (a.inMatch) return a.net && "offline" !== a.net.role ? a.net : null;
+    const S = window.__SALA__; return S && S.cod ? S.meioVoz : null;
+  },
+  emSala() { const S = window.__SALA__; return !!(S && S.cod); },
   ligada() { return !!(this.pc && "connected" === this.pc.connectionState); },
   manda(net, m) { try { net._sendJSON({ t: "voz", ...m }); } catch (e) {} },
   fecha() {
@@ -1041,6 +1050,7 @@ const VOZ = {
     return pc;
   },
   async oferece(net) {
+    this.ofT = performance.now();
     try {
       const pc = this.cria(net), id = (this.id = Math.random().toString(36).slice(2, 9));
       this.tr = pc.addTransceiver("audio", { direction: "sendrecv" });
@@ -1052,7 +1062,7 @@ const VOZ = {
   async recebe(net, m) {
     if ("undefined" == typeof RTCPeerConnection || !cfg("vozLig")) return;
     try {
-      if ("quero" === m.k) { "host" === net.role && !this.ligada() && (this.prox = 0, this.fecha()); return; }
+      if ("quero" === m.k) { "host" === net.role && performance.now() - (this.ofT || -9e9) > 4000 && ((this.prox = 0), this.fecha()); return; }
       if ("oferta" === m.k && "client" === net.role && "string" == typeof m.sdp && m.sdp.length < 2e4) {
         if (this._of === m.id) return; // o mesmo recado pode chegar por dois caminhos
         this._of = m.id;
@@ -1085,9 +1095,9 @@ const VOZ = {
   },
   /* chamado a cada quadro */
   quadro(a) {
-    const ag = performance.now(), net = a.net, on = cfg("vozLig") && "undefined" != typeof RTCPeerConnection, q = on ? this.colega(a) : null, quer = on && a.inMatch && (cfg("vozAberta") ? !!q && !this.alterna : !!(a.keys.KeyK || this.botao));
-    if (!on || !net || "offline" === net.role) { this.pc && this.fecha(); this.mic && this.soltaMic(); }
-    if (q && ag > this.prox) {
+    const ag = performance.now(), net = this.meio(a), on = cfg("vozLig") && "undefined" != typeof RTCPeerConnection, q = on ? this.colega(a) : null, quer = on && (a.inMatch || !!q) && (cfg("vozAberta") ? !!q && !this.alterna : !!(a.keys.KeyK || this.botao));
+    if (!on || (!net && !this.emSala())) { this.pc && this.fecha(); this.mic && this.soltaMic(); }
+    if (q && net && ag > this.prox) {
       this.prox = ag + 2500;
       const st = this.pc ? this.pc.connectionState : "";
       this.ruim = this.pc && "connected" !== st ? this.ruim + 1 : 0;
@@ -1109,13 +1119,32 @@ const VOZ = {
     let n = 0;
     if (q && this.tr && this.ligada()) try { const s = this.tr.receiver.getSynchronizationSources()[0]; s && ag - s.timestamp < 400 && (n = s.audioLevel || 0); } catch (e) {}
     this.nivel = Math.max(n, this.nivel * 0.93);
+    this.menu(a);
     if (this.bt) { const k = (q ? "" : "some") + (this.falando ? "fala" : ""); this._bk !== k && ((this._bk = k), this.bt.classList.toggle("some", !q), this.bt.classList.toggle("fala", !!this.falando)); }
   },
-  desenha(g, a, x, y) {
+  linhas(a) {
     const q = this.colega(a), L = [];
     this.falando && L.push([this.ligada() ? "Você está falando" : "Conectando a voz...", "#8df0ae"]);
     q && this.nivel > 0.012 && L.push([q.name, "#adddff"]);
     performance.now() < this.avisoT && L.push([this.aviso, "#ffd587"]);
+    return L;
+  },
+  /* no menu quem mostra e a pagina: selo no canto, bolinha de quem fala e o botao da sala */
+  menu(a) {
+    const L = a.inMatch ? [] : this.linhas(a), k = L.join("|");
+    if (k !== this._mk) {
+      this._mk = k;
+      let d = document.getElementById("voz-selo"); if (!d) { d = document.createElement("div"); d.id = "voz-selo"; document.body.append(d); }
+      d.replaceChildren(...L.map(([t, c]) => { const x = document.createElement("div"); x.textContent = t; x.style.borderColor = c; x.style.color = c; return x; }));
+    }
+    if (a.inMatch) return;
+    const b = document.getElementById("sala-voz"); if (!b) return;
+    const ab = cfg("vozAberta"), tx = !cfg("vozLig") ? "Voz desligada nas configurações" : ab ? (this.alterna ? "Microfone mudo · clique para abrir" : "Microfone aberto · clique para calar") : this.falando ? "Falando..." : "Segure para falar" + (NO_TOQUE ? "" : " (" + (window.__TECLA__ ? window.__TECLA__("KeyK") : "K") + ")");
+    b.lastChild.textContent !== tx && (b.lastChild.textContent = tx); b.classList.toggle("fala", !!this.falando);
+    const J = document.querySelectorAll("#sala .sala-j i"); J[0] && J[0].classList.toggle("voz", !!this.falando); J[1] && J[1].classList.toggle("voz", this.nivel > 0.012);
+  },
+  desenha(g, a, x, y) {
+    const L = this.linhas(a);
     for (const [tx, cor] of L) {
       g.font = "700 13px sans-serif"; g.textAlign = "left";
       const w = g.measureText(tx).width + 40;
@@ -32999,8 +33028,7 @@ this.peerAvatar="";
     window.__CS2_ADD_CHAT__ && window.__CS2_ADD_CHAT__("SISTEMA", "SYS", `${this.peerName || "Seu amigo"} ${motivo}`, "sys");
   }
   disconnect() {
-    VOZ.fecha();
-    VOZ.soltaMic();
+    VOZ.emSala() || (VOZ.fecha(), VOZ.soltaMic());
     if ("offline" !== this.role && this.roomCode && this.connected) {
       try {
         this._tchau();
@@ -33629,7 +33657,7 @@ this.peerAvatar=safeAvatar(e.avatar);
     } else if ("voz" === e.t) {
       VOZ.recebe(this, e);
     } else if ("bye" === e.t) {
-      VOZ.fecha();
+      VOZ.emSala() || VOZ.fecha();
       this._amigoSaiu("saiu da partida");
     } else if ("ping" === e.t) {
       this._sendJSON({ t: "pong", ts: e.ts }, !0);
@@ -39700,6 +39728,30 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     cod: "", papel: "", dados: {}, visto: {}, seq: 0, ini: null, ultIni: "", viMeu: !1, jog: !1,
     cfg: { mapa: MAPS[t.settings.preferredMap] ? t.settings.preferredMap : MAP_LIST[0].id, modo: "comp", bots: 8, diff: "medium", formato: "juntos", lado: "T" },
     eu() { return "dono" === this.papel ? "dono" : "amigo"; },
+    meioVoz: {
+      get role() { return "dono" === SALA.papel ? "host" : "client"; },
+      _iceCfg: () => s._iceCfg(),
+      _sendJSON(m) {
+        const c = SALA.cod, id = `${s.myId}_${(SALA.vSeq = Math.max(Date.now(), (SALA.vSeq || 0) + 1))}`, cam = `rooms/${c}/live/ev/${id}`;
+        s._fb(cam, "PUT", { from: s.myId, l: [{ ...m, from: s.myId }] }).then(() => setTimeout(() => s._fb(cam, "DELETE"), 9000));
+      },
+    },
+    ouveVoz(cod) {
+      const visto = new Set(), um = (k, ev) => {
+        if (!ev || "object" != typeof ev || ev.from === s.myId || visto.has(k) || !Array.isArray(ev.l)) return;
+        visto.add(k);
+        if (this.cod === cod && !a.inMatch) for (const m of ev.l) m && "voz" === m.t && VOZ.recebe(this.meioVoz, m);
+      };
+      try {
+        const es = (this.esV = new EventSource(`${s._dbUrl}/rooms/${cod}/live/ev.json`));
+        es.addEventListener("put", (ev) => {
+          try {
+            const m = JSON.parse(ev.data), q = String(m.path || "/").split("/").filter(Boolean);
+            if (!q.length) { for (const k of Object.keys(m.data || {}).sort((x, y) => +x.split("_").pop() - +y.split("_").pop())) um(k, m.data[k]); } else 1 === q.length && um(q[0], m.data);
+          } catch (er) {}
+        });
+      } catch (er) {}
+    },
     dele() { return "dono" === this.papel ? "amigo" : "dono"; },
     outro() { const o = this.dados[this.dele()]; return this.cod && o && o.name ? o : null; },
     linha() {
@@ -39763,6 +39815,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
           es.addEventListener("put", f);
           es.addEventListener("patch", f);
         } catch (er) {}
+      this.ouveVoz(cod);
       clearInterval(this.pulso);
       let n = 0;
       this.pulso = setInterval(async () => {
@@ -39798,7 +39851,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
         window.__MENU_HERO__.chegou = r.novo ? r.novo.agora : 0;
         AUDIO.playTone && AUDIO.playTone(620, 930, 0.12, "sine", 0.06);
         avisoSala(`${o.name} entrou na sala`);
-      } else if (!o && antes) avisoSala(`${antes.name} saiu da sala`);
+      } else if (!o && antes) VOZ.fecha(), avisoSala(`${antes.name} saiu da sala`);
       this.muda();
     },
     /* o dono iniciou: o amigo entra na mesma partida */
@@ -39831,8 +39884,8 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     sai(quieto) {
       if (!this.cod) return;
       const c = this.cod;
-      if (this.es) try { this.es.close(); } catch (er) {}
-      this.es = null;
+      for (const x of [this.es, this.esV]) if (x) try { x.close(); } catch (er) {}
+      this.es = this.esV = null;
       clearInterval(this.pulso);
       s._fb("dono" === this.papel ? `rooms/${c}` : `rooms/${c}/live/p/amigo`, "DELETE");
       this.cod = this.papel = ""; this.dados = {}; this.cru = {}; this.ini = null; this.jog = !1;
@@ -39873,9 +39926,13 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
         gente(sanitizeUsername(t.profile.username || "Você") + (dono ? " (dono)" : ""), "on") + (o ? gente(o.name + (dono ? "" : " (dono)"), "on") : gente("Vaga livre", "")) +
         `<div class="sala-cfg">${campo("formato", "Times", { juntos: "Juntos, contra bots", contra: "Um contra o outro" })}${campo("modo", "Modo", modos)}${campo("mapa", "Mapa", Object.fromEntries(mapasDe(c.modo).map((m) => [m.id, m.name])))}${campo("lado", "Lado do dono", { T: "Terrorista", CT: "Contraterrorista" })}${campo("bots", "Bots", Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => [n, n ? n : "Nenhum"])))}${campo("diff", "Dificuldade dos bots", SALA_DIF)}</div>` +
         (dono ? '<button class="btn btn-primary" id="sala-ini">Iniciar partida</button>' : '<div class="sala-esp">Esperando o dono iniciar</div>') +
-        `<div class="sala-pe">${o ? "" : '<button class="btn btn-sm" id="sala-chama">Chamar amigo</button>'}${dono && o ? '<button class="btn btn-sm" id="sala-tira">Remover amigo</button>' : ""}<button class="btn btn-sm" id="sala-sai">Sair da sala</button></div>`;
+        (o ? '<button id="sala-voz"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.800 11a6.200 6.200 0 0 0 12.400 0M12 17.500V21"/></svg><span>Segure para falar</span></button>' : "") + `<div class="sala-pe">${o ? "" : '<button class="btn btn-sm" id="sala-chama">Chamar amigo</button>'}${dono && o ? '<button class="btn btn-sm" id="sala-tira">Remover amigo</button>' : ""}<button class="btn btn-sm" id="sala-sai">Sair da sala</button></div>`;
       e("sala-copia").onclick = () => copiaCodigo(this.cod);
       e("sala-sai").onclick = () => this.sai();
+      if (e("sala-voz")) {
+        e("sala-voz").onpointerdown = (ev) => { ev.preventDefault(); if (cfg("vozAberta")) VOZ.alterna = !VOZ.alterna; else VOZ.botao = !0; };
+        e("sala-voz").oncontextmenu = (ev) => ev.preventDefault();
+      }
       e("sala-chama") && (e("sala-chama").onclick = openFriendsModal);
       e("sala-tira") && (e("sala-tira").onclick = () => s._fb(`rooms/${this.cod}/live/p/amigo`, "DELETE"));
       e("sala-ini") && (e("sala-ini").onclick = () => this.inicia());
@@ -39883,6 +39940,10 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     },
   };
   window.__SALA__ = SALA;
+  // janela sem foco: o microfone de segurar fecha na hora; escondida, a conexao continua cuidada
+  window.addEventListener("blur", () => { VOZ.botao = !1; a.keys.KeyK = !1; if (!cfg("vozAberta") && VOZ.mic) { VOZ.mic.getAudioTracks()[0].enabled = !1; VOZ.falando = !1; } });
+  setInterval(() => document.hidden && VOZ.quadro(a), 1000);
+  for (const k of ["pointerup", "pointercancel"]) window.addEventListener(k, () => a.inMatch || (VOZ.botao = !1));
   window.addEventListener("beforeunload", () => { s._saindo = !0; SALA.sai(); });
   /* ESC na partida: codigo da sala e amigos para chamar */
   const pausaSala = document.createElement("div");
@@ -40295,6 +40356,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     if (ac && ac !== k) Object.defineProperty(ev, "code", { value: ac });
     else if (!ac && b[k] !== undefined) Object.defineProperty(ev, "code", { value: "StLivre" });
   };
+  window.__TECLA__ = (c) => stNome(stAtual(c));
   let stOuvindo = null;
   window.addEventListener("keydown", stTraduz, !0);
   window.addEventListener("keyup", stTraduz, !0);
@@ -40305,7 +40367,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
       if (!m) return;
       ev.button > 2 && ev.preventDefault(); // botoes laterais nao podem voltar a pagina do navegador
       if (stOuvindo) { if ("mousedown" === tp) { ev.preventDefault(); stGrava(m); } return; }
-      const ac = a.inMatch && ST_ALL.find((x) => stAtual(x) === m);
+      const ac = ST_ALL.find((x) => stAtual(x) === m && (a.inMatch || "KeyK" === x));
       if (ac) { ev.preventDefault(); document.body.dispatchEvent(new KeyboardEvent(kt, { code: ac, bubbles: !0, cancelable: !0 })); }
     }, !0);
   const ST_PADRAO = { ...CFG_P, brightness: 1, vibrance: 105, contrast: 100, sunMul: 1, shadows: "med", fogEnabled: !0, aspect: "auto", resolution: "auto", fill: "stretch", invertY: !1, wheelJump: !0, muteBlur: !1, uiScale: 100, fpsCap: "vsync", upscaling: "off", binds: {} };
@@ -40404,7 +40466,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
       { n: "Música do menu", id: "volMusic", r: [0, 150, 5], f: pc, ...S1("volMusic", (v) => { const m = SOM.mus; m && m.v && m.v.gain.setTargetAtTime(0.002 * v, AUDIO.ctx.currentTime, 0.1); }) },
       { n: "Silenciar fora do jogo", d: "Corta o som quando você muda de janela.", id: "muteBlur", b: 1, ...S1("muteBlur") },
     ]], ["Voz com o time", [
-      { n: "Ligar a voz", d: "Conversa por voz com o amigo que está no seu time, nas salas online.", id: "vozLig", b: 1, ...S1("vozLig", (v) => v || (VOZ.fecha(), VOZ.soltaMic())) },
+      { n: "Ligar a voz", d: "Conversa por voz com quem está na sua sala, no menu e na partida (na partida, só do mesmo time).", id: "vozLig", b: 1, ...S1("vozLig", (v) => v || (VOZ.fecha(), VOZ.soltaMic())) },
       { n: "Microfone sempre aberto", d: "Desligado, só transmite enquanto você segura a tecla de falar.", id: "vozAberta", b: 1, ...S1("vozAberta") },
     ]]]],
     jogo: ["Jogo", [
