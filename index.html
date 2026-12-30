@@ -716,6 +716,7 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
         <label style="font-size:11px;color:#94a3b8;font-weight:700">SENHA (8 para nova conta)</label>
         <input id="fb-in-pass" class="fb-in" type="password" maxlength="40" placeholder="••••••••" autocomplete="current-password">
       </div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:0 0 12px;cursor:pointer"><input id="fb-ver" type="checkbox">Mostrar senha</label>
       <button id="fb-btn-submit" class="btn btn-primary" style="width:100%;padding:10px;font-weight:800">ENTRAR NA CONTA</button>
       <div style="font-size:10px;color:#64748b;margin-top:8px">Suas skins, moedas, patentes e stats sincronizam na nuvem e entram no Top Global automaticamente.</div>
     </div>
@@ -732,6 +733,14 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
           </div>
         </div>
       </div>
+      <form id="fb-senha" class="hidden" style="padding:11px;border-radius:8px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.18);margin-bottom:12px">
+        <div style="font-size:12px;color:#cbd5e1;font-weight:700;margin-bottom:6px">Sua conta está sem senha. Crie uma agora</div>
+        <input id="fb-senha-1" class="fb-in" type="password" maxlength="40" placeholder="Senha nova (8 ou mais)" aria-label="Senha nova" autocomplete="new-password" style="margin:0 0 6px">
+        <input id="fb-senha-2" class="fb-in" type="password" maxlength="40" placeholder="Repita a senha nova" aria-label="Repita a senha nova" autocomplete="new-password" style="margin:0 0 6px">
+        <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:0 0 8px;cursor:pointer"><input id="fb-senha-ver" type="checkbox">Mostrar senha</label>
+        <button id="fb-senha-ok" class="btn btn-sm" type="submit" style="width:100%">Salvar senha</button>
+        <div id="fb-senha-msg" role="status" style="font-size:12px;margin-top:6px;color:#cbd5e1"></div>
+      </form>
       <div style="padding:11px;border-radius:8px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.18);margin-bottom:12px">
         <div style="font-size:10px;color:#94a3b8;font-weight:700;letter-spacing:.5px;margin-bottom:6px">TAG DO CLÃ (ATÉ 10 CARACTERES) &amp; COR</div>
         <div style="display:flex;gap:6px;align-items:center">
@@ -1588,6 +1597,10 @@ const CS2Cloud = (() => {
           .join("");
       }
     } catch (e) {}
+    return hashSimples(txt);
+  };
+  /* contas criadas numa pagina sem conexao segura guardaram este codigo curto */
+  const hashSimples = (txt) => {
     let h1 = 0x811c9dc5,
       h2 = 0x1b873593;
     for (let i = 0; i < txt.length; i++) {
@@ -1596,6 +1609,23 @@ const CS2Cloud = (() => {
       h2 = Math.imul(h2 ^ c, 0x85ebca6b);
     }
     return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+  };
+  /* codigo e tempero num texto so ("s1$tempero$codigo"): as regras do servidor so deixam gravar passHash, e uma unica vez */
+  const senhaJunta = async (pw) => {
+    const s = crypto.getRandomValues(new Uint8Array(16));
+    return "s1$" + btoa(String.fromCharCode(...s)) + "$" + (await derivePassword(pw, s));
+  };
+  /* grava a senha de uma conta que esta sem nenhuma; manda so os campos que faltam */
+  const poeSenha = async (key, nome, pw) => {
+    const acc = (await rtdb(`accounts/${key}`)) || {};
+    if (!acc.save) throw new Error("Não achei a sua conta no servidor.");
+    if (acc.passHash) throw new Error("Esta conta já tem senha, e o servidor não deixa trocar por aqui. Só pelo painel do Firebase.");
+    const novo = { passHash: await senhaJunta(pw) };
+    if (!acc.username) novo.username = sanitizeUsername(nome || key);
+    if (!acc.createdAt) novo.createdAt = Date.now();
+    await rtdb(`accounts/${key}`, "PATCH", novo);
+    if ((await rtdb(`accounts/${key}/passHash`)) !== novo.passHash) throw new Error("O servidor não confirmou a senha. Tente de novo.");
+    return novo;
   };
   async function derivePassword(password, salt) {
     if (!globalThis.crypto?.subtle) throw new Error("Abra em HTTPS ou localhost.");
@@ -1723,10 +1753,19 @@ const CS2Cloud = (() => {
       if (key.length < 3) throw new Error("Digite um usuário válido.");
       const acc = await rtdb(`accounts/${key}`);
       if (!acc) throw new Error("Conta não encontrada. Crie uma conta primeiro!");
+      if (!acc.passHash && acc.save) {
+        // o progresso existe, mas o servidor perdeu a senha: nenhuma entraria. Quem esta entrando define a nova
+        if (String(password || "").length < 8) throw new Error("Esta conta está sem senha no servidor. Digite uma senha nova com 8 caracteres ou mais e entre de novo.");
+        if (!confirm(`A conta ${key} está sem senha no servidor. Quer que a senha que você digitou agora seja a nova senha dela?`)) throw new Error("A senha não foi definida.");
+        Object.assign(acc, await poeSenha(key, (acc.save.profile && acc.save.profile.username) || username, password));
+      }
+      const junta = /^s1\$([^$]+)\$(.+)$/.exec(acc.passHash || "");
       const ph = acc.salt
         ? await derivePassword(password, new Uint8Array(acc.salt))
-        : await hashPass(key, password);
-      if (acc.passHash !== ph) throw new Error("Senha incorreta!");
+        : /^[0-9a-f]{16}$/.test(acc.passHash || "")
+          ? hashSimples("cs-byred-v1:" + key + ":" + String(password || ""))
+          : await hashPass(key, password);
+      if (junta ? (await derivePassword(password, Uint8Array.from(atob(junta[1]), (c) => c.charCodeAt(0)))) !== junta[2] : acc.passHash !== ph) throw new Error("Senha incorreta!");
       saveSess({ key, username: sanitizeUsername(acc.username || key) });
       const defaults = createDefaultSave(),
         merged = { ...defaults, ...acc.save };
@@ -1987,6 +2026,16 @@ const CS2Cloud = (() => {
         if (cur && cur.owner === session.key) await rtdb(`tags/${oldTk}`, "DELETE").catch(() => {});
       }
       return clean;
+    },
+    /* a conta aberta esta sem senha no servidor? */
+    async semSenha() { const u = session; return !!u && !(await rtdb(`accounts/${u.key}/passHash`)); },
+    /* senha nova para a conta aberta neste navegador. O jogo nunca guarda a senha, so o codigo derivado dela */
+    async trocaSenha(nova, dono) {
+      const u = session;
+      if (!u || !u.key || dono !== u.key) throw new Error("Entre na sua conta primeiro.");
+      if (String(nova || "").length < 8) throw new Error("A senha nova precisa ter pelo menos 8 caracteres.");
+      await poeSenha(u.key, u.username, nova);
+      return !0;
     },
     logout() {
       saveSess(null);
@@ -23890,8 +23939,8 @@ const MAX_PLAYERS = 10,
   BOT_SKILL = {
     easy: { react: 0.96, spread: 0.145, burst: 2, hsChance: 0.03, turn: 3.2, firePause: 0.26 },
     medium: { react: 0.52, spread: 0.068, burst: 3, hsChance: 0.12, turn: 5.5, firePause: 0.08 },
-    hard: { react: 0.28, spread: 0.032, burst: 5, hsChance: 0.26, turn: 8.2, firePause: 0 },
-    expert: { react: 0.15, spread: 0.014, burst: 6, hsChance: 0.44, turn: 11.2, firePause: 0 },
+    hard: { react: 0.28, spread: 0.032, burst: 5, hsChance: 0.22, turn: 7.2, firePause: 0 },
+    expert: { react: 0.22, spread: 0.02, burst: 6, hsChance: 0.34, turn: 8.8, firePause: 0 },
   };
 const BOT_ARCHETYPES = [
   { id: "RUSHER", role: "entry", b: [0.72, 0.55, -0.45, 0.3, 0.35, -0.15, -0.65, 0.75] },
@@ -24288,13 +24337,32 @@ function renderShots(sim,renderer,fov){
  }
 }
 const RADAR_SOUND={
- step:30, jump:24, land:28, shot:95, suppressed:34, reload:15, draw:14, grenade:24, ladder:24, bomb:26
+ step:29, jump:20, land:24, shot:48, suppressed:24, reload:13, draw:9, grenade:20, ladder:20, bomb:22
 };
 // Capture the position only when a sound starts. The HUD never samples a moving enemy.
+/* memoria de minimapa do bot: onde cada inimigo foi visto ou ouvido pela ultima vez */
+function botAnota(q,id,x,z,t,som){
+ const m=q.mapaMem||(q.mapaMem=[]),v=m[id];
+ // o que foi visto agora vale mais que um barulho
+ if(som&&v&&!v.som&&t-v.t<.8)return;
+ m[id]={x,z,t,som:!!som};
+}
 function radarSound(sim,p,kind,x=p.x,y=p.y,z=p.z){
  const range=RADAR_SOUND[kind],me=sim.players[0];
- if(!sim.inMatch||!p.active||!p.alive||p.isLocal||!Number.isFinite(range))return;
+ if(!sim.inMatch||!p.active||!p.alive||!Number.isFinite(range))return;
  if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(z))return;
+ // so quem esta dentro do alcance ouve; o meu alcance aparece como um circulo no radar
+ if("client"!==sim.net?.role)for(const q of sim.players){
+  if(q===p||!q.isBot||q.isRemote||!q.active||!q.alive||("dm"!==sim.mode&&q.team===p.team))continue;
+  const d=Math.hypot(x-q.x,y-q.y,z-q.z);
+  if(d<range)botAnota(q,p.id,x+(Math.random()-.5)*d*.22,z+(Math.random()-.5)*d*.22,sim.time,!0);
+ }
+ if(p.isLocal){
+  const at=performance.now()*.001,m=sim.meuRuido;
+  // um passo nao encolhe o circulo de um tiro que ainda esta aparecendo
+  if(!m||at-m.at>.55||range>=m.r)sim.meuRuido={x,z,r:range,at};
+  return;
+ }
  if(p.isBot&&!p.isRemote&&sim.net?.role==="host"){
    p.radarEvent=[++sim.soundSerial,kind,+x.toFixed(2),+y.toFixed(2),+z.toFixed(2)];
    p.radarSentAt=sim.time;
@@ -25276,6 +25344,7 @@ for(const p of this.players){p.radarEvent=null;p.lastRadarSerial=0;p.radarGround
         (n.plantProg = 0),
         (n.defuseProg = 0),
         (n.navLen = 0),
+        (n.mapaMem = null), (n.mapaAlvo = null), (n.botFaca = !1), (n.walking = !1), (n.botEsperaT = 0), (n.botPresoN = 0),
         (n.navGoal = -1),
         (n.botTarget = -1),
         (n.botStuckT = 0),
@@ -26590,7 +26659,7 @@ e.vy-=GRAVITY*a;
       (e.onGround &&
         T * 37.5 > 135 &&
         ((e.stepDist += T * a),
-        e.stepDist > 2.3 && ((e.stepDist = 0), AUDIO.playFootstep(null, null, null, Math.min(1, T / 6.5)))),
+        e.stepDist > 2.3 && ((e.stepDist = 0), radarSound(this, e, "step"), AUDIO.playFootstep(null, null, null, Math.min(1, T / 6.5)))),
       !s && !o && "fps" === this.camMode)
     )
       if ("utility" === h.cat && "c4" !== h.id) {
@@ -28759,20 +28828,21 @@ radarSound(this,e,"grenade"),
     this.difficulty = t < 0.26 ? "easy" : t < 0.56 ? "medium" : t < 0.82 ? "hard" : "expert";
     const L = (a, b) => a + (b - a) * t;
     return {
-      react: L(0.9, 0.16),
-      spread: L(0.135, 0.016),
+      react: L(0.85, 0.24),
+      spread: L(0.125, 0.022),
       burst: Math.round(L(2, 6)),
-      hsChance: L(0.04, 0.4),
-      turn: L(3.6, 10.8),
+      hsChance: L(0.04, 0.32),
+      turn: L(3.6, 8.6),
       firePause: t < 0.38 ? L(0.22, 0) : 0,
     };
   }
   updateBotAI(e, t, a) {
     if ("freeze" === this.phase)
       return ((applyBotGravity(t,e,a)), (e.y += e.vy * a), void resolveEntityCollision(t, e, 0.42, 1.8));
+    // vira como uma pessoa: rapido no comeco e freando perto do alvo
     const smoothTurn = (tgt, rate) => {
       const dy = Math.atan2(Math.sin(tgt - e.yaw), Math.cos(tgt - e.yaw));
-      const lim = rate * a;
+      const lim = Math.min(rate, 0.35 + 9 * Math.abs(dy)) * a;
       e.yaw += Math.max(-lim, Math.min(lim, dy));
       return dy;
     };
@@ -28938,7 +29008,7 @@ radarSound(this,e,"grenade"),
       const hasS = !!e.secondary && (e.secondaryAmmo > 0 || e.secondaryRes > 0);
       if (1 === e.activeSlot && !hasP) e.activeSlot = hasS ? 2 : 3;
       else if (2 === e.activeSlot && !hasS) e.activeSlot = hasP ? 1 : 3;
-      else if (e.activeSlot > 2) hasP ? (e.activeSlot = 1) : hasS && (e.activeSlot = 2);
+      else if (e.activeSlot > 2 && !(3 === e.activeSlot && e.botFaca)) (hasP ? (e.activeSlot = 1) : hasS && (e.activeSlot = 2)), 3 !== e.activeSlot && (e.drawT = Math.max(e.drawT || 0, 0.42));
       if (e.reloadT <= 0 && this.getActiveAmmo(e) <= 0 && this.getActiveReserve(e) > 0) this.startReload(e);
     }
     ((e.botThinkT -= a), (e.botNadeCD -= a));
@@ -28961,13 +29031,8 @@ radarSound(this,e,"grenade"),
           hd = Math.hypot(rx, rz);
         if (hd > n || hd < 0.01) continue;
         const dotF = (rx * bfx + rz * bfz) / hd;
-        if (
-          dotF < 0.15 &&
-          hd > 7.5 &&
-          e.tagT <= 0 &&
-          !(hd < 11 && (Math.hypot(pl.vx, pl.vz) > 2.8 || pl.fireCD > 0))
-        )
-          continue;
+        // fora do campo de visao: nao ve. O que ele ouve vem pelo minimapa
+        if (dotF < 0.3 && !(i < 0 && e.botTarget === k && dotF > -0.2)) continue;
         const cy = pl.y + (pl.crouch ? 0.72 : 1.24),
           hy = pl.y + (pl.crouch ? 1.04 : 1.56),
           ly = pl.y + (pl.crouch ? 0.45 : 0.85);
@@ -28992,6 +29057,9 @@ radarSound(this,e,"grenade"),
         if (see) {
           n = dC;
           i = k;
+          // o time inteiro recebe o ponto no minimapa
+          botAnota(e, k, pl.x, pl.z, this.time);
+          if ("dm" !== this.mode) for (const q of this.players) q !== e && q.active && q.alive && q.isBot && q.team === e.team && botAnota(q, k, pl.x, pl.z, this.time);
           const tc = this.teamCall && this.teamCall[e.team];
           if (tc) {
             tc.x = pl.x;
@@ -29027,7 +29095,16 @@ radarSound(this,e,"grenade"),
     if (i >= 0) {
       const isNewTarget = i !== e.botLastTarget || e.botSinceSeenT > 0.85;
       if (isNewTarget) {
-        e.botReactT = s.react * (1 - 0.15 * _nn[0]) * (n < 7 ? 0.45 : 1);
+        const aberto = Math.abs(Math.atan2(Math.sin(Math.atan2(-(this.players[i].x - e.x), -(this.players[i].z - e.z)) - e.yaw), Math.cos(Math.atan2(-(this.players[i].x - e.x), -(this.players[i].z - e.z)) - e.yaw))), sabia = e.mapaMem && e.mapaMem[i] && e.botEspera === i;
+        // reage mais devagar se o inimigo aparece de lado ou longe; mais rapido se ja esperava por ele
+        e.botReactT = s.react * (1 - 0.15 * _nn[0]) * (0.8 + 0.45 * aberto + Math.min(0.35, n / 120)) * (sabia ? 0.7 : 1) * (0.85 + 0.4 * Math.random());
+        // primeira puxada de mira nunca cai em cima: erra e vai corrigindo
+        const er = (0.05 + 1.1 * s.spread) * (0.7 + 0.6 * aberto);
+        e.miraY = (Math.random() < 0.5 ? -1 : 1) * er * (0.45 + 0.75 * Math.random());
+        e.miraP = (Math.random() - 0.5) * er * 0.8;
+        e.miraCab = Math.random() < s.hsChance;
+        e.alvoX = this.players[i].x;
+        e.alvoZ = this.players[i].z;
         e.botDuelPhase = 1;
         e.botDuelT = Math.max(0.75, e.botReactT + 0.55) + 0.25 * Math.random();
       }
@@ -29053,7 +29130,34 @@ radarSound(this,e,"grenade"),
     const needRetakePath =
       (isCTRetake && (-999 !== e.navGoal || 0 === e.navLen || e.navStep >= e.navLen)) ||
       (_ctGuardDrop && Math.hypot(this.c4.x - e.x, this.c4.z - e.z) > 8.5 && e.botThinkT <= 0.5);
-    if (needRetakePath || 0 === e.navLen || e.navStep >= e.navLen || e.botThinkT <= 0) {
+    // olha o minimapa de tempos em tempos e decide se vai atras, se espera ou se ignora
+    e.botMapaT = (e.botMapaT == null ? Math.random() * 2 : e.botMapaT) - a;
+    if (e.botMapaT <= 0) {
+      e.botMapaT = (1.1 + 1.6 * Math.random()) * (0.75 + s.react);
+      let m = null, nota = 0;
+      const M = e.mapaMem || [];
+      for (let k = 0; k < M.length; k++) {
+        const v = M[k], pl = this.players[k];
+        if (!v || !pl || !pl.active || !pl.alive) continue;
+        const idade = this.time - v.t, d = Math.hypot(v.x - e.x, v.z - e.z);
+        if (idade > 7 || d > 48) continue;
+        const q = 1.2 - idade / 7 - d / 60 + (v.som ? 0 : 0.15);
+        if (q > nota) { nota = q; m = v; e.botEspera = k; }
+      }
+      if (m) {
+        const d = Math.hypot(m.x - e.x, m.z - e.z), novo = !e.mapaAlvo || Math.hypot(e.mapaAlvo.x - m.x, e.mapaAlvo.z - m.z) > 6;
+        e.mapaAlvo = { x: m.x, z: m.z, t: this.time };
+        e.botOlhaT = d < 32 ? 1.1 + Math.random() : 0;
+        // sentinelas e quem tem pouca vida seguram o angulo; os outros vao
+        if (novo && e.botTarget < 0 && !isCTRetake && !e.hasC4) {
+          if (("anchor" === e.botRole || "awper" === e.botRole || e.hp < 40) && d < 30) e.botHoldT = Math.max(e.botHoldT || 0, 1.4 + 1.6 * Math.random());
+          else if (d < 40 && Math.random() < ("entry" === e.botRole ? 0.85 : 0.55)) { e.botThinkT = 0; e.mapaVai = !0; }
+        }
+      } else { e.mapaAlvo = null; e.botEspera = -1; }
+    }
+    if (e.botOlhaT > 0) e.botOlhaT -= a;
+    if (e.botEsperaT > 0) e.botEsperaT -= a;
+    if (!(e.botEsperaT > 0) && (needRetakePath || 0 === e.navLen || e.navStep >= e.navLen || e.botThinkT <= 0)) {
       e.botThinkT = isCTRetake ? 1.8 : _manAdv ? 1.9 : _ctGuardDrop ? 2.6 : 3.2 + 2.0 * Math.random();
       const curN = findNearestNavNode(t, e.x, e.z),
         nodes = t.navNodes,
@@ -29092,25 +29196,17 @@ radarSound(this,e,"grenade"),
         _huntY = this.c4.y || 0;
         e.botThinkT = 2.2;
       } else if (_manAdv) {
-        // Aggressive Man-Advantage Hunt (5v1, 4v1, 3v1, 5v2): push & swarm surviving enemies!
-        let bestEn = null,
-          bestD = 1e9;
-        for (let q = 0; q < MAX_PLAYERS; q++) {
-          const pl = this.players[q];
-          if (pl.active && pl.alive && pl.team !== e.team) {
-            const dd = Math.hypot(pl.x - e.x, pl.z - e.z);
-            if (dd < bestD) {
-              bestD = dd;
-              bestEn = pl;
-            }
-          }
-        }
-        if (bestEn) {
-          goal = findNearestNavNode(t, bestEn.x, bestEn.z);
-          _huntX = bestEn.x;
-          _huntZ = bestEn.z;
-          _huntY = bestEn.y || 0;
+        // vantagem de gente: procura onde o inimigo foi visto ou ouvido; sem pista, varre o mapa
+        const v = e.mapaAlvo;
+        if (v && this.time - v.t < 9) {
+          goal = findNearestNavNode(t, v.x, v.z);
+          _huntX = v.x;
+          _huntZ = v.z;
         } else goal = (Math.random() * nodes.length) | 0;
+      } else if (e.mapaVai && e.mapaAlvo) {
+        goal = findNearestNavNode(t, e.mapaAlvo.x, e.mapaAlvo.z);
+        e.mapaVai = !1;
+        e.botThinkT = 2.6;
       } else if (
         isRankedMode(this.mode) &&
         this.teamCall &&
@@ -29172,12 +29268,13 @@ radarSound(this,e,"grenade"),
       }
       const _pLen = this.cachedGridPath(t, e.x, e.z, e.y, gx, gz, gy, e.navPathX, e.navPathZ);
       if (_pLen < 0) {
-        e.navStep = 0;
-        e.navLen = 1;
-        e.navPathX[0] = gx;
-        e.navPathZ[0] = gz;
-      } else e.navLen = _pLen;
-      if (0 === e.navLen && isCTRetake) {
+        // a conta fica para o proximo instante; ate la segue o caminho que ja tinha (antes ele ia reto na parede)
+        e.botThinkT = 0;
+        e.botEsperaT = 0.02 + 0.05 * Math.random();
+        e._adia = !0;
+      } else { e.navLen = _pLen; e._adia = !1; }
+      if (e._adia) {
+      } else if (0 === e.navLen && isCTRetake) {
         // Fallback 1: path to the exact planted bombsite center
         const ps = "B" === this.c4.site ? t.sites.B : t.sites.A;
         const _p2 = this.cachedGridPath(t, e.x, e.z, e.y, ps.x, ps.z, ps.y || 0, e.navPathX, e.navPathZ);
@@ -29203,13 +29300,10 @@ radarSound(this,e,"grenade"),
         const st = Math.random() < 0.5 ? t.sites.A : t.sites.B;
         const _p3 = this.cachedGridPath(t, e.x, e.z, e.y, st.x, st.z, st.y || 0, e.navPathX, e.navPathZ);
         e.navLen = _p3 > 0 ? _p3 : 0;
-        if (0 === e.navLen) {
-          e.navPathX[0] = st.x;
-          e.navPathZ[0] = st.z;
-          e.navLen = 1;
-        }
+        // sem caminho daqui: tenta outro destino daqui a pouco
+        if (0 === e.navLen) e.botEsperaT = 0.35;
       }
-      e.navStep = 0;
+      if (!e._adia) e.navStep = 0;
     }
     if (isRankedMode(this.mode) && "live" === this.phase) {
       if ("T" === e.team && "dropped" === this.c4.state) {
@@ -29357,17 +29451,25 @@ radarSound(this,e,"grenade"),
         dz = tgt.z - e.z,
         tSpd = Math.hypot(tgt.vx, tgt.vz),
         bSpd = Math.hypot(e.vx, e.vz);
-      const aimH = tgt.crouch ? 0.86 : 1.3,
-        errScale = s.spread * (0.35 + 0.04 * tSpd + 0.04 * bSpd);
-      const swayY = Math.sin(this.time * 2.2 + e.id * 3.1) * errScale,
-        swayP = Math.cos(this.time * 1.8 + e.id * 1.9) * errScale * 0.55;
-      const trueYaw = Math.atan2(-dx, -dz),
+      const aimH = e.miraCab ? (tgt.crouch ? 0.98 : 1.5) : tgt.crouch ? 0.8 : 1.2,
+        // acompanha com atraso: quem muda de direcao escapa por um instante
+        atraso = 1 - Math.exp(-a / (0.07 + 0.36 * s.react)),
+        corr = Math.exp(-a / (0.16 + 0.42 * s.react)),
+        treme = s.spread * (0.3 + 0.07 * tSpd + 0.05 * bSpd) * (e.tagT > 0 ? 1.8 : 1);
+      if (null == e.alvoX) { e.alvoX = tgt.x; e.alvoZ = tgt.z; e.miraY = e.miraP = 0; }
+      e.alvoX += (tgt.x - e.alvoX) * atraso;
+      e.alvoZ += (tgt.z - e.alvoZ) * atraso;
+      e.miraY *= corr;
+      e.miraP *= corr;
+      const swayY = Math.sin(this.time * 2.2 + e.id * 3.1) * treme + 0.6 * treme * Math.sin(this.time * 5.7 + e.id) + e.miraY,
+        swayP = Math.cos(this.time * 1.8 + e.id * 1.9) * treme * 0.6 + e.miraP;
+      const trueYaw = Math.atan2(-(e.alvoX - e.x), -(e.alvoZ - e.z)),
         tgtYaw = trueYaw + swayY,
         tgtPit = Math.atan2(tgt.y + aimH - o, Math.hypot(dx, dz)) + swayP;
-      const turnRate = (s.turn || 6.5) * (n < 8 ? 1.45 : 1.0);
+      const turnRate = (s.turn || 6.5) * (n < 8 ? 1.15 : 0.9);
       smoothTurn(tgtYaw, turnRate);
       const dpit = tgtPit - e.pitch,
-        maxPit = turnRate * a;
+        maxPit = Math.min(turnRate * 0.7, 0.3 + 9 * Math.abs(dpit)) * a;
       e.pitch += Math.max(-maxPit, Math.min(maxPit, dpit));
       if (e.botNadeCD <= 0 && n > 9 && _nn[3] > 0.22) {
         const pref = _br.prefNade,
@@ -29452,10 +29554,12 @@ radarSound(this,e,"grenade"),
         e.botScopeT = 0;
       }
       const _snipReady = !_isBotSnip || n <= 6.5 || (e.scopeLevel > 0 && !(e.botScopeT > 0));
-      const fireCone = _isBotSnip ? 0.16 : n < 8 ? 0.48 : 0.36;
+      // atira quando a mira esta perto do corpo (que parece menor de longe), nao antes
+      const fireCone = (_isBotSnip ? 0.012 : 0.03) + (_isBotSnip ? 0.5 : 1.1) / Math.max(1.5, n) + 0.6 * s.spread;
       if (
         ((e.botReactT -= a),
         e.botReactT <= 0 &&
+          !(e.drawT > 0) &&
           e.fireCD <= 0 &&
           e.reloadT <= 0 &&
           postDyaw < fireCone &&
@@ -29467,12 +29571,11 @@ radarSound(this,e,"grenade"),
           const oy = e.yaw,
             op = e.pitch,
             rn = "awper" === e.botRole ? 0.7 : "entry" === e.botRole ? 1.12 : 1.0;
-          const bloom = 1 + 0.06 * tSpd + 0.06 * bSpd + Math.min(0.5, (e.sprayCount || 0) * 0.09);
-          const isHS = Math.random() < s.hsChance,
-            tH = isHS ? (tgt.crouch ? 0.98 : 1.52) : tgt.crouch ? 0.78 : 1.24;
-          const tPit = Math.atan2(tgt.y + tH - o, Math.hypot(dx, dz));
-          e.yaw = trueYaw + (Math.random() - 0.5) * s.spread * 1.45 * rn * bloom;
-          e.pitch = tPit + (Math.random() - 0.5) * s.spread * 1.2 * rn * bloom;
+          // a bala sai de onde a mira esta; o recuo e compensado so em parte, conforme o nivel
+          const D = SPRAY_PATTERNS[w.id], ix = w.auto && D ? Math.min((D.length >> 1) - 1, Math.floor(e.sprayIdx || 0)) : 0, comp = Math.max(0.05, 0.82 - 6.5 * s.spread);
+          e.yaw += (Math.random() - 0.5) * s.spread * 0.75 * rn - (D ? D[2 * ix + 1] * comp : 0);
+          e.pitch += (Math.random() - 0.5) * s.spread * 0.6 * rn - (D ? D[2 * ix] * comp : 0);
+          if (Math.random() < 0.12) e.miraCab = Math.random() < s.hsChance;
           this.fireWeapon(e, w, !1);
           if (s.firePause) e.fireCD += s.firePause;
           e.yaw = oy;
@@ -29522,14 +29625,30 @@ radarSound(this,e,"grenade"),
           (e.crouch = "awper" === e.botRole),
           (e.vx *= 0.75),
           (e.vz *= 0.75),
-          (e.yaw += 0.4 * Math.sin(1.4 * e.botScanT) * a),
+          (e.mapaAlvo && this.time - e.mapaAlvo.t < 6 ? smoothTurn(Math.atan2(-(e.mapaAlvo.x - e.x), -(e.mapaAlvo.z - e.z)) + 0.12 * Math.sin(1.4 * e.botScanT), 4.2) : (e.yaw += 0.4 * Math.sin(1.4 * e.botScanT) * a)),
           (e.pitch *= Math.exp(-6 * a)));
       } else if (e.navStep < e.navLen) {
         e.crouch = !1;
+        // corta caminho para o ponto seguinte so quando o corpo inteiro passa
+        const livre = (x, z) => {
+          const vx = x - e.x, vz = z - e.z, d = Math.hypot(vx, vz);
+          if (d < 0.05) return !0;
+          const ux = vx / d, uz = vz / d;
+          for (const l of [-0.44, 0.44]) for (const h of [0.55, 1.4]) if (raycastMap(t, e.x - uz * l, e.y + h, e.z + ux * l, ux, 0, uz, d + 0.1, !1).hit) return !1;
+          return !0;
+        };
+        e.botPuxaT = (e.botPuxaT || 0) - a;
+        if (e.botPuxaT <= 0 && !(e.botPresoN > 1)) {
+          e.botPuxaT = 0.12;
+          for (let k = Math.min(e.navLen - 1, e.navStep + 3); k > e.navStep; k--) {
+            const d = Math.hypot(e.navPathX[k] - e.x, e.navPathZ[k] - e.z);
+            if (d < 7 && "dust2" !== t.id && livre(e.navPathX[k], e.navPathZ[k])) { e.navStep = k; break; }
+          }
+        }
         const wx = e.navPathX[e.navStep] - e.x,
           wz = e.navPathZ[e.navStep] - e.z,
           wd = Math.hypot(wx, wz);
-        if (wd < (t.id==="dust2"?.57:1.35)) {
+        if (wd < (e.navStep >= e.navLen - 1 ? 0.8 : 0.55)) {
           e.navStep++;
           e.botAvoidT = 0;
           if (e.navStep >= e.navLen) {
@@ -29538,14 +29657,22 @@ radarSound(this,e,"grenade"),
             e.botHoldT = 0;
           }
         } else {
-          const spd =
-            isCTRetake || _manAdv ? Math.min(6.4, (c.speed || 220) / 37.5) : 4.8 + 1.5 * (_nn[7] * 0.5 + 0.5);
+          // sabe que arma na mao pesa: em trecho longo e sem perigo por perto, corre de faca
+          const alvo = e.mapaAlvo, perigo = i >= 0 || (alvo && this.time - alvo.t < 5 && Math.hypot(alvo.x - e.x, alvo.z - e.z) < 30) || e.tagT > 0 || e.botSinceSeenT < 3.5, fx = e.navPathX[e.navLen - 1] - e.x, fz = e.navPathZ[e.navLen - 1] - e.z, resta = Math.hypot(fx, fz);
+          if (e.botFaca ? perigo || resta < 7 || e.reloadT > 0 : !perigo && resta > 17 && e.reloadT <= 0 && !(e.drawT > 0) && this.getActiveAmmo(e) >= 0.6 * (c.mag || 1)) {
+            e.botFaca = !e.botFaca;
+            if (e.botFaca) { e.activeSlot = 3; e.drawT = 0.3; }
+          }
+          // perto de barulho, anda sem fazer som
+          const perto = alvo && this.time - alvo.t < 4 && Math.hypot(alvo.x - e.x, alvo.z - e.z) < 15;
+          e.walking = !!perto && "entry" !== e.botRole && !isCTRetake && i < 0;
+          const spd = ((this.getActiveWeapon(e).speed || 220) / 37.5) * (e.walking ? 0.52 : 0.97);
           let dx = wx / wd,
             dz = wz / wd;
           if (e.botAvoidT > 0) e.botAvoidT = Math.max(0, e.botAvoidT - a);
           const winJump=t.id==="dust2"&&Math.abs(e.z+40)<1.3&&Math.abs(e.x+26.5)<2.25&&(e.x+26.5)*dx<0&&Math.abs(dx)>.6;
           if(winJump&&e.onGround&&e.y<1.4){e.vy=7.55;e.onGround=false}
-          const obsHit = !winJump && !(e.y<POOL_SURFACE&&basinAt(t,e.x,e.z)) && raycastMap(t,e.x,e.y+.95,e.z,dx,0,dz,t.id==="dust2"?Math.min(wd,.72):1.45,!1).hit;
+          const obsHit = !winJump && !(e.y<POOL_SURFACE&&basinAt(t,e.x,e.z)) && raycastMap(t,e.x,e.y+.95,e.z,dx,0,dz,Math.min(wd,.72),!1).hit;
           if (obsHit && e.botAvoidT <= 0.08) {
             const ca = 0.819,
               sa = 0.574,
@@ -29568,38 +29695,10 @@ radarSound(this,e,"grenade"),
             dx /= dl;
             dz /= dl;
           }
-          // Difficulty-scaled Bot Bhop while rotating/running open lanes in shooter modes!
-          const _bhC =
-            "expert" === this.difficulty
-              ? 0.82
-              : "hard" === this.difficulty
-                ? 0.55
-                : "medium" === this.difficulty
-                  ? 0.22
-                  : 0;
-          const _bhBoost =
-            "expert" === this.difficulty
-              ? 1.26
-              : "hard" === this.difficulty
-                ? 1.15
-                : "medium" === this.difficulty
-                  ? 1.06
-                  : 1.0;
-          if (_bhC > 0 && wd > 3.6 && !obsHit && e.botAvoidT <= 0 && !e.crouch) {
-            if (e.onGround && Math.random() < _bhC) {
-              e.vy = 7.35;
-              e.onGround = !1;
-              e._inBhop = !0;
-            }
-          }
-          if (e.onGround) e._inBhop = !1;
-          const effSpd = e._inBhop ? spd * _bhBoost : spd;
-          const airSway = e._inBhop
-            ? Math.sin(this.time * 6.2 + e.id * 1.7) *
-              ("expert" === this.difficulty ? 0.24 : "hard" === this.difficulty ? 0.18 : 0.1)
-            : 0;
-          ((r = dx * effSpd), (l = dz * effSpd));
-          smoothTurn(Math.atan2(-dx, -dz) + airSway, 6.2);
+          ((r = dx * spd), (l = dz * spd));
+          // corre olhando para onde vai, mas vira a arma para o perigo que viu no minimapa
+          if (e.botOlhaT > 0 && e.mapaAlvo && !e.botFaca) smoothTurn(Math.atan2(-(e.mapaAlvo.x - e.x), -(e.mapaAlvo.z - e.z)), 5);
+          else smoothTurn(Math.atan2(-dx, -dz), 5.4);
           e.pitch *= Math.exp(-6 * a);
         }
         ((e.vx += (r - e.vx) * Math.min(1, 10 * a)), (e.vz += (l - e.vz) * Math.min(1, 10 * a)));
@@ -29612,7 +29711,7 @@ radarSound(this,e,"grenade"),
             d2 = sx * sx + sz * sz;
           if (d2 < 1.96 && d2 > 1e-4) {
             const d = Math.sqrt(d2),
-              push = 3.8 * (1.4 - d);
+              push = 1.7 * (1.4 - d);
             ((e.vx += (sx / d) * push * a * 10), (e.vz += (sz / d) * push * a * 10));
           }
         }
@@ -29621,6 +29720,15 @@ radarSound(this,e,"grenade"),
           const blocked = Math.hypot(e.x - e.botLastX, e.z - e.botLastZ) < 0.45;
           if (blocked && e.navStep < e.navLen && (!(e.botHoldT > 0) || _avn) && (e.botTarget < 0 || _avn)) {
             e.blockedCount = (e.blockedCount || 0) + 1;
+            e.botPresoN = (e.botPresoN || 0) + 1;
+            if (e.botPresoN >= 3 && t.navGrid) {
+              const cel = _nearestWalkCell(t, e.x, e.z, e.y);
+              if (cel >= 0) {
+                const cxx = t.navMin + ((cel % t.navW) + 0.5) * t.navCell, czz = t.navMin + (((cel / t.navW) | 0) + 0.5) * t.navCell;
+                if (Math.hypot(cxx - e.x, czz - e.z) > 0.12) { e.navPathX[0] = cxx; e.navPathZ[0] = czz; e.navStep = 0; e.navLen = 1; e.botThinkT = 1.2; e.botPresoN = 1; e.blockedCount = 0; }
+              }
+              e.botPresoN > 5 && e.onGround && ((e.vy = 6.4), (e.onGround = !1), (e.botPresoN = 1));
+            }
             if (e.blockedCount >= 2) {
               e.navLen = 0;
               e.navGoal = -1;
@@ -29630,7 +29738,7 @@ radarSound(this,e,"grenade"),
             }
             e.botAvoidDir = -(e.botAvoidDir || 1);
             e.botAvoidT = 0.55;
-          } else e.blockedCount = 0;
+          } else { e.blockedCount = 0; e.botPresoN = 0; }
           e.botLastX = e.x;
           e.botLastZ = e.z;
           e.botStuckT = 0;
@@ -32469,8 +32577,17 @@ function hudRadar(g,a,m,n,hud){
   hudCircle(g,0,0,5,"#132031");hudCircle(g,0,0,3.7,colors.get(p));g.fillRect(-1.3,-7,2.6,4);
  });
  const now=performance.now()*.001;
+ const ru=a.meuRuido;
+ if(ru&&n.alive&&!camera&&now-ru.at<.9&&now>=ru.at){
+  const q=(now-ru.at)/.9,raio=ru.r*k*Math.min(1,.35+q*3.2);
+  g.save();g.globalAlpha=(1-q)*(1-q);
+  hudCircle(g,(ru.x-cx)*k,(ru.z-cz)*k,raio);
+  g.fillStyle="#dff1ff1c";g.fill();g.strokeStyle="#eaf6ff";g.lineWidth=1.6;g.stroke();g.restore();
+ }
  for(let j=1;j<a.contacts.length;j++){
   const mark=a.contacts[j];if(!mark)continue;
+  // barulho fora do pedaco de mapa que o radar mostra nao aparece na borda
+  if(Math.hypot(mark.x-cx,mark.z-cz)*k>R-6)continue;
   const age=now-mark.at,p=a.players[j];
   if(!n.alive||age<0||age>=mark.ttl||!p.active||!p.alive||p.team!==mark.team||mark.team===n.team){a.contacts[j]=null;continue}
   point(mark,9,f=>{
@@ -37128,11 +37245,31 @@ function acceptLookDelta(dx,dy,gain){
     }
     if ("function" == typeof syncProfileVisuals) syncProfileVisuals();
   }
+  e("fb-senha") &&
+    e("fb-senha").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const a1 = e("fb-senha-1"), a2 = e("fb-senha-2"), m = e("fb-senha-msg"), b = e("fb-senha-ok");
+      if (a1.value !== a2.value) return void (m.textContent = "As duas senhas estão diferentes.");
+      b.disabled = !0;
+      m.textContent = "Salvando...";
+      try {
+        await CS2Cloud.trocaSenha(a1.value, t.ownerKey);
+        a1.value = a2.value = "";
+        m.textContent = "Senha gravada. Use ela da próxima vez que entrar.";
+      } catch (er) {
+        m.textContent = _fbErrMsg(er);
+      }
+      b.disabled = !1;
+    });
+  for (const [c, L] of [["fb-ver", ["fb-in-pass"]], ["fb-senha-ver", ["fb-senha-1", "fb-senha-2"]]])
+    e(c) && e(c).addEventListener("change", (ev) => L.forEach((i) => (e(i).type = ev.target.checked ? "text" : "password")));
   function openAccountModal(msg) {
+    // o formulario so aparece para conta que perdeu a senha no servidor
+    e("fb-senha") && CS2Cloud.semSenha().then((x) => e("fb-senha").classList.toggle("hidden", !x)).catch(() => {});
     updateCloudHeaderUI();
     const al = e("fb-auth-alert");
     if (al) {
-      if (msg) {
+      if (msg && "string" == typeof msg) {
         al.className = "fb-alert ok show";
         al.textContent = msg;
       } else {
