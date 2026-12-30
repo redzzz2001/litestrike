@@ -1424,6 +1424,7 @@ function createDefaultSave() {
       wsSignalUrl: "",
       gfxQuality: "high",
       adaptiveRes: !0,
+phoneAimAssist: false,
       uncappedFps: !1,
       fpsCap: "vsync",
       upscaling: "off",
@@ -1431,6 +1432,9 @@ function createDefaultSave() {
     },
   };
 }
+// Só telefones com tela sensível ao toque. Um PC com tela touch não basta.
+const phoneAimDevice = navigator.maxTouchPoints > 0 &&
+ (navigator.userAgentData?.mobile || /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent));
 function stLeExtras(o, d) {
   const num = (k, a, b) => Number.isFinite(o[k]) && (d[k] = Math.max(a, Math.min(b, o[k]))),
     op = (k, l) => l.includes(o[k]) && (d[k] = o[k]),
@@ -1442,7 +1446,7 @@ function stLeExtras(o, d) {
   for (const p of ["", "cel_"]) { for (const k of ["texQ", "fxQ"]) op(p + k, ["low", "medium", "high"]); }
   op("cel_gfxQuality", ["low", "medium", "high", "ultra"]); op("cel_shadows", ["high", "med", "off"]); op("cel_aspect", ["auto", "16:9", "16:10", "4:3", "5:4", "3:2", "21:9"]); op("cel_fill", ["stretch", "bars"]); op("cel_upscaling", ["off", "sharp"]); bo("cel_adaptiveRes"); num("cel_resW", ...CFG_L.resW); num("cel_resH", ...CFG_L.resH);
   "string" == typeof o.cel_resolution && /^(auto|custom|\d{3,4}x\d{3,4})$/.test(o.cel_resolution) && (d.cel_resolution = o.cel_resolution);
-  ["fogEnabled", "adaptiveRes", "uncappedFps", "invertY", "wheelJump", "muteBlur"].forEach(bo);
+  ["phoneAimAssist", "fogEnabled", "adaptiveRes", "uncappedFps", "invertY", "wheelJump", "muteBlur"].forEach(bo);
   "string" == typeof o.resolution && /^(auto|custom|\d{3,4}x\d{3,4})$/.test(o.resolution) && (d.resolution = o.resolution);
   if (o.binds && "object" == typeof o.binds) { d.binds = {}; for (const k in o.binds) /^[A-Za-z0-9]{1,20}$/.test(k) && /^[A-Za-z0-9]{1,20}$/.test(o.binds[k]) && (d.binds[k] = o.binds[k]); }
   const c = o.crosshair;
@@ -37488,8 +37492,42 @@ function acceptLookDelta(dx,dy,gain){
         if (s0.alive) {
           const sc = s0.scopeLevel > 0 ? t.settings.scopedSens * (2 === s0.scopeLevel ? 0.35 : 0.65) : 1,
             sens = 0.0034 * t.settings.sensitivity * sc;
-          s0.yaw -= dx * sens;
-          s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch - dy * sens));
+          let yawStep = -dx * sens, pitchStep = -dy * sens;
+if (phoneAimDevice && t.settings.phoneAimAssist && (dx || dy) && !(s0.flashT > 0) && !s0.danceEmote) {
+ const gun = a.getActiveWeapon(s0), map = MAPS[a.mapId];
+ if (map && gun && gun.cat !== "knife" && gun.cat !== "utility" && gun.cat !== "special") {
+  const eye = s0.y + 1.62 - 0.56 * (s0.crouchAmt || 0);
+  const motion = Math.hypot(yawStep, pitchStep);
+  let weight = 0, offsetX = 0, offsetY = 0;
+  for (let k = 1; k < a.players.length; k++) {
+   const enemy = a.players[k];
+   if (!enemy.active || !enemy.alive || (a.mode !== "dm" && enemy.team === s0.team)) continue;
+   const chest = enemy.y + 1.22 - .48 * (enemy.crouchAmt ?? (enemy.crouch ? 1 : 0));
+   const x = enemy.x - s0.x, y = chest - eye, z = enemy.z - s0.z;
+   const flat = Math.hypot(x,z);
+   if (flat < .35 || flat > 55) continue;
+   const angle = Math.atan2(-x,-z) - s0.yaw;
+   const ox = Math.atan2(Math.sin(angle),Math.cos(angle)), oy = Math.atan2(y,flat) - s0.pitch;
+   const radius = Math.min(.078, .019 + .48 / flat) * (s0.scopeLevel === 2 ? .4 : s0.scopeLevel ? .68 : 1);
+   const u = (ox*ox + oy*oy)/(radius*radius);
+   if (u >= 1 || (1-u)*(1-u) <= weight) continue;
+   const d = Math.hypot(flat,y);
+   if (raycastMap(map,s0.x,eye,s0.z,x/d,y/d,z/d,d,false).hit ||
+       fumNoCaminho(a.smokes,a.smokeHoles,s0.x,eye,s0.z,enemy.x,chest,enemy.z) > .01) continue;
+   weight = (1-u)*(1-u); offsetX = ox; offsetY = oy;
+  }
+  if (weight > 0) {
+   // The correction budget is proportional to finger travel, never wall time.
+   const assist = .20 * weight;
+   const pull = assist * Math.min(1, motion / Math.max(.001, Math.hypot(offsetX,offsetY)));
+   const friction = 1 - assist * (1 - Math.min(1, Math.hypot(offsetX,offsetY) / .024));
+   yawStep = yawStep * friction + offsetX * pull;
+   pitchStep = pitchStep * friction + offsetY * pull;
+  }
+ }
+}
+s0.yaw += yawStep;
+s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
           a.sealLook(s0);
           s0.swayX = Math.max(-0.035, Math.min(0.035, (s0.swayX || 0) - 22e-5 * dx));
           s0.swayY = Math.max(-0.028, Math.min(0.028, (s0.swayY || 0) + 18e-5 * dy));
@@ -39428,7 +39466,8 @@ function acceptLookDelta(dx,dy,gain){
     ]],
     mira: ["Mira e luneta", [
       ["Mira", [
-        { n: "Formato", id: "style", o: MIRA_F, ...C1("style", "cruz") },
+...(phoneAimDevice ? [{ n: "Assistência de mira", d: "Ajuda leve ao arrastar sobre um inimigo visível.", id: "phoneAimAssist", b: 1, ...S1("phoneAimAssist") }] : []),
+{ n: "Formato", id: "style", o: MIRA_F, ...C1("style", "cruz") },
         { n: "Cor", id: "color", cor: 1, ...C1("color", "#22ff66") },
         { n: "Tamanho", id: "size", r: [1, 40, 0.5], ...C1("size", 6) },
         { n: "Espaço central", d: "Abaixo de zero, os traços se cruzam no meio.", id: "gap", r: [-6, 40, 0.5], ...C1("gap", 3) },
