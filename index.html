@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-versao" content="20261230133522"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-versao" content="20261230135332"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
 (async function setupLiteManifest(){
  const url=new URL("./lite-strick.webmanifest?v=3",location.href);
  const link=document.createElement("link");
@@ -189,6 +189,12 @@ body.edita-hud>:not(#gpu-canvas):not(#mobile-hud){visibility:hidden!important}
 #buy-overlay #buy-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
 :is(#buy-overlay,#pause-overlay) .btn{min-height:46px;font-size:15px}
 }
+#carrega{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 38%,#1a2533,#0b1017 62%);color:#fff;font:800 26px system-ui,sans-serif;text-align:center;padding:20px;touch-action:none;transition:opacity .35s}
+#carrega.fim{opacity:0;pointer-events:none}
+#carrega img{width:112px;height:112px;border-radius:24px}
+#carrega .b{width:min(340px,70vw);height:6px;margin-top:8px;border-radius:3px;background:#243040;overflow:hidden}
+#carrega .b i{display:block;height:100%;background:#ffd257;transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+#carrega small{font:600 14px system-ui,sans-serif;color:#aebbc9;font-variant-numeric:tabular-nums}
 #atualiza{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b1017;color:#fff;font:700 20px system-ui,sans-serif;text-align:center;padding:20px;touch-action:none}
 #atualiza img{width:92px;height:92px;border-radius:20px;margin-bottom:4px}
 #atualiza .b{width:min(320px,70vw);height:6px;border-radius:3px;background:#243040;overflow:hidden}
@@ -699,7 +705,22 @@ html.lite-phone #lite-turn{display:flex;position:fixed;inset:0;z-index:214748364
  }
 })();
 </script>
-</head><body><div id="lite-turn" role="status"><strong>Lite Strike</strong>Vire o celular de lado para jogar.<br>Se necessário, ative a rotação automática.</div><canvas id="gpu-canvas"></canvas><canvas id="hud-canvas"></canvas><div id="main-menu"><header class="cs2-topbar"><div class="st-marca"><i></i>Lite Strike</div><div class="cs2-top-left"><button class="cs2-ico-btn nav-btn active" data-tab="home" title="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3z"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="ranks" title="Patentes &amp; Premier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="settings" title="Configurações"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button><button id="btn-cs2-fs" class="cs2-ico-btn" title="Tela Cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div><nav class="cs2-nav"><button class="nav-btn" data-tab="inventory">Inventário</button><button class="nav-btn" data-tab="loadout">Equipamento</button><button class="nav-btn play-btn" data-tab="play">Jogar</button><button class="nav-btn" data-tab="store">Loja</button><button class="nav-btn" data-tab="news">Notícias</button></nav><div class="st-conta"><button id="cs2-dev-pill" class="cs2-acc-pill hidden" title="DevMode Liberado (Insert / F9 / ')" style="background:rgba(34,255,102,.14);border-color:rgba(34,255,102,.48);color:#4ade80;font-weight:800">🛠️ DEV</button><button id="cs2-fr-pill" class="cs2-acc-pill" title="Amigos e convites" style="background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.42);color:#e9d5ff"><span id="cs2-fr-lbl">Amigos</span></button><button id="cs2-acc-pill" class="cs2-acc-pill" title="Conta Lite Strike &amp; Perfil"><span id="cs2-acc-av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.2" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/></svg></span><span id="cs2-acc-lbl">ENTRAR</span></button><div id="cs2-coins-pill" class="cs2-coins-pill" title="Dinheiro ganho em partidas — clique para abrir Caixas"><span class="cs2-coins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3 2 2.8 4.5 3.4 4.5 1.6 4.5 3.6-2 3-4.5 3-4.5-1.2-4.5-3"/></svg></span><span id="cs2-coins-val">$600</span></div></div></header><aside class="cs2-sidebar"><div class="cs2-sb-top"><div id="cs2-sb-me" class="cs2-sb-av" title="Seu Perfil &amp; Patentes">P1</div><div class="cs2-sb-cnt">1</div><div class="cs2-sb-av bot" title="Bot Squad">CT</div><div class="cs2-sb-av bot" title="Bot Squad">TR</div></div><div class="cs2-sb-bot"><button class="cs2-ico-btn nav-btn" data-tab="global" title="Ranking global" style="color:#4ade80"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="ranks" title="Histórico &amp; Patentes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="locker" title="Inspecionar Armas 3D"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11z"/></svg></button></div></aside><main class="menu-body"><section id="panel-home" class="menu-panel"><div class="st-faixa"></div><img id="st-heroi" class="st-heroi" alt=""><div class="st-boas"><h1>Entre em<br>campo</h1><p>Monte seu equipamento, chame a equipe e jogue.</p></div><div class="cs2-home-left"><div id="cs2-card-mission" class="cs2-card cs2-card-mission"><div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#93c5fd;font-weight:700;letter-spacing:.08em"><span>MISSÃO</span><span class="mono">TEMPORADA 1</span></div><div style="font-size:12px;font-weight:800;color:#fff;margin-top:4px">COMPETITIVO / PREMIER</div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><span id="cs2-m-val" style="font-size:20px;font-weight:900;color:#fff">0 VITÓRIAS</span><span class="mono" style="background:#0284c7;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:2px">750 XP</span></div><div class="cs2-m-bar"><div id="cs2-m-fill" class="cs2-m-fill" style="width:15%"></div></div><div id="cs2-m-sub" style="font-size:10px;color:#bfdbfe">Vença partidas para subir de patente e revelar seu Rating STRIKE.</div></div><div id="cs2-card-premier" class="cs2-card cs2-card-armory"><div style="font-size:10px;color:#6ee7b7;font-weight:800;letter-spacing:.1em">MODO PREMIER 5V5</div><div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px">Pick &amp; Ban · MR12 + OT</div><div style="font-size:11px;color:#a7f3d0;margin-top:4px;line-height:1.35">Vença 10 partidas para revelar seu Rating STRIKE e 25 para a Medalha Sazonal.</div></div><div id="cs2-card-online" class="cs2-card cs2-card-major"><div style="font-size:10px;color:#fde047;font-weight:800;letter-spacing:.1em">SALAS ONLINE P2P</div><div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px">Jogue com Amigos</div><div id="cs2-home-online-sub" style="font-size:11px;color:#cbd5e1;margin-top:4px">Crie uma sala ou entre por código via P2P / Relay.</div></div><div id="cs2-card-skins" class="cs2-card cs2-card-news"><div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;font-weight:700"><span>NOVIDADES &amp; SKINS</span><span style="color:#facc15">32 SKINS</span></div><div style="font-size:13px;font-weight:800;color:#fff;margin-top:4px">Coleção STRIKE refeita</div><div style="font-size:11px;color:#9ca3af;margin-top:2px">Órbita, Serpente do Sol, Ipê Amarelo, Noite Neon e outras no Inventário.</div></div></div><div class="cs2-home-center"><div id="cs2-hero-pedestal" class="cs2-hero-pedestal"></div><button id="btn-hero-menu" class="cs2-hero-gear" title="Personalizar cenário e agente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button><div id="hero-ctx-menu" class="cs2-ctx-menu hidden"><button class="cs2-ctx-item" id="hctx-map">Cenário do menu</button><button class="cs2-ctx-item" id="hctx-wep">Arma na mão</button><button class="cs2-ctx-item" id="hctx-side">Agente (CT ou TR)</button><button class="cs2-ctx-item" id="hctx-loadout">Abrir agente no equipamento</button></div></div></section><section id="panel-play" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Jogar</h2><div class="st-sub">Escolha o modo e o mapa.</div></div></div><div id="match-tabs" class="cs2-subbar"><button class="cs2-sub-btn active" data-playgrp="matchmaking">Criação de partidas</button><button class="cs2-sub-btn" data-playgrp="training">Treinamento</button><button class="cs2-sub-btn" data-playgrp="bhop">Corrida Bhop</button><button class="cs2-sub-btn" data-playgrp="online">Salas online</button></div><div id="cs2-mode-subbar" class="cs2-subbar2"><button class="cs2-sub-btn" data-pmode="premier">Premier</button><button class="cs2-sub-btn active" data-pmode="comp">Competitivo</button><button class="cs2-sub-btn" data-pmode="dm">Mata-mata</button><button class="cs2-sub-btn" data-pmode="tdm">Mata-mata em equipe</button></div><div id="cs2-train-subbar" class="cs2-subbar2 hidden"><button class="cs2-sub-btn active" data-tmode="training">Mira</button><button class="cs2-sub-btn" data-tmode="practice">Livre</button><button class="cs2-sub-btn" data-tmode="comp">Competitivo</button><button class="cs2-sub-btn" data-tmode="premier">Premier</button><button class="cs2-sub-btn" data-tmode="dm">Mata-mata</button><button class="cs2-sub-btn" data-tmode="tdm">Mata-mata em equipe</button><button class="cs2-sub-btn" data-tmode="bhop">Bhop</button></div><div class="cs2-play-main"><div class="cs2-play-left"><div id="play-prime-badge" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.38);border-radius:4px;cursor:pointer"><span style="font-size:15px">🛡️</span><div><div id="play-prime-txt" style="font-size:12px;font-weight:800;color:#4ade80;letter-spacing:.05em">PRIME ATIVADO</div><div class="mono" id="play-lvl-txt" style="font-size:10px;color:#cbd5e1">Nível 10</div></div></div><div class="section-h" style="margin-top:4px">Opções da Partida</div><div id="play-dyn-info" style="padding:8px 10px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.32);border-radius:4px;font-size:11px;color:#cbd5e1;line-height:1.4"><div style="font-weight:800;color:#7dd3fc;font-size:10px;letter-spacing:.08em;text-transform:uppercase">Dificuldade Dinâmica</div><div id="play-dyn-lbl" style="margin-top:2px">Ajustada automaticamente ao seu Nível, Patente e desempenho na partida (5v5).</div></div><div id="play-bot-opts" class="hidden" style="display:flex;flex-direction:column;gap:8px"><div class="field"><label>Dificuldade dos Bots</label><select id="sel-diff"><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option><option value="expert">Especialista</option></select></div><div class="field"><label>Quantidade de Bots <span id="val-bots" class="mono">9</span></label><input id="sel-bots" type="range" min="1" max="9" step="1" value="9"></div></div><div class="field"><label>Lado Preferido</label><select id="sel-side"><option value="CT">CT</option><option value="T">TR</option></select></div><div class="field"><label>Nome / Tag</label><div style="display:flex;gap:5px"><input id="inp-clantag" type="text" placeholder="TAG (10)" maxlength="10" style="width:94px"><input id="inp-clancolor" type="color" value="#38bdf8" title="Cor da Tag" style="width:30px;height:30px;padding:1px;border:1px solid #334155;border-radius:5px;background:#020617;cursor:pointer"><input id="inp-username" type="text" placeholder="Username" maxlength="18" style="flex:1"></div></div><div class="hidden"><select id="sel-map"><option value="dust2">Dust2</option><option value="miragego">Mirage GO</option><option value="grandmirage">Grand Mirage</option><option value="factory">Factory</option><option value="ancient">Ancient</option><option value="poolday">Pool Day</option></select><select id="sel-mode"><option value="premier">Premier</option><option value="comp">Competitive</option><option value="dm">DM</option><option value="tdm">TDM</option><option value="training">Training</option><option value="practice">Practice</option><option value="bhop">Bhop</option></select><span id="disp-fullname">Striker</span><div id="play-rank-strip"></div><span id="stat-kills">0</span><span id="stat-deaths">0</span><span id="stat-kd">0</span><span id="stat-hs">0%</span><span id="stat-rwon">0</span><span id="stat-mwon">0</span><span id="stat-plant">0/0</span></div></div><div id="cs2-play-posters" class="cs2-posters"></div></div><div class="cs2-play-foot"><div style="display:flex;align-items:center;gap:12px"><div style="background:linear-gradient(135deg,#1d4ed8,#0f172a);border:1px solid rgba(96,165,250,0.45);padding:7px 14px;border-radius:3px"><div style="font-size:10px;font-weight:800;color:#93c5fd;letter-spacing:.08em">Modo escolhido</div><div id="cs2-foot-mode" style="font-size:12px;font-weight:700;color:#fff">Competitivo · Vença partidas</div></div></div><button id="btn-play-bots" class="cs2-ok-btn">Jogar</button></div></section><section id="panel-loadout" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Equipamento</h2><div class="st-sub">Monte o conjunto de cada lado.</div></div></div><div class="cs2-ld-top"><div id="cs2-ld-ct" class="cs2-ld-side ct"><div class="cs2-ld-head"><span class="cs2-ld-badge ct">Contraterroristas</span><button class="btn btn-sm" id="btn-ld-inspect-ct">Inspecionar 3D</button></div><div id="cs2-ld-cols-ct" class="cs2-ld-cols"></div></div><div id="cs2-ld-tr" class="cs2-ld-side tr dim"><div class="cs2-ld-head"><span class="cs2-ld-badge tr">Terroristas</span><button class="btn btn-sm" id="btn-ld-inspect-tr">Inspecionar 3D</button></div><div id="cs2-ld-cols-tr" class="cs2-ld-cols"></div></div></div><div class="cs2-ld-bot"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><strong id="cs2-ld-sel-title" style="font-size:14px;color:#fff">AK-47</strong><span id="cs2-ld-sel-skin" class="mono" style="font-size:12px;color:#facc15">Asiimov</span></div><div style="display:flex;gap:6px"><button id="btn-ld-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">Oficina</button><button id="btn-ld-knife" class="btn btn-sm">Facas</button><button id="btn-ld-open3d" class="btn btn-sm btn-primary">Abrir Preview 3D</button></div></div><div id="cs2-ld-skins" class="cs2-skin-strip"></div></div></section><section id="panel-inventory" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Inventário</h2><div class="st-sub">Suas armas, facas, luvas e pinturas.</div></div></div><div class="cs2-subbar2" id="cs2-inv-filters"><button class="cs2-sub-btn active" data-invcat="all">Tudo</button><button class="cs2-sub-btn" data-invcat="pistol">Pistolas</button><button class="cs2-sub-btn" data-invcat="mid">Intermediárias</button><button class="cs2-sub-btn" data-invcat="rifle">Rifles</button><button class="cs2-sub-btn" data-invcat="sniper">Precisão</button><button class="cs2-sub-btn" data-invcat="knife">Facas</button><button class="cs2-sub-btn" data-invcat="glove">Luvas</button><button id="btn-inv-stickers" class="cs2-sub-btn" style="margin-left:auto;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.55);color:#fde047;border-radius:4px">Oficina</button></div><div id="cs2-inv-grid" class="cs2-inv-grid"></div><div id="cs2-inv-drawer" class="cs2-inv-drawer"><div style="display:flex;justify-content:space-between;align-items:center"><div><strong id="cs2-inv-cur-w" style="font-size:14px">AK-47</strong> <span id="cs2-inv-cur-s" class="mono" style="color:#facc15;font-size:12px;margin-left:6px">Asiimov</span></div><button id="btn-inv-3d" class="btn btn-sm btn-primary">Inspecionar em 3D</button></div><div id="cs2-inv-skins" class="cs2-skin-strip"></div></div></section><section id="panel-store" class="menu-panel hidden"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px"><div><div style="font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff">Loja</div><div style="font-size:11px;color:#94a3b8">Ganhe dinheiro vencendo partidas (Premier +$500 · Competitivo +$350 · Mata-Mata/Bhop +$150) e gire caixas para desbloquear pinturas.</div></div><div style="display:flex;align-items:center;gap:10px"><div class="cs2-coins-pill" style="font-size:14px;height:36px;padding:0 14px 0 10px"><span class="cs2-coins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3 2 2.8 4.5 3.4 4.5 1.6 4.5 3.6-2 3-4.5 3-4.5-1.2-4.5-3"/></svg></span><span id="store-coins-val">$600</span></div><div class="mono" style="font-size:11px;color:#cbd5e1">Desbloqueadas: <strong id="store-owned-cnt" style="color:#facc15">0</strong></div></div></div><div id="store-cases-grid" class="case-grid"></div><div class="section-h" style="margin-top:8px">Conteúdo Possível &amp; Chances</div><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#cbd5e1"><span><strong style="color:#d32ce6">■ Classified (52%)</strong>: Asiimov, Case Hardened, Red quad</span><span><strong style="color:#eb4b4b">■ Covert (38%)</strong>: Fade Red to black, Printstream, Gold Arabesque, Dragon Lore / Ember, Tiger Tooth, Crimson Web</span><span><strong style="color:#facc15">★ Item Especial Raro — Faca (10% / 45% na Caixa Facas)</strong>: Karambit, Butterfly, M9 Bayonet, Tactical (incl. Doppler Ruby, Emerald, Sapphire!)</span></div><div class="section-h" style="margin-top:6px">Últimos Drops</div><div id="store-recent-drops" class="cs2-skin-strip"></div></section><section id="panel-ranks" class="menu-panel hidden"><div class="ranks-hero"><div class="rank-box"><div class="rank-box-h"><span>Perfil &amp; Requisitos</span><span id="rk-prime-pill" class="prime-pill on">PRIME ATIVO</span></div><div style="display:flex;justify-content:space-between;align-items:baseline"><span id="rk-level-lbl" style="font-size:16px;font-weight:800">Nível 10</span><span id="rk-xp-lbl" class="mono" style="font-size:10px;color:var(--tx2)">0 / 5000 XP</span></div><div class="xp-bar"><div id="rk-xp-fill" class="xp-fill" style="width:0%"></div></div><div style="display:flex;gap:6px;margin-top:4px"><button id="btn-toggle-prime" class="btn btn-sm" style="flex:1">Alternar Prime</button><button id="btn-new-season" class="btn btn-sm" style="flex:1">Nova Temporada</button></div></div><div class="rank-box"><div class="rank-box-h"><span>Competitivo (18 Patentes)</span><span id="rk-comp-wl" class="mono">0V / 0D</span></div><div id="rk-comp-badge" style="display:flex;align-items:center;gap:10px"></div><div id="rk-comp-prog" class="mono" style="font-size:10px;color:var(--tx2)"></div></div><div class="rank-box"><div class="rank-box-h"><span>Modo Premier · Temp. <span id="rk-season-num">1</span></span><span id="rk-prem-wl" class="mono">0V / 0D</span></div><div id="rk-prem-badge" style="display:flex;align-items:center;gap:10px"></div><div id="rk-prem-prog" class="mono" style="font-size:10px;color:var(--tx2)"></div></div></div><div class="section-h">Patentes do competitivo</div><div id="ranks-comp-grid" class="rank-grid"></div><div id="ranks-map-row" class="map-ranks-row"></div><div class="section-h" style="margin-top:10px">Premier — Faixas de Cores do Rating STRIKE &amp; Medalha Sazonal</div><div id="ranks-premier-tiers" class="prem-tier-grid"></div><div id="ranks-medal-box" style="margin-top:8px;padding:8px 10px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"></div><div style="font-size:11px;color:var(--tx2);line-height:1.45;margin-top:6px"><strong>Como funciona o Premier:</strong> exige <strong>Prime Status</strong> + <strong>Nível de Perfil 10</strong> · <strong>5v5</strong> com sistema de <strong>Pick &amp; Ban</strong> de mapas · vitória em <strong>13 rounds (MR12)</strong> com <strong>Overtime</strong> em 12×12 ($10.000) · vença <strong>10 partidas</strong> na temporada para revelar seu Rating STRIKE e <strong>25 vitórias com rating ativo</strong> para conquistar a <strong>Medalha Sazonal</strong>.</div></section><section id="panel-global" class="menu-panel hidden">
+</head><body><div id="carrega" role="status" data-total="17957806"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
+/* tela de carregamento: aparece antes de tudo e mede quanto da pagina ja chegou */
+window.CARREGA=(function(){
+ var d=document.getElementById("carrega"),bar=d.querySelector("i"),tx=d.querySelector("small"),im=d.querySelector("img"),ic=document.querySelector('link[rel~="icon"]')||document.querySelector('link[rel="apple-touch-icon"]'),tot=+d.dataset.total||1,at=0,vivo=true;
+ if(ic)im.src=ic.href;else im.remove();
+ function poe(f,m){if(!vivo)return;at=Math.max(at,Math.min(1,f));bar.style.transform="scaleX("+at+")";tx.textContent=m+"  "+Math.round(at*100)+"%";}
+ function some(){if(!vivo)return;vivo=false;clearInterval(t);bar.style.transform="scaleX(1)";d.className="fim";setTimeout(function(){d.remove()},450);}
+ var t=setInterval(function(){
+  if(document.readyState!=="loading"){clearInterval(t);return}
+  for(var n=0,s=document.scripts,i=0;i<s.length;i++)for(var c=s[i].firstChild;c;c=c.nextSibling)n+=c.length||0;
+  poe(.7*Math.min(1,n/tot),"Baixando o jogo");
+ },150);
+ setTimeout(some,90000);
+ return{poe:poe,some:some,vivo:function(){return vivo}};
+})();
+</script><div id="lite-turn" role="status"><strong>Lite Strike</strong>Vire o celular de lado para jogar.<br>Se necessário, ative a rotação automática.</div><canvas id="gpu-canvas"></canvas><canvas id="hud-canvas"></canvas><div id="main-menu"><header class="cs2-topbar"><div class="st-marca"><i></i>Lite Strike</div><div class="cs2-top-left"><button class="cs2-ico-btn nav-btn active" data-tab="home" title="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3z"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="ranks" title="Patentes &amp; Premier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="settings" title="Configurações"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button><button id="btn-cs2-fs" class="cs2-ico-btn" title="Tela Cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div><nav class="cs2-nav"><button class="nav-btn" data-tab="inventory">Inventário</button><button class="nav-btn" data-tab="loadout">Equipamento</button><button class="nav-btn play-btn" data-tab="play">Jogar</button><button class="nav-btn" data-tab="store">Loja</button><button class="nav-btn" data-tab="news">Notícias</button></nav><div class="st-conta"><button id="cs2-dev-pill" class="cs2-acc-pill hidden" title="DevMode Liberado (Insert / F9 / ')" style="background:rgba(34,255,102,.14);border-color:rgba(34,255,102,.48);color:#4ade80;font-weight:800">🛠️ DEV</button><button id="cs2-fr-pill" class="cs2-acc-pill" title="Amigos e convites" style="background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.42);color:#e9d5ff"><span id="cs2-fr-lbl">Amigos</span></button><button id="cs2-acc-pill" class="cs2-acc-pill" title="Conta Lite Strike &amp; Perfil"><span id="cs2-acc-av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.2" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/></svg></span><span id="cs2-acc-lbl">ENTRAR</span></button><div id="cs2-coins-pill" class="cs2-coins-pill" title="Dinheiro ganho em partidas — clique para abrir Caixas"><span class="cs2-coins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3 2 2.8 4.5 3.4 4.5 1.6 4.5 3.6-2 3-4.5 3-4.5-1.2-4.5-3"/></svg></span><span id="cs2-coins-val">$600</span></div></div></header><aside class="cs2-sidebar"><div class="cs2-sb-top"><div id="cs2-sb-me" class="cs2-sb-av" title="Seu Perfil &amp; Patentes">P1</div><div class="cs2-sb-cnt">1</div><div class="cs2-sb-av bot" title="Bot Squad">CT</div><div class="cs2-sb-av bot" title="Bot Squad">TR</div></div><div class="cs2-sb-bot"><button class="cs2-ico-btn nav-btn" data-tab="global" title="Ranking global" style="color:#4ade80"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="ranks" title="Histórico &amp; Patentes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="locker" title="Inspecionar Armas 3D"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11z"/></svg></button></div></aside><main class="menu-body"><section id="panel-home" class="menu-panel"><div class="st-faixa"></div><img id="st-heroi" class="st-heroi" alt=""><div class="st-boas"><h1>Entre em<br>campo</h1><p>Monte seu equipamento, chame a equipe e jogue.</p></div><div class="cs2-home-left"><div id="cs2-card-mission" class="cs2-card cs2-card-mission"><div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#93c5fd;font-weight:700;letter-spacing:.08em"><span>MISSÃO</span><span class="mono">TEMPORADA 1</span></div><div style="font-size:12px;font-weight:800;color:#fff;margin-top:4px">COMPETITIVO / PREMIER</div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><span id="cs2-m-val" style="font-size:20px;font-weight:900;color:#fff">0 VITÓRIAS</span><span class="mono" style="background:#0284c7;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:2px">750 XP</span></div><div class="cs2-m-bar"><div id="cs2-m-fill" class="cs2-m-fill" style="width:15%"></div></div><div id="cs2-m-sub" style="font-size:10px;color:#bfdbfe">Vença partidas para subir de patente e revelar seu Rating STRIKE.</div></div><div id="cs2-card-premier" class="cs2-card cs2-card-armory"><div style="font-size:10px;color:#6ee7b7;font-weight:800;letter-spacing:.1em">MODO PREMIER 5V5</div><div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px">Pick &amp; Ban · MR12 + OT</div><div style="font-size:11px;color:#a7f3d0;margin-top:4px;line-height:1.35">Vença 10 partidas para revelar seu Rating STRIKE e 25 para a Medalha Sazonal.</div></div><div id="cs2-card-online" class="cs2-card cs2-card-major"><div style="font-size:10px;color:#fde047;font-weight:800;letter-spacing:.1em">SALAS ONLINE P2P</div><div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px">Jogue com Amigos</div><div id="cs2-home-online-sub" style="font-size:11px;color:#cbd5e1;margin-top:4px">Crie uma sala ou entre por código via P2P / Relay.</div></div><div id="cs2-card-skins" class="cs2-card cs2-card-news"><div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;font-weight:700"><span>NOVIDADES &amp; SKINS</span><span style="color:#facc15">32 SKINS</span></div><div style="font-size:13px;font-weight:800;color:#fff;margin-top:4px">Coleção STRIKE refeita</div><div style="font-size:11px;color:#9ca3af;margin-top:2px">Órbita, Serpente do Sol, Ipê Amarelo, Noite Neon e outras no Inventário.</div></div></div><div class="cs2-home-center"><div id="cs2-hero-pedestal" class="cs2-hero-pedestal"></div><button id="btn-hero-menu" class="cs2-hero-gear" title="Personalizar cenário e agente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button><div id="hero-ctx-menu" class="cs2-ctx-menu hidden"><button class="cs2-ctx-item" id="hctx-map">Cenário do menu</button><button class="cs2-ctx-item" id="hctx-wep">Arma na mão</button><button class="cs2-ctx-item" id="hctx-side">Agente (CT ou TR)</button><button class="cs2-ctx-item" id="hctx-loadout">Abrir agente no equipamento</button></div></div></section><section id="panel-play" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Jogar</h2><div class="st-sub">Escolha o modo e o mapa.</div></div></div><div id="match-tabs" class="cs2-subbar"><button class="cs2-sub-btn active" data-playgrp="matchmaking">Criação de partidas</button><button class="cs2-sub-btn" data-playgrp="training">Treinamento</button><button class="cs2-sub-btn" data-playgrp="bhop">Corrida Bhop</button><button class="cs2-sub-btn" data-playgrp="online">Salas online</button></div><div id="cs2-mode-subbar" class="cs2-subbar2"><button class="cs2-sub-btn" data-pmode="premier">Premier</button><button class="cs2-sub-btn active" data-pmode="comp">Competitivo</button><button class="cs2-sub-btn" data-pmode="dm">Mata-mata</button><button class="cs2-sub-btn" data-pmode="tdm">Mata-mata em equipe</button></div><div id="cs2-train-subbar" class="cs2-subbar2 hidden"><button class="cs2-sub-btn active" data-tmode="training">Mira</button><button class="cs2-sub-btn" data-tmode="practice">Livre</button><button class="cs2-sub-btn" data-tmode="comp">Competitivo</button><button class="cs2-sub-btn" data-tmode="premier">Premier</button><button class="cs2-sub-btn" data-tmode="dm">Mata-mata</button><button class="cs2-sub-btn" data-tmode="tdm">Mata-mata em equipe</button><button class="cs2-sub-btn" data-tmode="bhop">Bhop</button></div><div class="cs2-play-main"><div class="cs2-play-left"><div id="play-prime-badge" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.38);border-radius:4px;cursor:pointer"><span style="font-size:15px">🛡️</span><div><div id="play-prime-txt" style="font-size:12px;font-weight:800;color:#4ade80;letter-spacing:.05em">PRIME ATIVADO</div><div class="mono" id="play-lvl-txt" style="font-size:10px;color:#cbd5e1">Nível 10</div></div></div><div class="section-h" style="margin-top:4px">Opções da Partida</div><div id="play-dyn-info" style="padding:8px 10px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.32);border-radius:4px;font-size:11px;color:#cbd5e1;line-height:1.4"><div style="font-weight:800;color:#7dd3fc;font-size:10px;letter-spacing:.08em;text-transform:uppercase">Dificuldade Dinâmica</div><div id="play-dyn-lbl" style="margin-top:2px">Ajustada automaticamente ao seu Nível, Patente e desempenho na partida (5v5).</div></div><div id="play-bot-opts" class="hidden" style="display:flex;flex-direction:column;gap:8px"><div class="field"><label>Dificuldade dos Bots</label><select id="sel-diff"><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option><option value="expert">Especialista</option></select></div><div class="field"><label>Quantidade de Bots <span id="val-bots" class="mono">9</span></label><input id="sel-bots" type="range" min="1" max="9" step="1" value="9"></div></div><div class="field"><label>Lado Preferido</label><select id="sel-side"><option value="CT">CT</option><option value="T">TR</option></select></div><div class="field"><label>Nome / Tag</label><div style="display:flex;gap:5px"><input id="inp-clantag" type="text" placeholder="TAG (10)" maxlength="10" style="width:94px"><input id="inp-clancolor" type="color" value="#38bdf8" title="Cor da Tag" style="width:30px;height:30px;padding:1px;border:1px solid #334155;border-radius:5px;background:#020617;cursor:pointer"><input id="inp-username" type="text" placeholder="Username" maxlength="18" style="flex:1"></div></div><div class="hidden"><select id="sel-map"><option value="dust2">Dust2</option><option value="miragego">Mirage GO</option><option value="grandmirage">Grand Mirage</option><option value="factory">Factory</option><option value="ancient">Ancient</option><option value="poolday">Pool Day</option></select><select id="sel-mode"><option value="premier">Premier</option><option value="comp">Competitive</option><option value="dm">DM</option><option value="tdm">TDM</option><option value="training">Training</option><option value="practice">Practice</option><option value="bhop">Bhop</option></select><span id="disp-fullname">Striker</span><div id="play-rank-strip"></div><span id="stat-kills">0</span><span id="stat-deaths">0</span><span id="stat-kd">0</span><span id="stat-hs">0%</span><span id="stat-rwon">0</span><span id="stat-mwon">0</span><span id="stat-plant">0/0</span></div></div><div id="cs2-play-posters" class="cs2-posters"></div></div><div class="cs2-play-foot"><div style="display:flex;align-items:center;gap:12px"><div style="background:linear-gradient(135deg,#1d4ed8,#0f172a);border:1px solid rgba(96,165,250,0.45);padding:7px 14px;border-radius:3px"><div style="font-size:10px;font-weight:800;color:#93c5fd;letter-spacing:.08em">Modo escolhido</div><div id="cs2-foot-mode" style="font-size:12px;font-weight:700;color:#fff">Competitivo · Vença partidas</div></div></div><button id="btn-play-bots" class="cs2-ok-btn">Jogar</button></div></section><section id="panel-loadout" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Equipamento</h2><div class="st-sub">Monte o conjunto de cada lado.</div></div></div><div class="cs2-ld-top"><div id="cs2-ld-ct" class="cs2-ld-side ct"><div class="cs2-ld-head"><span class="cs2-ld-badge ct">Contraterroristas</span><button class="btn btn-sm" id="btn-ld-inspect-ct">Inspecionar 3D</button></div><div id="cs2-ld-cols-ct" class="cs2-ld-cols"></div></div><div id="cs2-ld-tr" class="cs2-ld-side tr dim"><div class="cs2-ld-head"><span class="cs2-ld-badge tr">Terroristas</span><button class="btn btn-sm" id="btn-ld-inspect-tr">Inspecionar 3D</button></div><div id="cs2-ld-cols-tr" class="cs2-ld-cols"></div></div></div><div class="cs2-ld-bot"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><strong id="cs2-ld-sel-title" style="font-size:14px;color:#fff">AK-47</strong><span id="cs2-ld-sel-skin" class="mono" style="font-size:12px;color:#facc15">Asiimov</span></div><div style="display:flex;gap:6px"><button id="btn-ld-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">Oficina</button><button id="btn-ld-knife" class="btn btn-sm">Facas</button><button id="btn-ld-open3d" class="btn btn-sm btn-primary">Abrir Preview 3D</button></div></div><div id="cs2-ld-skins" class="cs2-skin-strip"></div></div></section><section id="panel-inventory" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Inventário</h2><div class="st-sub">Suas armas, facas, luvas e pinturas.</div></div></div><div class="cs2-subbar2" id="cs2-inv-filters"><button class="cs2-sub-btn active" data-invcat="all">Tudo</button><button class="cs2-sub-btn" data-invcat="pistol">Pistolas</button><button class="cs2-sub-btn" data-invcat="mid">Intermediárias</button><button class="cs2-sub-btn" data-invcat="rifle">Rifles</button><button class="cs2-sub-btn" data-invcat="sniper">Precisão</button><button class="cs2-sub-btn" data-invcat="knife">Facas</button><button class="cs2-sub-btn" data-invcat="glove">Luvas</button><button id="btn-inv-stickers" class="cs2-sub-btn" style="margin-left:auto;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.55);color:#fde047;border-radius:4px">Oficina</button></div><div id="cs2-inv-grid" class="cs2-inv-grid"></div><div id="cs2-inv-drawer" class="cs2-inv-drawer"><div style="display:flex;justify-content:space-between;align-items:center"><div><strong id="cs2-inv-cur-w" style="font-size:14px">AK-47</strong> <span id="cs2-inv-cur-s" class="mono" style="color:#facc15;font-size:12px;margin-left:6px">Asiimov</span></div><button id="btn-inv-3d" class="btn btn-sm btn-primary">Inspecionar em 3D</button></div><div id="cs2-inv-skins" class="cs2-skin-strip"></div></div></section><section id="panel-store" class="menu-panel hidden"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px"><div><div style="font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff">Loja</div><div style="font-size:11px;color:#94a3b8">Ganhe dinheiro vencendo partidas (Premier +$500 · Competitivo +$350 · Mata-Mata/Bhop +$150) e gire caixas para desbloquear pinturas.</div></div><div style="display:flex;align-items:center;gap:10px"><div class="cs2-coins-pill" style="font-size:14px;height:36px;padding:0 14px 0 10px"><span class="cs2-coins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3 2 2.8 4.5 3.4 4.5 1.6 4.5 3.6-2 3-4.5 3-4.5-1.2-4.5-3"/></svg></span><span id="store-coins-val">$600</span></div><div class="mono" style="font-size:11px;color:#cbd5e1">Desbloqueadas: <strong id="store-owned-cnt" style="color:#facc15">0</strong></div></div></div><div id="store-cases-grid" class="case-grid"></div><div class="section-h" style="margin-top:8px">Conteúdo Possível &amp; Chances</div><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#cbd5e1"><span><strong style="color:#d32ce6">■ Classified (52%)</strong>: Asiimov, Case Hardened, Red quad</span><span><strong style="color:#eb4b4b">■ Covert (38%)</strong>: Fade Red to black, Printstream, Gold Arabesque, Dragon Lore / Ember, Tiger Tooth, Crimson Web</span><span><strong style="color:#facc15">★ Item Especial Raro — Faca (10% / 45% na Caixa Facas)</strong>: Karambit, Butterfly, M9 Bayonet, Tactical (incl. Doppler Ruby, Emerald, Sapphire!)</span></div><div class="section-h" style="margin-top:6px">Últimos Drops</div><div id="store-recent-drops" class="cs2-skin-strip"></div></section><section id="panel-ranks" class="menu-panel hidden"><div class="ranks-hero"><div class="rank-box"><div class="rank-box-h"><span>Perfil &amp; Requisitos</span><span id="rk-prime-pill" class="prime-pill on">PRIME ATIVO</span></div><div style="display:flex;justify-content:space-between;align-items:baseline"><span id="rk-level-lbl" style="font-size:16px;font-weight:800">Nível 10</span><span id="rk-xp-lbl" class="mono" style="font-size:10px;color:var(--tx2)">0 / 5000 XP</span></div><div class="xp-bar"><div id="rk-xp-fill" class="xp-fill" style="width:0%"></div></div><div style="display:flex;gap:6px;margin-top:4px"><button id="btn-toggle-prime" class="btn btn-sm" style="flex:1">Alternar Prime</button><button id="btn-new-season" class="btn btn-sm" style="flex:1">Nova Temporada</button></div></div><div class="rank-box"><div class="rank-box-h"><span>Competitivo (18 Patentes)</span><span id="rk-comp-wl" class="mono">0V / 0D</span></div><div id="rk-comp-badge" style="display:flex;align-items:center;gap:10px"></div><div id="rk-comp-prog" class="mono" style="font-size:10px;color:var(--tx2)"></div></div><div class="rank-box"><div class="rank-box-h"><span>Modo Premier · Temp. <span id="rk-season-num">1</span></span><span id="rk-prem-wl" class="mono">0V / 0D</span></div><div id="rk-prem-badge" style="display:flex;align-items:center;gap:10px"></div><div id="rk-prem-prog" class="mono" style="font-size:10px;color:var(--tx2)"></div></div></div><div class="section-h">Patentes do competitivo</div><div id="ranks-comp-grid" class="rank-grid"></div><div id="ranks-map-row" class="map-ranks-row"></div><div class="section-h" style="margin-top:10px">Premier — Faixas de Cores do Rating STRIKE &amp; Medalha Sazonal</div><div id="ranks-premier-tiers" class="prem-tier-grid"></div><div id="ranks-medal-box" style="margin-top:8px;padding:8px 10px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"></div><div style="font-size:11px;color:var(--tx2);line-height:1.45;margin-top:6px"><strong>Como funciona o Premier:</strong> exige <strong>Prime Status</strong> + <strong>Nível de Perfil 10</strong> · <strong>5v5</strong> com sistema de <strong>Pick &amp; Ban</strong> de mapas · vitória em <strong>13 rounds (MR12)</strong> com <strong>Overtime</strong> em 12×12 ($10.000) · vença <strong>10 partidas</strong> na temporada para revelar seu Rating STRIKE e <strong>25 vitórias com rating ativo</strong> para conquistar a <strong>Medalha Sazonal</strong>.</div></section><section id="panel-global" class="menu-panel hidden">
   <div class="section-h" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
     <span>🏆 TOP GLOBAL — CLASSIFICAÇÃO MUNDIAL</span>
     <span id="fb-cloud-badge" class="mono" style="font-size:11px;color:#4ade80">● Servidor Online</span>
@@ -3968,6 +3989,20 @@ class ProceduralAudio {
       this._connectSpatial(o, s, 0),
       n.start(i),
       n.stop(i + 0.09));
+  }
+  /* bala na agua: estalo grave e chiado que desce */
+  playAgua(e, t, a, f = 1) {
+    if (!this.unlocked || !this.ctx || !this.noiseBuf) return;
+    const s = this._spatial(e, t, a, 0.1, 55);
+    if (s.gain < 0.03) return;
+    const i = this.ctx.currentTime, n = this.ctx.createBufferSource(), b = this.ctx.createBiquadFilter(), g = this.ctx.createGain(), o = this.ctx.createOscillator(), h = this.ctx.createGain(), r = 0.85 + 0.3 * Math.random();
+    n.buffer = this.noiseBuf; b.type = "bandpass"; b.Q.value = 0.8;
+    b.frequency.setValueAtTime(2600 * r, i); b.frequency.exponentialRampToValueAtTime(620 * r, i + 0.26);
+    g.gain.setValueAtTime(0.0001, i); g.gain.exponentialRampToValueAtTime(0.42 * f * s.gain, i + 0.012); g.gain.exponentialRampToValueAtTime(0.0008, i + 0.34);
+    o.frequency.setValueAtTime(340 * r, i); o.frequency.exponentialRampToValueAtTime(95, i + 0.11);
+    h.gain.setValueAtTime(0.22 * f * s.gain, i); h.gain.exponentialRampToValueAtTime(0.0008, i + 0.13);
+    n.connect(b); b.connect(g); o.connect(h); this._connectSpatial(g, s, 0.2); this._connectSpatial(h, s, 0);
+    n.start(i, Math.random() * 0.3); n.stop(i + 0.36); o.start(i); o.stop(i + 0.14);
   }
   playRicochet(e, t, a) {
     if (!this.unlocked || !this.ctx) return;
@@ -18482,6 +18517,7 @@ if(vm&&W.ring&&this.nW<NV_MAXW)animateRing(this,W,A,shooter,L);
     this.cima(w.id, "knife" === w.cat && "t" === cl ? "p" : cl, u, st, (e.plantProg > 0 ? 0 : e.pitch || 0) + br - tag, st.gi);
     this.cadeia(st.oa, st.oe);
     this.terceira(e, w, st, cl, u);
+    this.cegoTP(e, w, st, cl, pas);
     const B = nvYXZ(e.x, e.y, e.z, e.yaw, 0, 0, NV_S);
 const cutoff=this.r.resScale<.8?12:this.r.resScale<1?18:27;
 st.lo=d>cutoff+(st.lo?-1:1);
@@ -19003,6 +19039,32 @@ st.lo=d>cutoff+(st.lo?-1:1);
     for (let e = 0; e < 4; e++) this.qb[4 * j + e] = A.q[e];
     for (let e = 0; e < 3; e++) this.P[3 * j + e] = A.p[e];
     return A;
+  }
+  /* cego pela flash: o antebraco esquerdo tapa os olhos, a cabeca foge da luz e a arma baixa na mao direita */
+  cegoTP(e, w, st, cl, pas) {
+    const quer = e.flashT > 0.3 && "r" !== cl && !(e.plantProg > 0) && !(e.defuseProg > 0) ? 1 : 0;
+    st.cg = Math.max(0, Math.min(1, (st.cg || 0) + (quer ? pas / 0.16 : -pas / 0.4)));
+    if (st.cg <= 0) return;
+    const k = nvSuave(st.cg), I = this.I, P = this.P, Q = this.qb, t = this.agora + e.id * 1.7, le = (j) => [P[3 * j], P[3 * j + 1], P[3 * j + 2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+      gira = (rs, c, x, y, z) => { const q = nvQ(x * k, y * k, z * k); for (const r of rs) this.giraRamo(r, c, q); };
+    // tronco recua e torce um pouco; a arma nao e filha dele e vai junto
+    const esp = I.Spine1 || I.Spine, filho = (r, a) => { for (let j = r; j > 0; j = this.pai[j]) if (j === a) return !0; return !1; }, soltos = [I.Arma, I.Arma_E].filter((r) => !filho(r, esp));
+    gira([esp, ...soltos], le(esp), 7 + 1.2 * Math.sin(t * 2.3), 6, 0);
+    // braco direito cai com a arma
+    const dir = [I.RightArm, ...[I.Arma].filter((r) => !filho(r, I.RightArm))];
+    gira(dir, le(I.RightArm), -17 + 1.5 * Math.sin(t * 1.9), -11, 0);
+    for (const [o, f] of [[I.Neck, 0.45], [I.Head, 0.55]]) gira([o], le(o), -20 * f, -16 * f, 5 * f);
+    // antebraco passa na frente dos olhos
+    const a = I.LeftArm, f = I.LeftForeArm, h = I.LeftHand, S = le(a), C = le(f), M = le(h), H = this.H, dist = (x, y) => Math.hypot(H[x][0] - H[y][0], H[x][1] - H[y][1], H[x][2] - H[y][2]), l1 = dist(f, a), l2 = dist(h, f),
+      cab = le(I.Head), pc = 4 * I.Head, fr = nvQV(Q, pc, 0, 0.14, -0.2, [0, 0, 0]), olho = [cab[0] + fr[0], cab[1] + fr[1] + 0.008 * Math.sin(t * 2.7), cab[2] + fr[2]];
+    let d = nvU([-0.24, 0.76, -0.64]);
+    const cot = [0, 1, 2].map((i) => S[i] + d[i] * l1), v = nvU(sub(olho, cot)), mao = [0, 1, 2].map((i) => cot[i] + v[i] * l2), mist = (x, y) => nvU([0, 1, 2].map((i) => x[i] + (y[i] - x[i]) * k));
+    const d0 = nvU(sub(C, S)), v0 = nvU(sub(M, C)), d1 = mist(d0, nvU(sub(cot, S)));
+    this.giraRamo(a, S, nvArco(d0, d1));
+    const C2 = le(f);
+    this.giraRamo(f, C2, nvArco(nvU(sub(le(h), C2)), mist(v0, nvU(sub(mao, C2)))));
+    // punho solto, palma para fora
+    gira([h], le(h), 0, 0, 0);
   }
   /* gira um ramo inteiro de ossos em volta de um ponto (q = quaternio) */
   giraRamo(raiz, piv, q) {
@@ -21350,7 +21412,7 @@ _initPoolWater(target){
  const rects=MAPS.poolday.poolBasins.map(([x,X,z,Z])=>"vec4<f32>("+[x,X,z,Z].map(n=>n.toFixed(6)).join(",")+")").join(",");
  const mod=device.createShaderModule({label:"Pool Day water",code:COMMON_WGSL+`
  @group(0) @binding(0) var<uniform> frame : FrameUniforms;
- @group(0) @binding(1) var<uniform> sangue : array<vec4<f32>,16>; // x, z, raio, forca
+ @group(0) @binding(1) var<uniform> sangue : array<vec4<f32>,32>; // 0-15 sangue: x, z, raio, forca; 16-31 aneis de tiro: x, z, idade, forca
  struct PoolVertex {
    @builtin(position) clip:vec4<f32>,
    @location(0) world:vec3<f32>,
@@ -21369,7 +21431,18 @@ _initPoolWater(target){
    let t=frame.camPos.w;
    let xz=in.world.xz;
    let wave=sin(xz.x*5.5+t+sin(xz.y*4.0-t*0.7))+sin(xz.y*7.0+t*1.4+cos(xz.x*4.6+t));
-   let n=normalize(vec3<f32>(0.052*wave,1.0,0.064*cos(xz.y*6.4+t+wave)));
+   var anel=vec2<f32>(0.0); var crista=0.0; var espuma=0.0;
+   for(var i=16;i<32;i++){
+     let s=sangue[i];
+     if(s.w>0.0){
+       let dv=xz-s.xy; let d=length(dv); let R=0.05+1.15*(1.0-exp(-1.5*s.z)); let k=(d-R)/(0.055+0.10*s.z);
+       let v=max(0.0,1.0-s.z/1.7); let env=exp(-k*k*0.45)*v*v*s.w;
+       anel+=dv/max(d,0.01)*env*sin(k*2.6); crista+=env*cos(k*2.6);
+       let rasga=0.75+0.25*sin(atan2(dv.y,dv.x)*9.0+s.x*7.0);
+       espuma+=s.w*(exp(-d*d/(0.004+0.05*s.z))*max(0.0,1.0-s.z*2.2)+0.55*exp(-k*k*1.6)*max(0.0,1.0-s.z*1.5)*rasga);
+     }
+   }
+   let n=normalize(vec3<f32>(0.052*wave+anel.x*0.75,1.0,0.064*cos(xz.y*6.4+t+wave)+anel.y*0.75));
    let view=normalize(frame.camPos.xyz-in.world);
    let edge=pow(clamp(1.0-abs(dot(n,view)),0.0,1.0),3.0);
    let glint=pow(max(0.0,dot(reflect(-normalize(frame.sunDir.xyz),n),view)),58.0);
@@ -21382,7 +21455,9 @@ _initPoolWater(target){
    }
    let verm=pow(1.0-limpa,0.75);
    let cor=mix(surface,vec3<f32>(0.34,0.004,0.002),verm*0.97);
-   return vec4<f32>(cor*(0.94+0.055*wave)+vec3<f32>(glint*0.7),mix(0.42+0.37*edge,0.93,verm));
+   let esp=clamp(espuma,0.0,1.0);
+   let fim=mix(cor*(0.94+0.055*wave+0.55*crista)+vec3<f32>(glint*0.7),vec3<f32>(0.86,0.95,0.98),esp*0.9);
+   return vec4<f32>(fim,max(mix(0.42+0.37*edge,0.93,verm),max(esp*0.92,min(0.85,0.5+abs(crista)*0.6)*step(0.02,abs(crista)))));
  }`});
  this.waterPipe=device.createRenderPipeline({
    layout:"auto",vertex:{module:mod,entryPoint:"vs_pool"},
@@ -21396,8 +21471,8 @@ _initPoolWater(target){
  if(!this.waterSg||this._waterDev!==device){
   this._waterDev=device;
   this.waterSg?.destroy();
-  this.waterSg=device.createBuffer({size:256,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
-  this.waterSgD=new Float32Array(64);
+  this.waterSg=device.createBuffer({size:512,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+  this.waterSgD=new Float32Array(128);
  }
  this.waterBG=device.createBindGroup({layout:this.waterPipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:this.frameBuf}},{binding:1,resource:{buffer:this.waterSg}}]});
 }
@@ -21418,6 +21493,109 @@ _initSmoke(target){
   this.smokeFilter=d.createSampler({minFilter:"linear",magFilter:"linear",addressModeU:"repeat",addressModeV:"repeat",addressModeW:"repeat"});
   this.gran=new GranadaGPU(this);
  }
+}
+/* marcas de tiro e sangue: so o trecho novo da fila sobe para a placa */
+poeMarcas(M){
+ this.marN=M?M.n:0;
+ if(!M)return;
+ if(this._marDev!==this.device)this._fazMarcas();
+ const q=this.device.queue;
+ if(this._marRef!==M){this._marRef=M;q.writeBuffer(this.marBuf,0,M.B,0,Math.max(1,M.n)*9)}
+ else for(const [a,b] of M.novo)q.writeBuffer(this.marBuf,a*36,M.B,a*9,(b-a)*9);
+ M.novo.length=0;
+}
+_fazMarcas(){
+ const d=this._marDev=this.device,m=d.createShaderModule({label:"Marcas",code:COMMON_WGSL+`
+@group(0) @binding(0) var<uniform> frame : FrameUniforms;
+struct O { @builtin(position) c:vec4<f32>, @location(0) uv:vec2<f32>, @location(1) luz:f32, @location(2) @interpolate(flat) x:vec3<f32>, };
+@vertex fn vs(@location(0) p:vec3<f32>,@location(1) uv:vec2<f32>,@location(2) luz:f32,@location(3) x:vec3<f32>)->O{ var o:O; o.c=frame.viewProj*vec4<f32>(p,1.0); o.uv=uv; o.luz=luz; o.x=x; return o; }
+fn hh(p:vec2<f32>)->f32{ return fract(sin(dot(p,vec2<f32>(127.1,311.7)))*43758.5453); }
+fn ru(p:vec2<f32>)->f32{ let i=floor(p); let f=fract(p); let u=f*f*(3.0-2.0*f); return mix(mix(hh(i),hh(i+vec2<f32>(1.0,0.0)),u.x),mix(hh(i+vec2<f32>(0.0,1.0)),hh(i+vec2<f32>(1.0,1.0)),u.x),u.y); }
+fn sobre(a:vec4<f32>,c:vec3<f32>,k:f32)->vec4<f32>{ let o=k+a.a*(1.0-k); return vec4<f32>((c*k+a.rgb*a.a*(1.0-k))/max(o,0.001),o); }
+/* buraco: fuligem, trincas, cratera lascada com luz de cima e o furo escuro no meio */
+fn furo(uv:vec2<f32>,s:f32,tipo:i32,luz:f32,px:f32)->vec4<f32>{
+  let sem=s*61.0; let cs=cos(sem); let sn=sin(sem);
+  let q=vec2<f32>(uv.x*cs-uv.y*sn,uv.x*sn+uv.y*cs);
+  let r=length(q); let dir=q/max(r,0.001); let ang=atan2(q.y,q.x);
+  let n1=ru(dir*1.5+sem); let n2=ru(dir*4.2+sem*1.7); let aa=px*0.7+0.012;
+  let luzD=-dot(uv/max(r,0.001),vec2<f32>(0.34,0.94));
+  var o=vec4<f32>(0.03,0.028,0.026,0.0);
+  if(tipo==2){
+    let Rb=0.17+0.025*n1; let R=0.36+0.05*n2;
+    o.a=0.34*(1.0-smoothstep(0.2,0.72,r));
+    let am=1.0-smoothstep(R-0.10,R,r); let incl=smoothstep(Rb,R,r);
+    o=sobre(o,vec3<f32>(0.33,0.35,0.38)*(0.75+0.55*luzD*(1.0-incl))*luz,am*0.85);
+    let beira=smoothstep(Rb-aa,Rb,r)*(1.0-smoothstep(Rb+0.035,Rb+0.075+aa,r));
+    o=sobre(o,vec3<f32>(0.80,0.83,0.87)*(0.75+0.45*luzD)*luz,beira*0.9);
+    return sobre(o,vec3<f32>(0.012,0.012,0.014),1.0-smoothstep(Rb-aa,Rb+aa,r));
+  }
+  if(tipo==1){
+    let e=vec2<f32>(uv.x,uv.y*0.42); let re=length(e); let fib=ru(vec2<f32>(uv.x*19.0+sem,uv.y*1.8+s*9.0));
+    let R=0.20+0.17*fib+0.05*n2; let Rb=0.145+0.03*n1;
+    o.a=0.28*(1.0-smoothstep(0.15,0.55,re));
+    let l=1.0-smoothstep(R-aa*0.6,R+aa*0.6,re);
+    o=sobre(o,mix(vec3<f32>(0.30,0.17,0.08),vec3<f32>(0.70,0.49,0.27),fib)*(0.85+0.3*luzD)*luz,l*0.95);
+    let fr=(1.0-smoothstep(0.012,0.012+aa,abs(uv.x+0.05*sin(uv.y*7.0+sem))))*(1.0-smoothstep(0.45,0.85,abs(uv.y)));
+    o=sobre(o,vec3<f32>(0.07,0.04,0.02),fr*0.7);
+    return sobre(o,vec3<f32>(0.018,0.012,0.009),1.0-smoothstep(Rb-aa,Rb+aa,r));
+  }
+  let R=0.27+0.17*n1+0.09*n2; let Rb=0.135+0.04*n1;
+  o.a=0.30*(1.0-smoothstep(R*0.8,0.80,r));
+  let sec=ang*0.95493+s*6.0+0.35*(ru(q*5.0+sem)-0.5); let idc=floor(sec); let a5=(fract(sec)-0.5)*r*1.0472;
+  let comp=R+0.12+0.42*hh(vec2<f32>(idc-6.0*floor(idc/6.0),floor(s*997.0)));
+  let tr=(1.0-smoothstep(0.004,0.010+aa*0.8,abs(a5)))*(1.0-smoothstep(comp-0.18,comp,r));
+  o=sobre(o,vec3<f32>(0.05,0.048,0.045),tr*0.62*min(1.0,0.03/max(px,0.001)));
+  let cr=1.0-smoothstep(R-aa,R+aa,r); let incl=smoothstep(Rb*0.8,R,r);
+  let gr=0.86+0.28*ru(q*15.0+sem)*1.0; let borda=smoothstep(R-0.09,R-0.02,r);
+  let pedra=mix(vec3<f32>(0.30,0.285,0.265),vec3<f32>(0.70,0.68,0.64),incl);
+  o=sobre(o,pedra*gr*(0.86+0.42*luzD*(1.0-0.5*incl)+0.12*borda)*luz*0.86,cr);
+  return sobre(o,vec3<f32>(0.014,0.013,0.012),1.0-smoothstep(Rb-aa,Rb+0.02+aa,r));
+}
+fn sang(uv:vec2<f32>,s:f32,parede:f32,luz:f32,px:f32)->vec4<f32>{
+  let seed=s*37.0; let cs=cos(seed); let sn=sin(seed);
+  let p=select(vec2<f32>(uv.x*cs-uv.y*sn,uv.x*sn+uv.y*cs),uv,parede>0.5);
+  let r=length(p); let dir=p/max(r,0.001);
+  // poca com beirada lisa e dedos de respingo saindo dela
+  let R=0.30+0.16*ru(dir*1.7+seed)+0.20*pow(ru(dir*4.5+seed*1.3),2.0)+0.06*(ru(p*8.0+seed)-0.5);
+  let aa=px*0.7+0.02;
+  var m=1.0-smoothstep(R-aa,R+aa,r); let dentro=clamp((R-r)/0.22,0.0,1.0);
+  // gotas soltas em volta, menores longe do centro
+  for(var k=0;k<2;k++){
+    let e=select(7.0,13.0,k==1); let g=p*e+seed*(1.0+f32(k)); let c=floor(g); let h=hh(c+17.0*f32(k)); let h2=hh(c.yx+5.0);
+    let ce=(c+0.5+0.5*(vec2<f32>(h2,fract(h*7.7))-0.5)-seed*(1.0+f32(k)))/e;
+    let rg=mix(0.12,0.40,fract(h*13.3))/e*(1.15-0.6*length(ce));
+    m=max(m,step(0.62,h)*step(length(ce),0.90)*(1.0-smoothstep(rg-aa*0.6,rg+aa*0.6,distance(p,ce))));
+  }
+  if(parede>0.5){
+    for(var k=0;k<4;k++){
+      let h=hh(vec2<f32>(f32(k)*3.1,floor(s*997.0))); let h2=fract(h*17.7); let x=(h-0.5)*0.62; let fim=-0.25-0.62*h2; let w=0.014+0.014*fract(h*31.0);
+      let lx=abs(p.x-x-0.012*sin(p.y*9.0+h*20.0));
+      m=max(m,(1.0-smoothstep(w,w+aa,lx))*step(p.y,0.0)*smoothstep(fim-aa,fim+aa,p.y));
+      m=max(m,1.0-smoothstep(w*1.7,w*1.7+aa,distance(p,vec2<f32>(x+0.012*sin(fim*9.0+h*20.0),fim))));
+    }
+  }
+  let br=pow(clamp(1.0-abs(ru(p*5.0+seed*2.0)-0.62)*5.0,0.0,1.0),3.0)*dentro;
+  let cor=mix(vec3<f32>(0.30,0.008,0.011),vec3<f32>(0.10,0.003,0.006),dentro)*luz+vec3<f32>(0.42,0.16,0.16)*br*0.35;
+  return vec4<f32>(cor,m*0.95);
+}
+@fragment fn fs(in:O)->@location(0) vec4<f32>{
+  let px=length(fwidth(in.uv)); let tipo=i32(in.x.x+0.5); let resta=in.x.z-frame.camPos.w;
+  let al=clamp(resta/select(4.0,${SANGUE_SOME}.0,tipo>2),0.0,1.0);
+  if(al<=0.0||max(abs(in.uv.x),abs(in.uv.y))>1.0){discard;}
+  var c:vec4<f32>;
+  if(tipo>2){ c=sang(in.uv,in.x.y,f32(tipo-3),in.luz,px); } else { c=furo(in.uv,in.x.y,tipo,in.luz,px); }
+  c.a*=al;
+  if(c.a<0.01){discard;}
+  return c;
+}`});
+ const L=d.createBindGroupLayout({entries:[{binding:0,visibility:GPUShaderStage.VERTEX|GPUShaderStage.FRAGMENT,buffer:{type:"uniform"}}]});
+ this.marBuf=d.createBuffer({size:MARCA_N*36,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST});
+ this._marRef=null;
+ this.marPipes=["rgba16float",this.format].map((fmt)=>d.createRenderPipeline({label:"Marcas "+fmt,layout:d.createPipelineLayout({bindGroupLayouts:[L]}),
+  vertex:{module:m,entryPoint:"vs",buffers:[{arrayStride:36,attributes:[{shaderLocation:0,offset:0,format:"float32x3"},{shaderLocation:1,offset:12,format:"float32x2"},{shaderLocation:2,offset:20,format:"float32"},{shaderLocation:3,offset:24,format:"float32x3"}]}]},
+  fragment:{module:m,entryPoint:"fs",targets:[{format:fmt,blend:{color:{srcFactor:"src-alpha",dstFactor:"one-minus-src-alpha",operation:"add"},alpha:{srcFactor:"one",dstFactor:"one-minus-src-alpha",operation:"add"}}}]},
+  primitive:{topology:"triangle-list"},depthStencil:{format:"depth32float",depthWriteEnabled:false,depthCompare:"less-equal"}}));
+ this.marBG=d.createBindGroup({layout:L,entries:[{binding:0,resource:{buffer:this.frameBuf}}]});
 }
 /* pinturas do mapa: uma malha so, refeita quando algo muda */
 poeSprays(L){
@@ -24578,6 +24756,7 @@ if(t.poolBasins){
  k.draw(4,t.poolBasins.length);S++;_+=2*t.poolBasins.length;
 }
 const before=temF?this.smokeStart:this.fxCount;
+if(this.marN>0&&this.marPipes){k.setPipeline(this.marPipes[+!!this.direct]);k.setBindGroup(0,this.marBG);k.setVertexBuffer(0,this.marBuf);k.draw(this.marN);S++;}
 if(this.sprN>0&&this.sprPipes){k.setPipeline(this.sprPipes[+!!this.direct]);k.setBindGroup(0,this.sprBG);k.setVertexBuffer(0,this.sprBuf);k.draw(this.sprN);S++;}
 if(before){this._drawFx(k,0,before);S++;}
 k.end();
@@ -25550,6 +25729,65 @@ function createPlayerSlot(e) {
     brain: null,
     prevKills: 0,
   };
+}
+/* ---- marcas de tiro e de sangue: cada uma e recortada nos triangulos do mapa, entao acaba na beirada e dobra na quina ---- */
+const MARCA_N = 18000, MARCA_G = new WeakMap(), MARCA_C = 1.5;
+/* triangulos do mapa perto de um ponto; a grade e montada uma vez por mapa */
+function trisGrade(m, c, R) {
+  let G = MARCA_G.get(m);
+  if (!G) {
+    const V = m.vertexData, I = m.indexData, T = new Float32Array(I.length * 4), g = new Map(), q = (v) => Math.floor(v / MARCA_C) + 2048;
+    for (let i = 0, k = 0; i < I.length; i += 3, k += 12) {
+      const a = 12 * I[i], b = 12 * I[i + 1], d = 12 * I[i + 2], ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], wx = V[d] - V[a], wy = V[d + 1] - V[a + 1], wz = V[d + 2] - V[a + 2];
+      let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      const l = Math.hypot(nx, ny, nz);
+      if (l < 1e-9) continue;
+      const s = nx * V[a + 3] + ny * V[a + 4] + nz * V[a + 5] < 0 ? -1 / l : 1 / l;
+      T.set([V[a], V[a + 1], V[a + 2], V[b], V[b + 1], V[b + 2], V[d], V[d + 1], V[d + 2], nx * s, ny * s, nz * s], k);
+      const x1 = q(Math.max(V[a], V[b], V[d])), z1 = q(Math.max(V[a + 2], V[b + 2], V[d + 2])), z0 = q(Math.min(V[a + 2], V[b + 2], V[d + 2]));
+      for (let x = q(Math.min(V[a], V[b], V[d])); x <= x1; x++) for (let z = z0; z <= z1; z++) { const h = x * 4096 + z, L = g.get(h); L ? L.push(k) : g.set(h, [k]); }
+    }
+    MARCA_G.set(m, (G = { T, g }));
+  }
+  const S = new Set(), T = G.T, q = (v) => Math.floor(v / MARCA_C) + 2048;
+  for (let x = q(c[0] - R); x <= q(c[0] + R); x++) for (let z = q(c[2] - R); z <= q(c[2] + R); z++) for (const k of G.g.get(x * 4096 + z) || []) {
+    let fora = !1;
+    for (let e = 0; e < 3 && !fora; e++) fora = Math.min(T[k + e], T[k + 3 + e], T[k + 6 + e]) > c[e] + R || Math.max(T[k + e], T[k + 3 + e], T[k + 6 + e]) < c[e] - R;
+    fora || S.add(k);
+  }
+  return [T, S];
+}
+/* malha da marca: [x, y, z, u, v, luz] por vertice. Faces de lado entram desdobradas, como um papel que contorna a quina */
+function moldaMarca(m, c, n, sz) {
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let u = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+  const k0 = dot(u, n); u = u.map((v, i) => v - n[i] * k0);
+  const ul = Math.hypot(...u); u = u.map((v) => v / ul);
+  const r = [u[1] * n[2] - u[2] * n[1], u[2] * n[0] - u[0] * n[2], u[0] * n[1] - u[1] * n[0]], sd = (m.lighting && Array.isArray(m.lighting.sunDir) && m.lighting.sunDir) || [0.4, 0.8, 0.3], sl = Math.hypot(...sd) || 1, S = [],
+    seco = m.poolBasins && c[1] > POOL_SURFACE, [T, L0] = trisGrade(m, c, sz * 1.5), fundo = Math.min(0.1, 0.03 + sz * 0.15);
+  for (const k of L0) {
+    const N = [T[k + 9], T[k + 10], T[k + 11]], fr = dot(N, n);
+    if (fr < -0.25) continue;
+    const dobra = fr < 0.3, e = N[0] * (T[k] - c[0]) + N[1] * (T[k + 1] - c[1]) + N[2] * (T[k + 2] - c[2]), Nr = dot(N, r), Nu = dot(N, u);
+    if (dobra && Math.abs(e) > sz) continue;
+    let L = [0, 3, 6].map((i) => { const x = T[k + i], y = T[k + i + 1], z = T[k + i + 2], q = [x - c[0], y - c[1], z - c[2]], D = dot(q, n), f = dobra ? D : 0; return [dot(q, r) - Nr * f, dot(q, u) - Nu * f, D, x, y, z]; });
+    const lim = [[0, 1, sz], [0, -1, sz], [1, 1, sz], [1, -1, sz], [2, 1, dobra ? (e >= 0 ? 0.004 : 1.5 * sz) : fundo], [2, -1, dobra ? (e >= 0 ? 1.5 * sz : 0.004) : fundo]];
+    seco && lim.push([4, -1, -POOL_SURFACE - 0.004]);
+    for (const [q, s, M] of lim) {
+      const O = [];
+      for (let i = 0; i < L.length; i++) {
+        const a = L[i], b = L[(i + 1) % L.length], x = M - s * a[q], y = M - s * b[q];
+        x >= 0 && O.push(a);
+        if (x >= 0 !== y >= 0) { const z = x / (x - y); O.push(a.map((v, j) => v + (b[j] - v) * z)); }
+      }
+      L = O;
+      if (L.length < 3) break;
+    }
+    if (L.length < 3) continue;
+    const luz = 0.8 + (0.6 * Math.max(0, dot(N, sd))) / sl, P = (p) => S.push(p[3] + N[0] * 0.008, p[4] + N[1] * 0.008, p[5] + N[2] * 0.008, p[0] / sz, p[1] / sz, luz);
+    for (let i = 1; i + 1 < L.length && S.length < 1080; i++) { P(L[0]); P(L[i]); P(L[i + 1]); }
+  }
+  return S;
 }
 function clampDecalToBox(dc, bx, sim) {
   if (!dc || !bx || bx.rx || bx.ry || bx.rz) return;
@@ -26589,6 +26827,8 @@ this.tracers[e]={active:false,owner:-1,wid:"",flash:false,endX:0,endY:0,endZ:0,t
   }
   clearWorldEffects(clearFeed = !1) {
     this.sangueAgua = [];
+    this.ondas = [];
+    this.marcas = null;
 this.contacts.fill(null);
 for(const p of this.players){p.radarEvent=null;p.lastRadarSerial=0;p.radarGround=null;p.radarJump=false;}
     this.c4Blast = null;
@@ -28757,6 +28997,42 @@ setShot(tr,p,w,x,y,z){
  tr.owner=p.id;tr.wid=w.id;tr.flash=false;tr.active=true;tr.t=.065;
  tr.endX=x;tr.endY=y;tr.endZ=z;
 }
+  /* tipo: 0 pedra/azulejo, 1 madeira, 2 metal, 3 sangue no chao, 4 sangue na parede. Fica numa fila circular ja pronta para a placa */
+  novaMarca(tipo, x, y, z, nx, ny, nz, sz, dura) {
+    if (tipo > 2 && !cfg("blood")) return;
+    const m = MAPS[this.mapId] || MAPS.grandmirage, l = Math.hypot(nx, ny, nz) || 1, S = moldaMarca(m, [x, y, z], [nx / l, ny / l, nz / l], sz), n = S.length / 6;
+    if (!n) return;
+    const M = (this.marcas = this.marcas || { B: new Float32Array(MARCA_N * 9), i: 0, n: 0, novo: [] });
+    if (M.i + n > MARCA_N) { M.B.fill(0, M.i * 9); M.novo.push([M.i, MARCA_N]); M.i = 0; }
+    const sem = Math.random(), fim = (this.time || 0) + dura;
+    for (let k = 0; k < n; k++) { const o = (M.i + k) * 9; for (let j = 0; j < 6; j++) M.B[o + j] = S[k * 6 + j]; M.B[o + 6] = tipo; M.B[o + 7] = sem; M.B[o + 8] = fim; }
+    M.novo.push([M.i, M.i + n]); M.i += n; M.n = Math.max(M.n, M.i);
+  }
+  /* buraco de bala; as marcas so somem com o tempo nos modos que limpam o mapa */
+  buraco(x, y, z, nx, ny, nz, mat, sz) {
+    this.novaMarca(mat === MAT_CRATE || mat === MAT_WOOD_DARK ? 1 : mat === MAT_METAL || mat === MAT_GUNMETAL ? 2 : 0, x, y, z, nx, ny, nz, sz, "dm" === this.mode || "tdm" === this.mode ? 24 : 1e6);
+  }
+  /* onde o tiro cruza a linha da agua: anel, respingo e som. Devolve se o fim do trecho esta dentro da piscina */
+  tiroNaAgua(m, x0, y0, z0, x1, y1, z1, f = 1) {
+    if (!m.poolBasins) return !1;
+    const a = y0 > POOL_SURFACE, b = y1 > POOL_SURFACE;
+    if (a !== b) {
+      const k = (y0 - POOL_SURFACE) / (y0 - y1), x = x0 + (x1 - x0) * k, z = z0 + (z1 - z0) * k;
+      if (basinAt(m, x, z)) this.respingo(x, z, f);
+      else return !1;
+    }
+    return !b;
+  }
+  respingo(x, z, f) {
+    const L = (this.ondas = this.ondas || []), R = Math.random, y = POOL_SURFACE;
+    L.length >= 16 && L.shift();
+    L.push({ x, z, f, t: 0 });
+    // coluna fina que sobe, gotas em volta e um pouco de nevoa
+    for (let i = 0; i < 7; i++) this.gfx.p(1, x + 0.02 * (R() - 0.5), y + 0.03, z + 0.02 * (R() - 0.5), { vy: (0.9 + 0.5 * i) * f, g: 8.5, s0: 0.05 + 0.006 * (7 - i), s1: (0.15 - 0.008 * i) * f, vida: 0.3 + 0.045 * i, r: 0.95, gg: 1.05, b: 1.12, a: 0.6 });
+    for (let i = 0; i < Math.round(16 * f); i++) { const an = R() * 6.28, v = 0.35 + 1.2 * R(); this.gfx.p(2, x, y + 0.04, z, { vx: Math.cos(an) * v, vy: (1.6 + 3.1 * R()) * f, vz: Math.sin(an) * v, g: 10, s0: 0.017, s1: 0.011, vida: 0.4 + 0.25 * R(), r: 0.95, gg: 1.1, b: 1.2, a: -1 }); }
+    const ag = this.time || 0;
+    if (ag !== this._somAgua) { this._somAgua = ag; AUDIO.playAgua(x, y, z, f); }
+  }
   /* marca na parede vinda da rede: [x,y,z,nx,ny,nz] */
   marca(f, modo, sz) {
     const d = this.decals[this.decalHead++ % this.decals.length];
@@ -28770,8 +29046,9 @@ setShot(tr,p,w,x,y,z){
     dx /= L; dy /= L; dz /= L;
     const m = MAPS[this.mapId] || MAPS.grandmirage, h = raycastMap(m, x, y, z, dx, dy, dz, L + 0.35, !1);
     if (!h.hit) return;
-    const pes = "sniper" === w.cat || "deagle" === w.id || "r8" === w.id, d = this.marca([h.px, h.py, h.pz, h.nx, h.ny, h.nz], pes ? 20 : 3, pes ? 0.16 : w.pellets > 1 ? 0.066 : "rifle" === w.cat ? 0.1 : 0.072);
-    h.colIdx >= 0 && clampDecalToBox(d, m.colliders[h.colIdx], this);
+    if (this.tiroNaAgua(m, x, y, z, h.px, h.py, h.pz, w.pellets > 1 ? 0.6 : 1)) return;
+    const pes = "sniper" === w.cat || "deagle" === w.id || "r8" === w.id;
+    this.buraco(h.px, h.py, h.pz, h.nx, h.ny, h.nz, h.colIdx >= 0 ? m.colliders[h.colIdx].mat : -1, pes ? 0.15 : w.pellets > 1 ? 0.07 : "rifle" === w.cat ? 0.11 : 0.085);
   }
   traceBullet(e, t, a, s, i, n, o, r, l) {
     const maxR = t.range || 160,
@@ -28806,7 +29083,14 @@ setShot(tr,p,w,x,y,z){
       dmgMul = 1.0,
       penCnt = 0,
       finalT = maxR;
+    a.poolBasins && this.tiroNaAgua(a, s, i, n, s + o * firstWallD, i + r * firstWallD, n + l * firstWallD, t.pellets > 1 ? 0.6 : 1);
     const hitWall = (ox, oy, oz, nx, ny, nz, bx, isExit = !1) => {
+      // dentro da piscina a agua segura a bala: nada de buraco no fundo
+      if (a.poolBasins && oy < POOL_SURFACE && basinAt(a, ox + nx * 0.05, oz + nz * 0.05)) return;
+      if ("zeus" !== t.id) {
+        const gr = "sniper" === t.cat || "deagle" === t.id || "r8" === t.id;
+        return this.buraco(ox, oy, oz, nx, ny, nz, bx ? bx.mat : -1, (gr ? 0.15 : t.pellets > 1 ? 0.07 : "rifle" === t.cat ? 0.11 : 0.085) * (isExit ? 1.25 : 1));
+      }
       const dc = this.decals[this.decalHead++ % this.decals.length];
       const isZeus = "zeus" === t.id,
         isAwp = "awp" === t.id,
@@ -29121,26 +29405,8 @@ this.setShot(tr,e,t,s+o*endD,i+r*endD,n+l*endD);
       if (_bh.hit && !this.sangueNaAgua(a, _hx, _hy, _hz, _bh.px, _bh.py, _bh.pz)) {
         const _distW = _bh.t,
           _isW = Math.abs(_bh.ny) < 0.55;
-        const _bd = this.decals[this.decalHead++ % this.decals.length];
-        const _bsz = Math.min(
-          1.15,
-          (_isHS ? 0.54 : 0.36) + _distW * 0.055 + Math.random() * 0.16 + ("sniper" === t.cat ? 0.18 : 0),
-        );
-        _bd.active = !0;
-        _bd.x = _bh.px;
-        _bd.y = _bh.py;
-        _bd.z = _bh.pz;
-        _bd.nx = _bh.nx;
-        _bd.ny = _bh.ny;
-        _bd.nz = _bh.nz;
-        _bd.t = SANGUE_T;
-        _bd.sz = _bsz;
-        _bd.r = Math.random();
-        _bd.g = _isW ? 1 : 0;
-        _bd.b = 0.05;
-        _bd.mode = 23;
-        if (_bh.colIdx >= 0 && a.colliders && _bh.colIdx < a.colliders.length)
-          clampDecalToBox(_bd, a.colliders[_bh.colIdx], this);
+        const _bsz = Math.min(1.15, (_isHS ? 0.54 : 0.36) + _distW * 0.055 + Math.random() * 0.16 + ("sniper" === t.cat ? 0.18 : 0));
+        this.novaMarca(_isW ? 4 : 3, _bh.px, _bh.py, _bh.pz, _bh.nx, _bh.ny, _bh.nz, _bsz, SANGUE_T);
       }
       this.applyDamage(e.id, bestP, Math.max(1, Math.floor(dmg)), t.name, _isHS, bestWB);
     }
@@ -29999,6 +30265,7 @@ radarSound(this,e,"grenade"),
       }
     }
     if (e.poolBasins) {
+      if (this.ondas) for (let k = this.ondas.length - 1; k >= 0; k--) (this.ondas[k].t += t) >= 1.7 && this.ondas.splice(k, 1);
       const L = (this.sangueAgua = this.sangueAgua || []);
       for (let k = L.length - 1; k >= 0; k--) (L[k].t += t) >= L[k].dur && L.splice(k, 1);
       for (const p of this.players) {
@@ -30033,43 +30300,14 @@ radarSound(this,e,"grenade"),
       if (dist > 0.002) {
         const rh = raycastMap(e, ox, oy, oz, dx / dist, dy / dist, dz / dist, dist + 0.04, !1);
         if (rh.hit) {
-          const dc = this.decals[this.decalHead++ % this.decals.length];
-          const isW = Math.abs(rh.ny) < 0.55;
-          dc.active = !0;
-          dc.x = rh.px;
-          dc.y = rh.py;
-          dc.z = rh.pz;
-          dc.nx = rh.nx;
-          dc.ny = rh.ny;
-          dc.nz = rh.nz;
-          dc.t = SANGUE_T;
-          dc.sz = (b.hs ? 0.34 : 0.22) + Math.random() * 0.24;
-          dc.r = Math.random();
-          dc.g = isW ? 1 : 0;
-          dc.b = 0.05;
-          dc.mode = 23;
-          if (rh.colIdx >= 0 && e.colliders && rh.colIdx < e.colliders.length)
-            clampDecalToBox(dc, e.colliders[rh.colIdx], this);
+          this.novaMarca(Math.abs(rh.ny) < 0.55 ? 4 : 3, rh.px, rh.py, rh.pz, rh.nx, rh.ny, rh.nz, (b.hs ? 0.34 : 0.22) + Math.random() * 0.24, SANGUE_T);
           b.active = !1;
           landed = !0;
         }
       }
       if (!landed) {
         if (ny <= 0.015 && !basinAt(e, nx, nz)) {
-          const dc = this.decals[this.decalHead++ % this.decals.length];
-          dc.active = !0;
-          dc.x = nx;
-          dc.y = 0.014;
-          dc.z = nz;
-          dc.nx = 0;
-          dc.ny = 1;
-          dc.nz = 0;
-          dc.t = SANGUE_T;
-          dc.sz = (b.hs ? 0.28 : 0.18) + Math.random() * 0.2;
-          dc.r = Math.random();
-          dc.g = 0;
-          dc.b = 0.05;
-          dc.mode = 23;
+          this.novaMarca(3, nx, 0.005, nz, 0, 1, 0, (b.hs ? 0.28 : 0.18) + Math.random() * 0.2, SANGUE_T);
           b.active = !1;
         } else {
           b.x = nx;
@@ -31466,9 +31704,11 @@ e.novo.cam[0]=this.camX;e.novo.cam[1]=this.camY;e.novo.cam[2]=this.camZ;
         );
     }
     e.poeSprays && e.poeSprays(this.sprays);
+    e.poeMarcas && e.poeMarcas(this.marcas);
     if (e.waterSgD) {
       e.waterSgD.fill(0);
       cfg("blood") && (this.sangueAgua || []).forEach((s, i) => i < 16 && e.waterSgD.set([s.x, s.z, ...this.forcaSangue(s)], 4 * i));
+      (this.ondas || []).forEach((s, i) => i < 16 && e.waterSgD.set([s.x, s.z, s.t, s.f], 64 + 4 * i));
     }
     let _spSlot = 0;
     const _spBase = 128 * 16 * 12,
@@ -40052,6 +40292,24 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     setTimeout(confere, 2500);
     setInterval(() => { document.hidden || (nova ? vai() : Date.now() - ult > 120000 && confere()); }, 3000);
     for (const [o, k] of [[document, "visibilitychange"], [window, "pageshow"], [window, "online"]]) o.addEventListener(k, () => document.hidden || confere());
+  })();
+  /* a tela de carregamento so sai com placa de video, modelos e skins prontos e o menu ja desenhado */
+  (() => {
+    const C = window.CARREGA;
+    if (!C) return;
+    let t0 = performance.now(), tM = 0, q = 0;
+    C.poe(0.74, "Montando os mapas");
+    const v = setInterval(() => {
+      const ag = performance.now(), falhou = !e("gpu-fallback").classList.contains("hidden");
+      if (falhou || !C.vivo()) { clearInterval(v); C.some(); return; }
+      if (!r.ready) return C.poe(0.74 + 0.08 * (1 - Math.exp(-(ag - t0) / 4000)), "Ligando a placa de vídeo");
+      if (!r.novo) return ag - t0 > 40000 ? (clearInterval(v), C.some()) : C.poe(0.84, "Preparando os personagens");
+      tM = tM || ag;
+      // em celular fraco as skins podem demorar; depois de 15 s terminam por tras
+      if (!r.novo.folha && ag - tM < 15000) return C.poe(0.9 + 0.08 * (1 - Math.exp(-(ag - tM) / 5000)), "Preparando as skins");
+      C.poe(1, "Pronto");
+      if (++q > 3) { clearInterval(v); requestAnimationFrame(() => requestAnimationFrame(C.some)); setTimeout(C.some, 600); }
+    }, 100);
   })();
 })();
 </script></body></html>
