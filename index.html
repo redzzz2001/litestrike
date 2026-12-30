@@ -134,6 +134,29 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
 #mobile-hud{--u:1px;position:fixed;inset:0;z-index:8;pointer-events:none;display:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #mobile-hud.active{display:block}
 @media(pointer:coarse){#main-menu{top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right)}}
+#mobile-hud .mob-fant{display:none;position:fixed;border:1.5px dashed rgba(255,255,255,.6);background:rgba(12,16,22,.5);color:#fff;align-items:center;justify-content:center;font:700 calc(13*var(--u)) system-ui,sans-serif;pointer-events:auto}
+#mob-radar{border-radius:50%}#mob-vida{border-radius:6px;gap:calc(34*var(--u))}
+#mob-ed{display:none}
+body.edita-hud>:not(#gpu-canvas):not(#mobile-hud){visibility:hidden!important}
+#mobile-hud.edita{display:block;z-index:9990;pointer-events:auto;background:rgba(8,12,18,.38)}
+#mobile-hud.edita :is(#mob-aim-zone,#mob-joy-zone){display:none}
+#mobile-hud.edita .mob-fant,#mobile-hud.edita .mob-btn{display:flex}
+#mobile-hud.edita #mob-weapons{display:flex}#mobile-hud.edita .mob-wbtn{display:block;pointer-events:none}
+#mobile-hud.edita #mob-joy-base{pointer-events:auto}
+#mobile-hud.edita .sel{outline:2px solid #ffd257;outline-offset:3px}
+#mobile-hud.edita #mob-ed{display:block;position:absolute;z-index:5;top:0;left:50%;transform:translateX(-50%);width:min(300px,42vw);padding:8px 10px 2px;background:rgba(10,14,20,.9);border-radius:0 0 8px 8px;color:#fff;font:600 12px system-ui,sans-serif;pointer-events:auto;touch-action:auto}
+#mob-ed .l{display:grid;gap:6px;margin-bottom:6px}
+#mob-ed button{height:32px;border:0;border-radius:4px;background:#2a3441;color:#dfe6ee;font:700 12px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+#mob-ed button:active{filter:brightness(1.35)}
+#mob-ed button[aria-pressed=true],#mob-ed .salva{background:#ffd257;color:#14181f}
+#mob-ed svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#mob-ed label{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:1px;margin-bottom:4px}
+#mob-ed label b{font-variant-numeric:tabular-nums}
+#mob-ed input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#ffd257;touch-action:pan-x}
+#mob-ed label.off{opacity:.4;pointer-events:none}
+#mob-ed .msg{text-align:center;min-height:16px;margin-bottom:4px;color:#ffe7a6}
+#mob-ed .seta{height:22px;width:64px;margin:0 auto;background:none}
+#mob-ed.fecha :is(.msg,label){display:none}#mob-ed.fecha .seta svg{transform:rotate(180deg)}
 #mob-borda{position:absolute;visibility:hidden;width:env(safe-area-inset-left)}
 #mob-aim-zone{position:absolute;top:0;right:0;width:58%;height:100%;pointer-events:auto;touch-action:none}
 #mob-joy-zone{position:absolute;left:0;bottom:0;width:42%;height:76%;pointer-events:auto;touch-action:none}
@@ -718,7 +741,7 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
 <label id="ink-drop">＋ Importar ou arrastar imagem<input id="ink-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
 <div id="workshop-msg" role="status"></div>
 </div>
-</div><div id="vac-live-overlay" class="hidden"><div class="vac-box"><div class="vac-badge">🛡️ VAC LIVE · ANTI-CHEAT</div><div class="vac-title">PARTIDA CANCELADA</div><div style="font-size:13px;color:#fecaca;line-height:1.45">O sistema <strong>VAC Live</strong> detectou jogabilidade irregular nesta partida. A partida foi encerrada e não contabilizou pontos nem moedas.</div><div id="vac-reasons" class="vac-reasons"></div><div style="font-size:11px;color:#9ca3af">Dica: o DevMode é permitido livremente em <strong>Treinamento</strong> e <strong>Partida Livre (Sem Rank)</strong>.</div><button id="btn-vac-return" class="btn btn-primary" style="background:#dc2626;border-color:#f87171;min-width:210px;margin-top:4px">VOLTAR AO MENU</button></div></div><div id="pause-overlay" class="overlay hidden"><div class="modal" style="width:300px;display:flex;flex-direction:column;gap:10px"><strong>MATCH PAUSED</strong><button id="btn-resume" class="btn btn-primary btn-full">Resume Match</button><button id="btn-cfg-partida" class="btn btn-full">Configurações</button><button id="btn-quit-menu" class="btn btn-full">Return to Main Menu</button></div></div></div><div id="gpu-fallback" class="overlay hidden"><div class="modal" style="width:420px"><strong style="color:var(--acc)">Placa de vídeo indisponível</strong><p id="gpu-fallback-msg" style="margin:10px 0;color:var(--tx2);line-height:1.4"></p><button id="btn-dismiss-gpu" class="btn btn-sm">Fechar e ver o menu</button></div></div><div id="mobile-hud"><div id="mob-borda"></div><div id="mob-aim-zone"></div><div id="mob-joy-zone"></div><div id="mob-joy-base"><div id="mob-joy-knob"></div></div><button id="mob-fire" class="mob-btn " aria-label="Atirar"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="c" d="M9 10c0-4 1.4-6.6 3-8 1.6 1.4 3 4 3 8z"/><path class="c" d="M9 11.4h6V19H9z"/><path class="c" d="M8.3 20.3h7.4v1.9H8.3z"/></g></svg></button><button id="mob-fire2" class="mob-btn viva" aria-label="Atirar com a mão esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="c" d="M9 10c0-4 1.4-6.6 3-8 1.6 1.4 3 4 3 8z"/><path class="c" d="M9 11.4h6V19H9z"/><path class="c" d="M8.3 20.3h7.4v1.9H8.3z"/></g></svg></button><button id="mob-scope" class="mob-btn viva" aria-label="Ação secundária"></button><button id="mob-reload" class="mob-btn viva" aria-label="Recarregar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.8 2.6v4.3h-4.3"/><path class="c" d="M10 9h4v6.4h-4z"/></svg></button><button id="mob-crouch" class="mob-btn viva" aria-label="Agachar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c" cx="14.5" cy="6.6" r="2.3"/><path d="M13 10.6 8.6 13l4.6 2.2-.8 4.8M8.6 13l-3 4.6h3.6M14 11l3.6 2.2"/></svg></button><button id="mob-jump" class="mob-btn " aria-label="Pular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6M6 18l6-6 6 6"/></svg></button><button id="mob-inspect" class="mob-btn viva" aria-label="Inspecionar arma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle class="c" cx="12" cy="12" r="2.7"/></svg></button><button id="mob-use" class="mob-btn viva some" aria-label="Usar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500V6.200a1.500 1.500 0 0 1 3 0V11V4.700a1.500 1.500 0 0 1 3 0V11V6.200a1.500 1.500 0 0 1 3 0V14c0 4-2.200 6.500-5.500 6.500-3 0-4.300-1.600-6.800-6.300a1.500 1.500 0 0 1 2.500-1.500z"/></svg></button><div class="mob-topo"><button id="mob-pause" class="mob-btn " aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M4.500 12h15M4.500 17h15"/></svg></button><button id="mob-tab" class="mob-btn " aria-label="Placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h4.700v7M9.700 20V5h4.700v15M15.400 20v-10H20v10"/></svg></button><button id="mob-buy" class="mob-btn viva" aria-label="Loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500h2.600l2.200 10.700h9.700L20 8H6.600"/><circle class="c" cx="9.300" cy="19.200" r="1.600"/><circle class="c" cx="16.300" cy="19.200" r="1.600"/></svg><span></span></button></div><div id="mob-weapons" class="viva"><button class="mob-wbtn" data-slot="1" aria-label="Arma principal"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="2" aria-label="Pistola"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="3" aria-label="Faca"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="4" aria-label="Granadas"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="5" aria-label="C4"><canvas></canvas><i></i></button></div><div id="mob-gira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.700h2"/></svg><span>Vire o celular de lado para jogar</span></div></div><div id="cs2-acc-modal" class="fb-modal-bg hidden">
+</div><div id="vac-live-overlay" class="hidden"><div class="vac-box"><div class="vac-badge">🛡️ VAC LIVE · ANTI-CHEAT</div><div class="vac-title">PARTIDA CANCELADA</div><div style="font-size:13px;color:#fecaca;line-height:1.45">O sistema <strong>VAC Live</strong> detectou jogabilidade irregular nesta partida. A partida foi encerrada e não contabilizou pontos nem moedas.</div><div id="vac-reasons" class="vac-reasons"></div><div style="font-size:11px;color:#9ca3af">Dica: o DevMode é permitido livremente em <strong>Treinamento</strong> e <strong>Partida Livre (Sem Rank)</strong>.</div><button id="btn-vac-return" class="btn btn-primary" style="background:#dc2626;border-color:#f87171;min-width:210px;margin-top:4px">VOLTAR AO MENU</button></div></div><div id="pause-overlay" class="overlay hidden"><div class="modal" style="width:300px;display:flex;flex-direction:column;gap:10px"><strong>MATCH PAUSED</strong><button id="btn-resume" class="btn btn-primary btn-full">Resume Match</button><button id="btn-cfg-partida" class="btn btn-full">Configurações</button><button id="btn-quit-menu" class="btn btn-full">Return to Main Menu</button></div></div></div><div id="gpu-fallback" class="overlay hidden"><div class="modal" style="width:420px"><strong style="color:var(--acc)">Placa de vídeo indisponível</strong><p id="gpu-fallback-msg" style="margin:10px 0;color:var(--tx2);line-height:1.4"></p><button id="btn-dismiss-gpu" class="btn btn-sm">Fechar e ver o menu</button></div></div><div id="mobile-hud"><div id="mob-borda"></div><div id="mob-aim-zone"></div><div id="mob-joy-zone"></div><div id="mob-joy-base"><div id="mob-joy-knob"></div></div><button id="mob-fire" class="mob-btn " aria-label="Atirar"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="c" d="M9 10c0-4 1.4-6.6 3-8 1.6 1.4 3 4 3 8z"/><path class="c" d="M9 11.4h6V19H9z"/><path class="c" d="M8.3 20.3h7.4v1.9H8.3z"/></g></svg></button><button id="mob-fire2" class="mob-btn viva" aria-label="Atirar com a mão esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="c" d="M9 10c0-4 1.4-6.6 3-8 1.6 1.4 3 4 3 8z"/><path class="c" d="M9 11.4h6V19H9z"/><path class="c" d="M8.3 20.3h7.4v1.9H8.3z"/></g></svg></button><button id="mob-scope" class="mob-btn viva" aria-label="Ação secundária"></button><button id="mob-reload" class="mob-btn viva" aria-label="Recarregar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.8 2.6v4.3h-4.3"/><path class="c" d="M10 9h4v6.4h-4z"/></svg></button><button id="mob-crouch" class="mob-btn viva" aria-label="Agachar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c" cx="14.5" cy="6.6" r="2.3"/><path d="M13 10.6 8.6 13l4.6 2.2-.8 4.8M8.6 13l-3 4.6h3.6M14 11l3.6 2.2"/></svg></button><button id="mob-jump" class="mob-btn " aria-label="Pular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6M6 18l6-6 6 6"/></svg></button><button id="mob-inspect" class="mob-btn viva" aria-label="Inspecionar arma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle class="c" cx="12" cy="12" r="2.7"/></svg></button><button id="mob-use" class="mob-btn viva some" aria-label="Usar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500V6.200a1.500 1.500 0 0 1 3 0V11V4.700a1.500 1.500 0 0 1 3 0V11V6.200a1.500 1.500 0 0 1 3 0V14c0 4-2.200 6.500-5.500 6.500-3 0-4.300-1.600-6.800-6.300a1.500 1.500 0 0 1 2.500-1.500z"/></svg></button><div class="mob-topo"><button id="mob-pause" class="mob-btn " aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M4.500 12h15M4.500 17h15"/></svg></button><button id="mob-tab" class="mob-btn " aria-label="Placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h4.700v7M9.700 20V5h4.700v15M15.400 20v-10H20v10"/></svg></button><button id="mob-buy" class="mob-btn viva" aria-label="Loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500h2.600l2.200 10.700h9.700L20 8H6.600"/><circle class="c" cx="9.300" cy="19.200" r="1.600"/><circle class="c" cx="16.300" cy="19.200" r="1.600"/></svg><span></span></button></div><div id="mob-weapons" class="viva"><button class="mob-wbtn" data-slot="1" aria-label="Arma principal"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="2" aria-label="Pistola"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="3" aria-label="Faca"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="4" aria-label="Granadas"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="5" aria-label="C4"><canvas></canvas><i></i></button></div><div id="mob-radar" class="mob-fant">MAPA</div><div id="mob-vida" class="mob-fant"><span>100</span><span>30 / 90</span></div><div id="mob-ed"><div class="l" style="grid-template-columns:1fr 1fr"><button data-p="0">PRESET 1</button><button data-p="1">PRESET 2</button></div><div class="l" style="grid-template-columns:1fr 1fr 1fr"><button class="sai" aria-label="Sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M9.5 12H20M16 8l4 4-4 4"/></svg></button><button class="volta" aria-label="Restaurar o padrão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7.500 7.500 0 1 0 2.400-5.500"/><path d="M7.200 2.600v4.300h4.300"/></svg></button><button class="salva" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg></button></div><div class="msg" role="status"></div><label class="off"><span>Opacidade</span><b></b><input type="range" min="0" max="100" step="1" data-i="3"></label><label class="off"><span>Tamanho</span><b></b><input type="range" min="40" max="200" step="1" data-i="2"></label><button class="seta" aria-label="Recolher o painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div><div id="mob-gira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.700h2"/></svg><span>Vire o celular de lado para jogar</span></div></div><div id="cs2-acc-modal" class="fb-modal-bg hidden">
   <div class="fb-modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <div style="font-size:15px;font-weight:800;letter-spacing:.6px">STRIKE // CONTA DO JOGADOR</div>
@@ -1448,6 +1471,11 @@ function stLeExtras(o, d) {
   "string" == typeof o.cel_resolution && /^(auto|custom|\d{3,4}x\d{3,4})$/.test(o.cel_resolution) && (d.cel_resolution = o.cel_resolution);
   ["phoneAimAssist", "fogEnabled", "adaptiveRes", "uncappedFps", "invertY", "wheelJump", "muteBlur"].forEach(bo);
   "string" == typeof o.resolution && /^(auto|custom|\d{3,4}x\d{3,4})$/.test(o.resolution) && (d.resolution = o.resolution);
+  // desenho dos controles de toque: dois presets com [x, y, tamanho, opacidade] por botao
+  if (o.cel_hud && Array.isArray(o.cel_hud.l)) {
+    const lim = [[0, 1], [0, 1], [0.4, 2], [0, 1]];
+    d.cel_hud = { p: 1 === o.cel_hud.p ? 1 : 0, l: [0, 1].map((i) => { const s = o.cel_hud.l[i], x = {}; if (s && "object" == typeof s) for (const k in s) /^[a-z0-9]{2,10}$/.test(k) && Array.isArray(s[k]) && 4 === s[k].length && s[k].every(Number.isFinite) && (x[k] = s[k].map((v, j) => Math.max(lim[j][0], Math.min(lim[j][1], v)))); return x; }) };
+  }
   if (o.binds && "object" == typeof o.binds) { d.binds = {}; for (const k in o.binds) /^[A-Za-z0-9]{1,20}$/.test(k) && /^[A-Za-z0-9]{1,20}$/.test(o.binds[k]) && (d.binds[k] = o.binds[k]); }
   const c = o.crosshair;
   if (c && "object" == typeof c) { for (const k in MIRA_L) Number.isFinite(c[k]) && (d.crosshair[k] = Math.max(MIRA_L[k][0], Math.min(MIRA_L[k][1], c[k]))); for (const k of ["outline", "ext", "recoil"]) "boolean" == typeof c[k] && (d.crosshair[k] = c[k]); /^#[0-9a-fA-F]{6}$/.test(c.dotColor) && (d.crosshair.dotColor = c.dotColor); MIRA_F.some((x) => x[0] === c.style) && (d.crosshair.style = c.style); }
@@ -33878,7 +33906,7 @@ function hudRadar(g,a,m,n,hud){
 function drawRoster(g,a,w,h,n,m){
  const teams=["CT","T"].map(t=>a.players.filter(p=>p.active&&p.team===t));
  if(a.net?.role==="client")for(const list of teams)list.sort((p,q)=>(p.isBot?2:p.isLocal?1:0)-(q.isBot?2:q.isLocal?1:0));
- const u=Math.round(Math.min(246,w*.166,h*.29)*cfg("radarScale")/100),y=Math.round(u*.106),x=y+(HUD_TOQUE.on?HUD_TOQUE.esq:0);
+ const u=radarLado(w,h),y=Math.round(u*.106),x=y+(HUD_TOQUE.on?HUD_TOQUE.esq:0);
  const size=Math.floor(Math.min(46,h*.055,(w*.5-u-x-40)/Math.max(1,...teams.map(t=>t.length))));
  const hud={u,x,y,colors:new Map(),size};
  const mid=w/2,ct="#adddff",tr="#ffdb8a",planted=a.c4.state==="planted",time=Math.ceil(Math.max(0,planted?a.c4.timer:a.phaseTimer));
@@ -33916,14 +33944,18 @@ function drawRoster(g,a,w,h,n,m){
  hudGun(g,hudWeapon(a,p),X,bot+32,d*.83,12);
  });
  });
- hudRadar(g,a,m,n,hud);g.restore();return hud;
+ const rc=HUD_TOQUE.on&&HUD_TOQUE.radar;
+ if(rc){hud.u=Math.round(u*rc[2]);hud.x=rc[0]*w-hud.u/2;hud.y=rc[1]*h-hud.u/2;g.globalAlpha=rc[3]}
+ if(!rc||rc[3]>.02)hudRadar(g,a,m,n,hud);g.restore();return hud;
 }
 /* controles de toque na tela: on = ligados, u = escala deles */
-const HUD_TOQUE={on:!1,u:1,esq:0};
+const HUD_TOQUE={on:!1,u:1,esq:0,radar:null,vida:null};
+const radarLado=(w,h)=>Math.round(Math.min(246,w*.166,h*.29)*cfg("radarScale")/100);
 /* no celular as armas e o dinheiro ficam nos botoes; aqui so vida, colete e balas, acima deles */
 function vitaisToque(g,a,n,c,w,h){
  const u=HUD_TOQUE.u,color=n.team==="CT"?"#b8e4ff":"#ffdc94",hp=n.hp<=25?"#ff7667":"#fff";
- g.save();g.translate(w/2,h-66*u);g.scale(u,u);
+ const vc=HUD_TOQUE.vida,k=u*(vc?vc[2]:1);
+ g.save();vc?(g.translate(vc[0]*w,vc[1]*h),g.globalAlpha=vc[3]):g.translate(w/2,h-66*u);g.scale(k,k);
  g.fillStyle="#0c10166b";g.beginPath();g.roundRect(-112,-14,106,28,5);g.roundRect(6,-14,106,28,5);g.fill();
  hudText(g,Math.ceil(n.hp),-84,7,20,hp,50,"center",true);
  g.fillStyle="#ffffff2e";g.fillRect(-106,10,94,2);g.fillStyle=hp;g.fillRect(-106,10,94*Math.min(1,n.hp/100),2);
@@ -37445,7 +37477,94 @@ function acceptLookDelta(dx,dy,gain){
         visto = {};
       const muda = (k, v, f) => { visto[k] !== v && ((visto[k] = v), f(v)); };
       const qtd = (p, k) => (p.nades && p.nades[k]) || 0;
+      /* ---- desenho dos controles: posicao, tamanho e opacidade de cada um ---- */
+      const PECA = { joy: ["joy-base", "Analógico"], fire: ["fire", "Tiro da direita"], fire2: ["fire2", "Tiro da esquerda"], scope: ["scope", "Mira"], reload: ["reload", "Recarregar"], crouch: ["crouch", "Agachar"], jump: ["jump", "Pular"], inspect: ["inspect", "Inspecionar"], use: ["use", "Usar"], pause: ["pause", "Menu"], tab: ["tab", "Placar"], buy: ["buy", "Loja"], weapons: ["weapons", "Armas"], radar: ["radar", "Mapa"], vida: ["vida", "Vida e balas"] };
+      for (const k in PECA) (PECA[k].el = e("mob-" + PECA[k][0])).dataset.peca = k;
+      const hudGuardado = () => { const c = t.settings.cel_hud; return c ? { p: c.p, l: [{ ...c.l[0] }, { ...c.l[1] }] } : { p: 0, l: [{}, {}] }; };
+      let joyC = null, posto = "";
+      const aplicaHud = (L, edita) => {
+        for (const k in PECA) {
+          const c = L[k], st = PECA[k].el.style;
+          if (c) { st.position = "fixed"; st.left = c[0] * 100 + "%"; st.top = c[1] * 100 + "%"; st.right = st.bottom = "auto"; st.transform = "none"; st.translate = "-50% -50%"; st.scale = c[2]; st.opacity = edita ? Math.max(0.15, c[3]) : c[3]; }
+          else st.position = st.left = st.top = st.right = st.bottom = st.transform = st.translate = st.scale = st.opacity = "";
+        }
+        joyC = L.joy || null;
+        HUD_TOQUE.radar = L.radar || null; HUD_TOQUE.vida = L.vida || null;
+        // analogico na direita: a area de mirar passa para a esquerda
+        const inv = joyC && joyC[0] > 0.5, a0 = e("mob-aim-zone").style;
+        joyZone.style.left = inv ? "auto" : ""; joyZone.style.right = inv ? "0" : ""; a0.right = inv ? "auto" : ""; a0.left = inv ? "0" : "";
+      };
+      const hudUsa = () => { const c = hudGuardado(), ch = JSON.stringify(c.l[c.p]); ch !== posto && ((posto = ch), aplicaHud(c.l[c.p])); };
+      const ED = { on: !1 }, pn = e("mob-ed"), edMsg = pn.querySelector(".msg"), edB = [...pn.querySelectorAll("input")];
+      const edTudo = () => {
+        const L = ED.c.l[ED.c.p];
+        aplicaHud(L, !0);
+        pn.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === ED.c.p));
+        for (const k in PECA) PECA[k].el.classList.toggle("sel", k === ED.sel);
+        for (const i of edB) { const v = Math.round(100 * (ED.sel && L[ED.sel] ? L[ED.sel][+i.dataset.i] : 1)); i.value = v; i.previousElementSibling.textContent = ED.sel ? v + "%" : ""; i.parentNode.classList.toggle("off", !ED.sel); }
+        edMsg.textContent = ED.sel ? PECA[ED.sel][1] : "Toque em um botão e arraste";
+      };
+      /* tira a peca do lugar padrao sem ela se mexer; os botoes do topo saem juntos porque ficam em fila */
+      const edSolta = (k) => {
+        const L = ED.c.l[ED.c.p], g = ["pause", "tab", "buy"], rs = (g.includes(k) ? g : [k]).filter((x) => !L[x]).map((x) => [x, PECA[x].el.getBoundingClientRect()]);
+        for (const [x, q] of rs) L[x] = [(q.left + q.width / 2) / innerWidth, (q.top + q.height / 2) / innerHeight, 1, 1];
+        return L[k];
+      };
+      const edAbre = () => {
+        if (ED.on) return;
+        solta(); medida(); borda();
+        ED.on = !0; ED.sel = null; ED.c = hudGuardado(); ED.ini = JSON.stringify(ED.c); ED.sair = 0;
+        document.body.classList.add("edita-hud"); mh.classList.remove("morto"); mh.classList.add("edita"); pn.classList.remove("fecha");
+        const hs = cfg("hudScale") / 100, u = radarLado(innerWidth / hs, innerHeight / hs) * hs, R = PECA.radar.el.style, V = PECA.vida.el.style;
+        R.width = R.height = u + "px"; R.margin = V.margin = "0";
+        V.width = 224 * U + "px"; V.height = 28 * U + "px";
+        // lugares padrao do mapa e da vida, que sao desenhados fora dos botoes
+        ED.css = document.createElement("style");
+        ED.css.textContent = `#mob-radar{left:${u * 0.106 + HUD_TOQUE.esq}px;top:${u * 0.106}px}#mob-vida{left:${innerWidth / 2 - 112 * U}px;top:${innerHeight - 80 * U}px}`;
+        document.head.append(ED.css);
+        bt.scope.firstChild || (bt.scope.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.mira + "</svg>");
+        bt.buy.lastChild.textContent || (bt.buy.lastChild.textContent = "$800");
+        btW.forEach((b, i) => { if (visto["w" + i]) return; const c = b.firstChild, g = c.getContext("2d"), W = i > 2 ? 44 : 60; c.width = W * 3; c.height = 114; g.scale(3, 3); hudGun(g, WEAPONS[["ak47", "usp", "knife_default", "he", "c4"][i]], W / 2, 19, i > 2 ? 20 : 1 === i ? 34 : 48, 20, "#fff"); });
+        edTudo();
+      };
+      const edFecha = () => {
+        ED.on = !1; ED.css.remove();
+        for (const k in PECA) PECA[k].el.classList.remove("sel");
+        document.body.classList.remove("edita-hud"); mh.classList.remove("edita", "active", "morto");
+        for (const k in visto) delete visto[k];
+        posto = "-"; hudUsa(); syncMobHud();
+      };
+      HUD_TOQUE.edita = edAbre;
+      // durante a edicao os dedos so arrastam: nada chega nos botoes de verdade
+      const edDedo = (ev) => {
+        if (!ED.on || pn.contains(ev.target)) return;
+        ev.preventDefault(); ev.stopPropagation();
+        for (const c of ev.changedTouches) {
+          if ("touchstart" === ev.type) {
+            if (ED.id != null) continue;
+            const p = ev.target.closest("[data-peca]");
+            if (!p) { ED.sel = null; edTudo(); continue; }
+            ED.id = c.identifier; ED.sel = p.dataset.peca; ED.x = c.clientX; ED.y = c.clientY; ED.o = null; edTudo();
+          } else if (c.identifier === ED.id) {
+            if ("touchmove" !== ev.type) { ED.id = null; continue; }
+            const dx = c.clientX - ED.x, dy = c.clientY - ED.y;
+            if (!ED.o) { if (Math.hypot(dx, dy) < 5) continue; ED.o = [...edSolta(ED.sel)]; }
+            const L = ED.c.l[ED.c.p][ED.sel], q = PECA[ED.sel].el.getBoundingClientRect(), mx = Math.min(0.5, q.width / 2 / innerWidth), my = Math.min(0.5, q.height / 2 / innerHeight);
+            L[0] = Math.max(mx, Math.min(1 - mx, ED.o[0] + dx / innerWidth)); L[1] = Math.max(my, Math.min(1 - my, ED.o[1] + dy / innerHeight));
+            ED.sair = 0; aplicaHud(ED.c.l[ED.c.p], !0);
+          }
+        }
+      };
+      for (const k of ["touchstart", "touchmove", "touchend", "touchcancel"]) mh.addEventListener(k, edDedo, { capture: !0, passive: !1 });
+      for (const i of edB) i.addEventListener("input", () => { if (!ED.sel) return; edSolta(ED.sel)[+i.dataset.i] = i.value / 100; ED.sair = 0; edTudo(); });
+      pn.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { ED.c.p = +b.dataset.p; ED.sel = null; edTudo(); }));
+      pn.querySelector(".volta").onclick = () => { ED.c.l[ED.c.p] = {}; ED.sel = null; edTudo(); edMsg.textContent = "Preset " + (ED.c.p + 1) + " voltou ao padrão"; };
+      pn.querySelector(".salva").onclick = () => { t.settings.cel_hud = JSON.parse(JSON.stringify(ED.c)); persistSaveData(t); edFecha(); };
+      pn.querySelector(".sai").onclick = () => { if (JSON.stringify(ED.c) !== ED.ini && !ED.sair) { ED.sair = 1; pn.classList.remove("fecha"); edMsg.textContent = "Toque em sair de novo para descartar"; return; } edFecha(); };
+      pn.querySelector(".seta").onclick = () => pn.classList.toggle("fecha");
       const syncMobHud = () => {
+        if (ED.on) return;
+        hudUsa();
         const show = mobEnabled && a.inMatch && !h && !m && !C;
         HUD_TOQUE.on = mobEnabled && a.inMatch;
         muda("show", show, (v) => { mh.classList.toggle("active", v); v ? borda() : solta(); });
@@ -37555,7 +37674,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
       const anda = (w, s, l, d, dev) => { a.keys.KeyW = w; a.keys.KeyS = s; a.keys.KeyA = l; a.keys.KeyD = d; a.keys.ShiftLeft = dev; };
       const updateJoy = (c) => {
         const dx = c.clientX - joyCx, dy = c.clientY - joyCy, dist = Math.hypot(dx, dy), n = Math.min(joyR, dist) / (dist || 1), f = dist / joyR;
-        joyKnob.style.transform = `translate(${dx * n}px,${dy * n}px)`;
+        const es = joyC ? joyC[2] : 1; joyKnob.style.transform = `translate(${(dx * n) / es}px,${(dy * n) / es}px)`;
         // oito direcoes de 45 graus; perto do centro anda devagar e sem barulho
         const nx = dx / (dist || 1), ny = dy / (dist || 1), k = 0.383, vale = f > 0.18;
         anda(vale && ny < -k, vale && ny > k, vale && nx < -k, vale && nx > k, vale && f < 0.55);
@@ -37564,12 +37683,12 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
       dedo(joyZone, {
         vai: (c) => {
           const m0 = 68 * U;
-          joyCx = Math.max(m0, c.clientX); joyCy = Math.max(innerHeight * 0.36, Math.min(innerHeight - m0, c.clientY));
-          joyBase.style.left = joyCx - 64 * U + "px"; joyBase.style.top = joyCy - 64 * U + "px"; joyBase.style.bottom = "auto";
+          joyR = 52 * U * (joyC ? joyC[2] : 1); joyCx = Math.max(m0, Math.min(innerWidth - m0, c.clientX)); joyCy = Math.max(innerHeight * 0.36, Math.min(innerHeight - m0, c.clientY));
+          joyBase.style.left = joyCx + "px"; joyBase.style.top = joyCy + "px"; joyBase.style.bottom = "auto"; joyBase.style.translate = "-50% -50%";
           updateJoy(c);
         },
         move: updateJoy,
-        fim: () => { joyKnob.style.transform = joyBase.style.left = joyBase.style.top = joyBase.style.bottom = ""; joyBase.classList.remove("corre"); anda(!1, !1, !1, !1, !1); },
+        fim: () => { joyKnob.style.transform = joyBase.style.left = joyBase.style.top = joyBase.style.bottom = joyBase.style.translate = ""; joyC && ((joyBase.style.left = joyC[0] * 100 + "%"), (joyBase.style.top = joyC[1] * 100 + "%"), (joyBase.style.bottom = "auto"), (joyBase.style.translate = "-50% -50%")); joyBase.classList.remove("corre"); anda(!1, !1, !1, !1, !1); },
       });
       dedo(e("mob-aim-zone"), arrasta());
       let tiros = 0;
@@ -39574,6 +39693,12 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
   e("sc-aplica").onclick = () => { const r0 = { ...stRasc }; stRasc = {}; for (const o of stTodos()) if (o.id in r0) o.set(r0[o.id]); stResolucao(); persistSaveData(t); setTimeout(() => { stFoto = stClona(); stDesenha(); }, 150); };
   e("sc-descarta").onclick = () => { const [cf, ld] = JSON.parse(stFoto); for (const k of Object.keys(t.settings)) delete t.settings[k]; Object.assign(t.settings, cf); t.profile.preferredSide = ld; persistSaveData(t); stReaplica(); stAbreCfg(); };
   e("sc-padrao").onclick = () => { const d = createDefaultSave().settings, s0 = t.settings; for (const k of ["preferredMap", "gameMode", "botDifficulty", "botCount", "wsSignalUrl"]) d[k] = s0[k]; for (const k of Object.keys(s0)) delete s0[k]; Object.assign(s0, d, JSON.parse(JSON.stringify(ST_PADRAO))); stRasc = {}; persistSaveData(t); stReaplica(); stDesenha(); };
+  if (NO_TOQUE) {
+    ST_CFG.toque = ["Toque", [["Controles na tela", [
+      { n: "Editar controles", d: "Mude a posição, o tamanho e a opacidade de cada botão.", id: "edHud", btn: "Editar", go: () => HUD_TOQUE.edita() },
+    ]]]];
+    const b = document.createElement("button"); b.dataset.c = "toque"; b.textContent = "Toque"; e("sc-busca").after(b);
+  }
   document.querySelectorAll("#sc-cats button").forEach((b) => (b.onclick = () => { stCat = b.dataset.c; stBusca = e("sc-busca").value = ""; stOuvindo = null; e("sc-lista").scrollTop = 0; stDesenha(); }));
   e("sc-busca").oninput = (ev) => { stBusca = ev.target.value.trim(); stDesenha(); };
   document.addEventListener("fullscreenchange", () => ("settings" === c || cfgP.aberta) && stDesenha());
