@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-versao" content="20261230133328"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-versao" content="20261230133522"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
 (async function setupLiteManifest(){
  const url=new URL("./lite-strick.webmanifest?v=3",location.href);
  const link=document.createElement("link");
@@ -194,6 +194,34 @@ body.edita-hud>:not(#gpu-canvas):not(#mobile-hud){visibility:hidden!important}
 #atualiza .b{width:min(320px,70vw);height:6px;border-radius:3px;background:#243040;overflow:hidden}
 #atualiza .b i{display:block;height:100%;width:100%;background:#ffd257;transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
 #atualiza small{font:600 13px system-ui,sans-serif;color:#aebbc9;font-variant-numeric:tabular-nums}
+@media(pointer:coarse) and (min-width:900px) and (max-height:700px){
+#main-menu #panel-play{padding:10px 12px 10px 196px!important;position:relative}
+#match-tabs.cs2-subbar{flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:8px;width:176px;border:0}
+#panel-play #match-tabs{position:absolute;left:10px;top:10px;bottom:10px}
+#main-menu #panel-online{padding-left:196px!important}
+#panel-online{position:relative}#main-menu #panel-online #match-tabs{position:sticky;top:0;height:0;overflow:visible;padding:0;margin:0 0 0 -178px;width:160px;background:none}
+#panel-locker>*{flex-shrink:0}#panel-locker .locker-split{grid-template-columns:170px minmax(0,1fr)!important;height:300px}
+#panel-locker .locker-split>*{min-height:0;height:300px}#panel-locker .w-list{max-height:300px}#panel-locker #locker-skins{max-height:none;flex:1;min-height:0}
+#panel-locker .w-item{min-height:40px;flex-shrink:0}#panel-locker .pill-btn{min-height:38px;padding:0 13px;font-size:13px}
+#locker-preview-hud{right:62px;bottom:14px}#locker-preview-hud .btn{min-height:40px!important}
+.cs2-sidebar button{min-width:40px;min-height:40px}
+.pill-btn{min-height:38px}
+#match-tabs .cs2-sub-btn{min-height:52px!important;text-align:left;padding:0 14px!important;font-size:13px!important;line-height:1.2;background:#ffffff0d}
+#match-tabs .cs2-sub-btn.active{background:#55bcff33;box-shadow:inset 3px 0 #79d4ff}
+#panel-play .cs2-subbar2{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;gap:2px;padding:4px 6px}
+#panel-play .cs2-subbar2 .cs2-sub-btn{white-space:nowrap;padding:0 13px!important;min-height:40px!important;font-size:13px!important;letter-spacing:.03em}
+#panel-play .cs2-play-main{flex-direction:row-reverse;gap:14px;padding:10px 0}
+#panel-play .cs2-play-left{width:206px;padding:0}
+#panel-play .cs2-play-left :is(select,input:not([type=range])){min-height:40px}
+#panel-play .cs2-posters{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(150px,1fr)!important;gap:10px;padding:3px}
+#panel-play .cs2-posters:has(>:only-child){grid-template-columns:1fr!important}
+#panel-play .cs2-poster{padding:8px;border-radius:5px;justify-content:flex-end;gap:4px}
+#panel-play .cs2-poster[data-map] .cs2-poster-tag{position:absolute;top:8px;right:8px;width:22px;height:22px}
+#panel-play .cs2-poster[data-map]>div:nth-child(2) svg{height:56px;width:auto}
+#panel-play .cs2-poster-title{font-size:16px}
+#panel-play .cs2-play-foot{height:58px;padding:6px 12px;border:0;border-radius:5px}
+#panel-play .cs2-ok-btn{min-height:46px;min-width:280px}
+}
 #mob-borda{position:absolute;visibility:hidden;width:env(safe-area-inset-left)}
 #mob-aim-zone{position:absolute;top:0;right:0;width:58%;height:100%;pointer-events:auto;touch-action:none}
 #mob-joy-zone{position:absolute;left:0;bottom:0;width:42%;height:76%;pointer-events:auto;touch-action:none}
