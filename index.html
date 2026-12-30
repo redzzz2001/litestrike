@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-num" content="55"><meta name="strike-versao" content="20261230155122"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-num" content="57"><meta name="strike-versao" content="20261230172041"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
 (async function setupLiteManifest(){
  const url=new URL("./lite-strick.webmanifest?v=3",location.href);
  const link=document.createElement("link");
@@ -522,6 +522,24 @@ body.edita-hud>:not(#gpu-canvas):not(#mobile-hud){visibility:hidden!important}
 /* notícias */
 .st-news .st-versao{margin:0 0 14px;color:var(--osso);font:600 17px/1.4 var(--tit)}.st-versao b{color:var(--ocre)}.st-novo ul{margin:0;padding-left:18px;color:var(--osso2);font-size:14px;line-height:1.7}.st-news{display:grid;grid-template-columns:1.5fr 1fr;gap:0 34px;padding-top:8px}.st-news article{border-top:1px solid var(--k3);padding:18px 0 22px}.st-news article.p{grid-row:1/5;border-top:5px solid var(--ocre)}
 .st-news h3{font:800 21px/1.15 var(--tit);margin:0 0 8px;color:var(--osso)}.st-news .p h3{font-size:36px}.st-news p{color:var(--osso2);font-size:14px;line-height:1.55;margin:0 0 12px;max-width:62ch}.st-news img{height:300px;display:block;margin:12px 0;object-fit:cover;object-position:top;width:100%;background:linear-gradient(105deg,var(--k2) 0 40%,#a2702a 40.1% 70%,var(--k2) 70.1%)}
+/* partidas, replay e killcam */
+#panel-matches{padding:20px 34px!important;gap:14px!important;overflow:hidden!important}.hist{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:26px;flex:1;min-height:0}
+#hist-lista,#hist-det{overflow-y:auto;min-height:0;scrollbar-width:thin}#hist-lista{display:flex;flex-direction:column;gap:3px}
+.hist-i{display:grid;grid-template-columns:1fr auto;gap:3px 12px;text-align:left;padding:10px 14px;background:var(--k1);border:0;border-left:5px solid var(--k3);color:var(--osso);cursor:pointer;flex:none}.hist-i:hover{background:var(--k2)}.hist-i.on{background:var(--k2);box-shadow:inset 0 0 0 1px var(--pet)}
+.hist-i strong{font:700 18px/1.2 var(--tit)}.hist-p{font:700 18px/1.2 var(--tit);font-variant-numeric:tabular-nums}.hist-i small{color:var(--osso2);font-size:12px}.hist-i.vit{border-left-color:#5fbf7a}.hist-i.der{border-left-color:#d9614c}
+.hist-vazio{color:var(--osso2);font-size:15px;line-height:1.6;max-width:46ch}.hist-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.hist-cab h3{font:800 32px/1 var(--tit);margin:0;color:var(--osso)}.hist-cab p{margin:6px 0 0;color:var(--osso2);font-size:14px}.hist-bt{display:flex;gap:8px;color:var(--osso2);font-size:13px;align-items:center}
+.hist-rd{display:flex;flex-wrap:wrap;gap:3px;margin:16px 0}.hist-rd i{font:700 12px/24px var(--tit);width:24px;text-align:center;color:#101820}.hist-rd .ct{background:#7db8ec}.hist-rd .tr{background:#e8b45a}
+#hist-det table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px;color:var(--osso)}#hist-det th{text-align:right;font-weight:600;font-size:12px;color:var(--osso2);padding:6px 10px;border-bottom:2px solid}#hist-det .ct th{border-color:#7db8ec}#hist-det .tr th{border-color:#e8b45a}#hist-det td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--k3);font-variant-numeric:tabular-nums}#hist-det :is(th,td):first-child{text-align:left}#hist-det tr.eu{background:var(--k2);font-weight:700}
+#fita{position:fixed;inset:0;z-index:60;color:#f3f6f8;font-size:13px;user-select:none}#fita.hidden,#killcam.hidden,#fita .hidden{display:none}#fita-area{position:absolute;inset:0;touch-action:none}#fita .ct{color:#8cc6f7}#fita .tr{color:#f0bd62}
+#fita-placar{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:center;background:#10161dd9;padding:6px 18px;pointer-events:none}#fita-placar b{font:800 28px/1 var(--tit)}
+#fita-faixa{position:absolute;top:74px;left:50%;transform:translateX(-50%);background:#10161dd9;padding:9px 22px;font:700 19px/1.2 var(--tit);white-space:nowrap;pointer-events:none}
+#fita-feed{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;pointer-events:none}#fita-feed div{background:#10161dd9;padding:4px 10px;display:flex;gap:9px;font-weight:600}#fita-feed em{font-style:normal;color:#c6d3da;font-weight:400}
+#fita-gente{position:absolute;left:12px;right:12px;bottom:96px;display:flex;justify-content:space-between;pointer-events:none}#fita-gente>div{display:flex;flex-direction:column;gap:2px;width:172px}#fita-gente button{pointer-events:auto;display:flex;justify-content:space-between;gap:8px;background:#10161dc7;border:0;border-left:3px solid currentColor;padding:5px 9px;cursor:pointer;font:600 13px/1.2 inherit}#fita-gente button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#fita-gente button.on{background:#38506499;box-shadow:inset 0 0 0 1px currentColor}#fita-gente .morto{opacity:.45}#fita-gente small{color:#fff}
+#fita-barra{position:absolute;left:0;right:0;bottom:0;background:#10161deb;padding:10px 16px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}.fita-l{position:relative;height:24px}#fita-pos{width:100%;margin:0;position:absolute;inset:0;accent-color:#80cef2;cursor:pointer}#fita-marcas{position:absolute;left:8px;right:8px;top:0;height:5px;pointer-events:none}#fita-marcas i{position:absolute;width:2px;height:5px;background:#8594a0}#fita-marcas .eu{background:#6fdc8c;width:3px}#fita-marcas .mo{background:#ff7a63;width:3px}
+.fita-b{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.fita-b :is(button,select){background:#2b3844;border:0;color:#f3f6f8;padding:8px 13px;font:600 13px/1.2 inherit;cursor:pointer;min-height:34px}.fita-b button:hover{background:#3b4d5d}#fita-play{min-width:78px;background:#80cef2;color:#10202b}#fita-tempo{font-variant-numeric:tabular-nums;color:#c6d3da;margin:0 auto 0 6px}
+#killcam{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(#0000,#0b1015e8 45%);padding:46px 20px 22px;text-align:center;color:#f3f6f8;pointer-events:auto}#killcam b{display:block;font:800 26px/1.1 var(--tit);color:#ff8a75}#killcam span{display:block;margin-top:5px;font-size:14px;color:#d5dfe5}#killcam small{display:block;margin-top:7px;font-size:12px;color:#9fb0bb}
+@media(max-width:900px){#panel-matches{padding:10px 12px!important}.hist{grid-template-columns:minmax(200px,38%) 1fr;gap:12px}#fita-gente{bottom:92px}#fita-gente>div{width:120px}#fita-gente button{padding:2px 7px;font-size:11px}#fita-barra{padding:6px 12px;gap:4px}.hist-cab h3{font-size:24px}}
+@media(max-width:640px) and (orientation:portrait){.hist{grid-template-columns:1fr;grid-template-rows:38% 1fr}}
 /* amigos: gaveta à direita */
 #cs2-fr-modal{justify-content:flex-end;align-items:stretch;padding:0;background:rgba(6,12,14,.55);backdrop-filter:none}#cs2-fr-modal .fb-modal{border-radius:0;height:100%;max-width:380px!important;border:0;border-left:5px solid var(--pet);display:flex;flex-direction:column}#fb-fr-list{max-height:none!important;flex:1}
 .fb-modal{background:var(--k1)!important;border-color:var(--k3)!important;border-radius:0!important;color:var(--osso)}.fb-modal-bg{background:rgba(8,16,19,.86)}
@@ -706,7 +724,7 @@ html.lite-phone #lite-turn{display:flex;position:fixed;inset:0;z-index:214748364
  }
 })();
 </script>
-</head><body><div id="carrega" role="status" data-total="18135799"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
+</head><body><div id="carrega" role="status" data-total="18178398"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
 /* tela de carregamento: aparece antes de tudo e mede quanto da pagina ja chegou */
 window.CARREGA=(function(){
  var d=document.getElementById("carrega"),bar=d.querySelector("i"),tx=d.querySelector("small"),im=d.querySelector("img"),ic=document.querySelector('link[rel~="icon"]')||document.querySelector('link[rel="apple-touch-icon"]'),tot=+d.dataset.total||1,at=0,vivo=true;
@@ -721,7 +739,7 @@ window.CARREGA=(function(){
  setTimeout(some,90000);
  return{poe:poe,some:some,vivo:function(){return vivo}};
 })();
-</script><div id="lite-turn" role="status"><strong>Lite Strike</strong>Vire o celular de lado para jogar.<br>Se necessário, ative a rotação automática.</div><canvas id="gpu-canvas"></canvas><canvas id="hud-canvas"></canvas><div id="main-menu"><header class="cs2-topbar"><div class="st-marca"><i></i>Lite Strike</div><div class="cs2-top-left"><button class="cs2-ico-btn nav-btn active" data-tab="home" title="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3z"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="ranks" title="Patentes &amp; Premier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="settings" title="Configurações"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button><button id="btn-cs2-fs" class="cs2-ico-btn" title="Tela Cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div><nav class="cs2-nav"><button class="nav-btn" data-tab="inventory">Inventário</button><button class="nav-btn" data-tab="loadout">Equipamento</button><button class="nav-btn play-btn" data-tab="play">Jogar</button><button class="nav-btn" data-tab="store">Loja</button><button class="nav-btn" data-tab="news">Notícias</button></nav><div class="st-conta"><button id="cs2-dev-pill" class="cs2-acc-pill hidden" title="DevMode Liberado (Insert / F9 / ')" style="background:rgba(34,255,102,.14);border-color:rgba(34,255,102,.48);color:#4ade80;font-weight:800">🛠️ DEV</button><button id="cs2-fr-pill" class="cs2-acc-pill" title="Amigos e convites" style="background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.42);color:#e9d5ff"><span id="cs2-fr-lbl">Amigos</span></button><button id="cs2-acc-pill" class="cs2-acc-pill" title="Conta Lite Strike &amp; Perfil"><span id="cs2-acc-av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.2" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/></svg></span><span id="cs2-acc-lbl">ENTRAR</span></button><div id="cs2-coins-pill" class="cs2-coins-pill" title="Dinheiro ganho em partidas — clique para abrir Caixas"><span class="cs2-coins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3 2 2.8 4.5 3.4 4.5 1.6 4.5 3.6-2 3-4.5 3-4.5-1.2-4.5-3"/></svg></span><span id="cs2-coins-val">$600</span></div></div></header><aside class="cs2-sidebar"><div class="cs2-sb-top"><div id="cs2-sb-me" class="cs2-sb-av" title="Seu Perfil &amp; Patentes">P1</div><div class="cs2-sb-cnt">1</div><div class="cs2-sb-av bot" title="Bot Squad">CT</div><div class="cs2-sb-av bot" title="Bot Squad">TR</div></div><div class="cs2-sb-bot"><button class="cs2-ico-btn nav-btn" data-tab="global" title="Ranking global" style="color:#4ade80"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="ranks" title="Histórico &amp; Patentes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="locker" title="Inspecionar Armas 3D"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11z"/></svg></button></div></aside><main class="menu-body"><section id="panel-home" class="menu-panel"><div class="st-faixa"></div><img id="st-heroi" class="st-heroi" alt=""><div class="st-boas"><h1>Entre em<br>campo</h1><p>Monte seu equipamento, chame a equipe e jogue.</p></div><div class="cs2-home-left"><div id="cs2-card-mission" class="cs2-card cs2-card-mission"><div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#93c5fd;font-weight:700;letter-spacing:.08em"><span>MISSÃO</span><span class="mono">TEMPORADA 1</span></div><div style="font-size:12px;font-weight:800;color:#fff;margin-top:4px">COMPETITIVO / PREMIER</div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><span id="cs2-m-val" style="font-size:20px;font-weight:900;color:#fff">0 VITÓRIAS</span><span class="mono" style="background:#0284c7;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:2px">750 XP</span></div><div class="cs2-m-bar"><div id="cs2-m-fill" class="cs2-m-fill" style="width:15%"></div></div><div id="cs2-m-sub" style="font-size:10px;color:#bfdbfe">Vença partidas para subir de patente e revelar seu Rating STRIKE.</div></div><div id="cs2-card-premier" class="cs2-card cs2-card-armory"><div style="font-size:10px;color:#6ee7b7;font-weight:800;letter-spacing:.1em">MODO PREMIER 5V5</div><div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px">Pick &amp; Ban · MR12 + OT</div><div style="font-size:11px;color:#a7f3d0;margin-top:4px;line-height:1.35">Vença 10 partidas para revelar seu Rating STRIKE e 25 para a Medalha Sazonal.</div></div><div id="cs2-card-online" class="cs2-card cs2-card-major"><div style="font-size:10px;color:#fde047;font-weight:800;letter-spacing:.1em">SALAS ONLINE P2P</div><div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px">Jogue com Amigos</div><div id="cs2-home-online-sub" style="font-size:11px;color:#cbd5e1;margin-top:4px">Crie uma sala ou entre por código via P2P / Relay.</div></div><div id="cs2-card-skins" class="cs2-card cs2-card-news"><div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;font-weight:700"><span>NOVIDADES &amp; SKINS</span><span style="color:#facc15">32 SKINS</span></div><div style="font-size:13px;font-weight:800;color:#fff;margin-top:4px">Coleção STRIKE refeita</div><div style="font-size:11px;color:#9ca3af;margin-top:2px">Órbita, Serpente do Sol, Ipê Amarelo, Noite Neon e outras no Inventário.</div></div></div><div class="cs2-home-center"><div id="cs2-hero-pedestal" class="cs2-hero-pedestal"></div><button id="btn-hero-menu" class="cs2-hero-gear" title="Personalizar cenário e agente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button><div id="hero-ctx-menu" class="cs2-ctx-menu hidden"><button class="cs2-ctx-item" id="hctx-map">Cenário do menu</button><button class="cs2-ctx-item" id="hctx-wep">Arma na mão</button><button class="cs2-ctx-item" id="hctx-side">Agente (CT ou TR)</button><button class="cs2-ctx-item" id="hctx-loadout">Abrir agente no equipamento</button></div></div></section><section id="panel-play" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Jogar</h2><div class="st-sub">Escolha o modo e o mapa.</div></div></div><div id="match-tabs" class="cs2-subbar"><button class="cs2-sub-btn active" data-playgrp="matchmaking">Criação de partidas</button><button class="cs2-sub-btn" data-playgrp="training">Treinamento</button><button class="cs2-sub-btn" data-playgrp="bhop">Corrida Bhop</button><button class="cs2-sub-btn" data-playgrp="online">Salas online</button></div><div id="cs2-mode-subbar" class="cs2-subbar2"><button class="cs2-sub-btn" data-pmode="premier">Premier</button><button class="cs2-sub-btn active" data-pmode="comp">Competitivo</button><button class="cs2-sub-btn" data-pmode="tdm">Mata-mata em equipe</button></div><div id="cs2-train-subbar" class="cs2-subbar2 hidden"><button class="cs2-sub-btn active" data-tmode="training">Mira</button><button class="cs2-sub-btn" data-tmode="practice">Livre</button><button class="cs2-sub-btn" data-tmode="comp">Competitivo</button><button class="cs2-sub-btn" data-tmode="premier">Premier</button><button class="cs2-sub-btn" data-tmode="tdm">Mata-mata em equipe</button><button class="cs2-sub-btn" data-tmode="bhop">Bhop</button></div><div class="cs2-play-main"><div class="cs2-play-left"><div id="play-prime-badge" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.38);border-radius:4px;cursor:pointer"><span style="font-size:15px">🛡️</span><div><div id="play-prime-txt" style="font-size:12px;font-weight:800;color:#4ade80;letter-spacing:.05em">PRIME ATIVADO</div><div class="mono" id="play-lvl-txt" style="font-size:10px;color:#cbd5e1">Nível 10</div></div></div><div class="section-h" style="margin-top:4px">Opções da Partida</div><div id="play-dyn-info" style="padding:8px 10px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.32);border-radius:4px;font-size:11px;color:#cbd5e1;line-height:1.4"><div style="font-weight:800;color:#7dd3fc;font-size:10px;letter-spacing:.08em;text-transform:uppercase">Dificuldade Dinâmica</div><div id="play-dyn-lbl" style="margin-top:2px">Ajustada automaticamente ao seu Nível, Patente e desempenho na partida (5v5).</div></div><div id="play-bot-opts" class="hidden" style="display:flex;flex-direction:column;gap:8px"><div class="field"><label>Dificuldade dos Bots</label><select id="sel-diff"><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option><option value="expert">Especialista</option></select></div><div class="field"><label>Quantidade de Bots <span id="val-bots" class="mono">9</span></label><input id="sel-bots" type="range" min="1" max="9" step="1" value="9"></div></div><div class="field"><label>Lado Preferido</label><select id="sel-side"><option value="CT">CT</option><option value="T">TR</option></select></div><div class="field"><label>Nome / Tag</label><div style="display:flex;gap:5px"><input id="inp-clantag" type="text" placeholder="TAG (10)" maxlength="10" style="width:94px"><input id="inp-clancolor" type="color" value="#38bdf8" title="Cor da Tag" style="width:30px;height:30px;padding:1px;border:1px solid #334155;border-radius:5px;background:#020617;cursor:pointer"><input id="inp-username" type="text" placeholder="Username" maxlength="18" style="flex:1"></div></div><div class="hidden"><select id="sel-map"><option value="dust2">Dust2</option><option value="miragego">Mirage GO</option><option value="grandmirage">Grand Mirage</option><option value="poolday">Pool Day</option><option value="fabrica">Factory</option><option value="porto">Porto</option><option value="nevasca">Nevasca</option></select><select id="sel-mode"><option value="premier">Premier</option><option value="comp">Competitive</option><option value="tdm">TDM</option><option value="training">Training</option><option value="practice">Practice</option><option value="bhop">Bhop</option></select><span id="disp-fullname">Striker</span><div id="play-rank-strip"></div><span id="stat-kills">0</span><span id="stat-deaths">0</span><span id="stat-kd">0</span><span id="stat-hs">0%</span><span id="stat-rwon">0</span><span id="stat-mwon">0</span><span id="stat-plant">0/0</span></div></div><div id="cs2-play-posters" class="cs2-posters"></div></div><div class="cs2-play-foot"><div style="display:flex;align-items:center;gap:12px"><div style="background:linear-gradient(135deg,#1d4ed8,#0f172a);border:1px solid rgba(96,165,250,0.45);padding:7px 14px;border-radius:3px"><div style="font-size:10px;font-weight:800;color:#93c5fd;letter-spacing:.08em">Modo escolhido</div><div id="cs2-foot-mode" style="font-size:12px;font-weight:700;color:#fff">Competitivo · Vença partidas</div></div></div><button id="btn-play-bots" class="cs2-ok-btn">Jogar</button></div></section><section id="panel-loadout" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Equipamento</h2><div class="st-sub">Monte o conjunto de cada lado.</div></div></div><div class="cs2-ld-top"><div id="cs2-ld-ct" class="cs2-ld-side ct"><div class="cs2-ld-head"><span class="cs2-ld-badge ct">Contraterroristas</span><button class="btn btn-sm" id="btn-ld-inspect-ct">Inspecionar 3D</button></div><div id="cs2-ld-cols-ct" class="cs2-ld-cols"></div></div><div id="cs2-ld-tr" class="cs2-ld-side tr dim"><div class="cs2-ld-head"><span class="cs2-ld-badge tr">Terroristas</span><button class="btn btn-sm" id="btn-ld-inspect-tr">Inspecionar 3D</button></div><div id="cs2-ld-cols-tr" class="cs2-ld-cols"></div></div></div><div class="cs2-ld-bot"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><strong id="cs2-ld-sel-title" style="font-size:14px;color:#fff">AK-47</strong><span id="cs2-ld-sel-skin" class="mono" style="font-size:12px;color:#facc15">Asiimov</span></div><div style="display:flex;gap:6px"><button id="btn-ld-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">Oficina</button><button id="btn-ld-knife" class="btn btn-sm">Facas</button><button id="btn-ld-open3d" class="btn btn-sm btn-primary">Abrir Preview 3D</button></div></div><div id="cs2-ld-skins" class="cs2-skin-strip"></div></div></section><section id="panel-inventory" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Inventário</h2><div class="st-sub">Suas armas, facas, luvas e pinturas.</div></div></div><div class="cs2-subbar2" id="cs2-inv-filters"><button class="cs2-sub-btn active" data-invcat="all">Tudo</button><button class="cs2-sub-btn" data-invcat="pistol">Pistolas</button><button class="cs2-sub-btn" data-invcat="mid">Intermediárias</button><button class="cs2-sub-btn" data-invcat="rifle">Rifles</button><button class="cs2-sub-btn" data-invcat="sniper">Precisão</button><button class="cs2-sub-btn" data-invcat="knife">Facas</button><button class="cs2-sub-btn" data-invcat="glove">Luvas</button><button id="btn-inv-stickers" class="cs2-sub-btn" style="margin-left:auto;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.55);color:#fde047;border-radius:4px">Oficina</button></div><div id="cs2-inv-grid" class="cs2-inv-grid"></div><div id="cs2-inv-drawer" class="cs2-inv-drawer"><div style="display:flex;justify-content:space-between;align-items:center"><div><strong id="cs2-inv-cur-w" style="font-size:14px">AK-47</strong> <span id="cs2-inv-cur-s" class="mono" style="color:#facc15;font-size:12px;margin-left:6px">Asiimov</span></div><button id="btn-inv-3d" class="btn btn-sm btn-primary">Inspecionar em 3D</button></div><div id="cs2-inv-skins" class="cs2-skin-strip"></div></div></section><section id="panel-store" class="menu-panel hidden"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px"><div><div style="font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff">Loja</div><div style="font-size:11px;color:#94a3b8">Ganhe dinheiro vencendo partidas (Premier +$500 · Competitivo +$350 · Mata-Mata/Bhop +$150) e gire caixas para desbloquear pinturas.</div></div><div style="display:flex;align-items:center;gap:10px"><div class="cs2-coins-pill" style="font-size:14px;height:36px;padding:0 14px 0 10px"><span class="cs2-coins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3 2 2.8 4.5 3.4 4.5 1.6 4.5 3.6-2 3-4.5 3-4.5-1.2-4.5-3"/></svg></span><span id="store-coins-val">$600</span></div><div class="mono" style="font-size:11px;color:#cbd5e1">Desbloqueadas: <strong id="store-owned-cnt" style="color:#facc15">0</strong></div></div></div><div id="store-cases-grid" class="case-grid"></div><div class="section-h" style="margin-top:8px">Conteúdo Possível &amp; Chances</div><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#cbd5e1"><span><strong style="color:#d32ce6">■ Classified (52%)</strong>: Asiimov, Case Hardened, Red quad</span><span><strong style="color:#eb4b4b">■ Covert (38%)</strong>: Fade Red to black, Printstream, Gold Arabesque, Dragon Lore / Ember, Tiger Tooth, Crimson Web</span><span><strong style="color:#facc15">★ Item Especial Raro — Faca (10% / 45% na Caixa Facas)</strong>: Karambit, Butterfly, M9 Bayonet, Tactical (incl. Doppler Ruby, Emerald, Sapphire!)</span></div><div class="section-h" style="margin-top:6px">Últimos Drops</div><div id="store-recent-drops" class="cs2-skin-strip"></div></section><section id="panel-ranks" class="menu-panel hidden"><div class="ranks-hero"><div class="rank-box"><div class="rank-box-h"><span>Perfil &amp; Requisitos</span><span id="rk-prime-pill" class="prime-pill on">PRIME ATIVO</span></div><div style="display:flex;justify-content:space-between;align-items:baseline"><span id="rk-level-lbl" style="font-size:16px;font-weight:800">Nível 10</span><span id="rk-xp-lbl" class="mono" style="font-size:10px;color:var(--tx2)">0 / 5000 XP</span></div><div class="xp-bar"><div id="rk-xp-fill" class="xp-fill" style="width:0%"></div></div><div style="display:flex;gap:6px;margin-top:4px"><button id="btn-toggle-prime" class="btn btn-sm" style="flex:1">Alternar Prime</button><button id="btn-new-season" class="btn btn-sm" style="flex:1">Nova Temporada</button></div></div><div class="rank-box"><div class="rank-box-h"><span>Competitivo (18 Patentes)</span><span id="rk-comp-wl" class="mono">0V / 0D</span></div><div id="rk-comp-badge" style="display:flex;align-items:center;gap:10px"></div><div id="rk-comp-prog" class="mono" style="font-size:10px;color:var(--tx2)"></div></div><div class="rank-box"><div class="rank-box-h"><span>Modo Premier · Temp. <span id="rk-season-num">1</span></span><span id="rk-prem-wl" class="mono">0V / 0D</span></div><div id="rk-prem-badge" style="display:flex;align-items:center;gap:10px"></div><div id="rk-prem-prog" class="mono" style="font-size:10px;color:var(--tx2)"></div></div></div><div class="section-h">Patentes do competitivo</div><div id="ranks-comp-grid" class="rank-grid"></div><div id="ranks-map-row" class="map-ranks-row"></div><div class="section-h" style="margin-top:10px">Premier — Faixas de Cores do Rating STRIKE &amp; Medalha Sazonal</div><div id="ranks-premier-tiers" class="prem-tier-grid"></div><div id="ranks-medal-box" style="margin-top:8px;padding:8px 10px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"></div><div style="font-size:11px;color:var(--tx2);line-height:1.45;margin-top:6px"><strong>Como funciona o Premier:</strong> exige <strong>Prime Status</strong> + <strong>Nível de Perfil 10</strong> · <strong>5v5</strong> com sistema de <strong>Pick &amp; Ban</strong> de mapas · vitória em <strong>13 rounds (MR12)</strong> com <strong>Overtime</strong> em 12×12 ($10.000) · vença <strong>10 partidas</strong> na temporada para revelar seu Rating STRIKE e <strong>25 vitórias com rating ativo</strong> para conquistar a <strong>Medalha Sazonal</strong>.</div></section><section id="panel-global" class="menu-panel hidden">
+</script><div id="lite-turn" role="status"><strong>Lite Strike</strong>Vire o celular de lado para jogar.<br>Se necessário, ative a rotação automática.</div><canvas id="gpu-canvas"></canvas><canvas id="hud-canvas"></canvas><div id="fita" class="hidden"><div id="fita-area"></div><div id="fita-placar"></div><div id="fita-faixa" class="hidden"></div><div id="fita-feed"></div><div id="fita-gente"></div><div id="fita-barra"><div class="fita-l"><input id="fita-pos" type="range" min="0" max="1000" step="1" value="0" aria-label="Posição no replay"><div id="fita-marcas"></div></div><div class="fita-b"><button id="fita-play">Pausar</button><button id="fita-ant">Round anterior</button><button id="fita-pro">Próximo round</button><span id="fita-tempo"></span><select id="fita-vel" aria-label="Velocidade"><option value="0.25">0,25x</option><option value="0.5">0,5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select><select id="fita-cam" aria-label="Câmera"><option value="0">Primeira pessoa</option><option value="1">Terceira pessoa</option><option value="2">Câmera livre</option></select><button id="fita-sai">Sair</button></div></div></div><div id="killcam" class="hidden"><b></b><span></span><small>Clique ou espaço para pular</small></div><div id="main-menu"><header class="cs2-topbar"><div class="st-marca"><i></i>Lite Strike</div><div class="cs2-top-left"><button class="cs2-ico-btn nav-btn active" data-tab="home" title="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3z"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="ranks" title="Patentes &amp; Premier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="settings" title="Configurações"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button><button id="btn-cs2-fs" class="cs2-ico-btn" title="Tela Cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div><nav class="cs2-nav"><button class="nav-btn" data-tab="inventory">Inventário</button><button class="nav-btn" data-tab="loadout">Equipamento</button><button class="nav-btn play-btn" data-tab="play">Jogar</button><button class="nav-btn" data-tab="store">Loja</button><button class="nav-btn" data-tab="matches">Partidas</button><button class="nav-btn" data-tab="news">Notícias</button></nav><div class="st-conta"><button id="cs2-dev-pill" class="cs2-acc-pill hidden" title="DevMode Liberado (Insert / F9 / ')" style="background:rgba(34,255,102,.14);border-color:rgba(34,255,102,.48);color:#4ade80;font-weight:800">🛠️ DEV</button><button id="cs2-fr-pill" class="cs2-acc-pill" title="Amigos e convites" style="background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.42);color:#e9d5ff"><span id="cs2-fr-lbl">Amigos</span></button><button id="cs2-acc-pill" class="cs2-acc-pill" title="Conta Lite Strike &amp; Perfil"><span id="cs2-acc-av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.2" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/></svg></span><span id="cs2-acc-lbl">ENTRAR</span></button><div id="cs2-coins-pill" class="cs2-coins-pill" title="Dinheiro ganho em partidas — clique para abrir Caixas"><span class="cs2-coins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3 2 2.8 4.5 3.4 4.5 1.6 4.5 3.6-2 3-4.5 3-4.5-1.2-4.5-3"/></svg></span><span id="cs2-coins-val">$600</span></div></div></header><aside class="cs2-sidebar"><div class="cs2-sb-top"><div id="cs2-sb-me" class="cs2-sb-av" title="Seu Perfil &amp; Patentes">P1</div><div class="cs2-sb-cnt">1</div><div class="cs2-sb-av bot" title="Bot Squad">CT</div><div class="cs2-sb-av bot" title="Bot Squad">TR</div></div><div class="cs2-sb-bot"><button class="cs2-ico-btn nav-btn" data-tab="global" title="Ranking global" style="color:#4ade80"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="ranks" title="Histórico &amp; Patentes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></button><button class="cs2-ico-btn nav-btn" data-tab="locker" title="Inspecionar Armas 3D"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11z"/></svg></button></div></aside><main class="menu-body"><section id="panel-home" class="menu-panel"><div class="st-faixa"></div><img id="st-heroi" class="st-heroi" alt=""><div class="st-boas"><h1>Entre em<br>campo</h1><p>Monte seu equipamento, chame a equipe e jogue.</p></div><div class="cs2-home-left"><div id="cs2-card-mission" class="cs2-card cs2-card-mission"><div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#93c5fd;font-weight:700;letter-spacing:.08em"><span>MISSÃO</span><span class="mono">TEMPORADA 1</span></div><div style="font-size:12px;font-weight:800;color:#fff;margin-top:4px">COMPETITIVO / PREMIER</div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><span id="cs2-m-val" style="font-size:20px;font-weight:900;color:#fff">0 VITÓRIAS</span><span class="mono" style="background:#0284c7;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:2px">750 XP</span></div><div class="cs2-m-bar"><div id="cs2-m-fill" class="cs2-m-fill" style="width:15%"></div></div><div id="cs2-m-sub" style="font-size:10px;color:#bfdbfe">Vença partidas para subir de patente e revelar seu Rating STRIKE.</div></div><div id="cs2-card-premier" class="cs2-card cs2-card-armory"><div style="font-size:10px;color:#6ee7b7;font-weight:800;letter-spacing:.1em">MODO PREMIER 5V5</div><div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px">Pick &amp; Ban · MR12 + OT</div><div style="font-size:11px;color:#a7f3d0;margin-top:4px;line-height:1.35">Vença 10 partidas para revelar seu Rating STRIKE e 25 para a Medalha Sazonal.</div></div><div id="cs2-card-online" class="cs2-card cs2-card-major"><div style="font-size:10px;color:#fde047;font-weight:800;letter-spacing:.1em">SALAS ONLINE P2P</div><div style="font-size:15px;font-weight:800;color:#fff;margin-top:3px">Jogue com Amigos</div><div id="cs2-home-online-sub" style="font-size:11px;color:#cbd5e1;margin-top:4px">Crie uma sala ou entre por código via P2P / Relay.</div></div><div id="cs2-card-skins" class="cs2-card cs2-card-news"><div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;font-weight:700"><span>NOVIDADES &amp; SKINS</span><span style="color:#facc15">32 SKINS</span></div><div style="font-size:13px;font-weight:800;color:#fff;margin-top:4px">Coleção STRIKE refeita</div><div style="font-size:11px;color:#9ca3af;margin-top:2px">Órbita, Serpente do Sol, Ipê Amarelo, Noite Neon e outras no Inventário.</div></div></div><div class="cs2-home-center"><div id="cs2-hero-pedestal" class="cs2-hero-pedestal"></div><button id="btn-hero-menu" class="cs2-hero-gear" title="Personalizar cenário e agente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button><div id="hero-ctx-menu" class="cs2-ctx-menu hidden"><button class="cs2-ctx-item" id="hctx-map">Cenário do menu</button><button class="cs2-ctx-item" id="hctx-wep">Arma na mão</button><button class="cs2-ctx-item" id="hctx-side">Agente (CT ou TR)</button><button class="cs2-ctx-item" id="hctx-loadout">Abrir agente no equipamento</button></div></div></section><section id="panel-play" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Jogar</h2><div class="st-sub">Escolha o modo e o mapa.</div></div></div><div id="match-tabs" class="cs2-subbar"><button class="cs2-sub-btn active" data-playgrp="matchmaking">Criação de partidas</button><button class="cs2-sub-btn" data-playgrp="training">Treinamento</button><button class="cs2-sub-btn" data-playgrp="bhop">Corrida Bhop</button><button class="cs2-sub-btn" data-playgrp="online">Salas online</button></div><div id="cs2-mode-subbar" class="cs2-subbar2"><button class="cs2-sub-btn" data-pmode="premier">Premier</button><button class="cs2-sub-btn active" data-pmode="comp">Competitivo</button><button class="cs2-sub-btn" data-pmode="tdm">Mata-mata em equipe</button></div><div id="cs2-train-subbar" class="cs2-subbar2 hidden"><button class="cs2-sub-btn active" data-tmode="training">Mira</button><button class="cs2-sub-btn" data-tmode="practice">Livre</button><button class="cs2-sub-btn" data-tmode="comp">Competitivo</button><button class="cs2-sub-btn" data-tmode="premier">Premier</button><button class="cs2-sub-btn" data-tmode="tdm">Mata-mata em equipe</button><button class="cs2-sub-btn" data-tmode="bhop">Bhop</button></div><div class="cs2-play-main"><div class="cs2-play-left"><div id="play-prime-badge" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.38);border-radius:4px;cursor:pointer"><span style="font-size:15px">🛡️</span><div><div id="play-prime-txt" style="font-size:12px;font-weight:800;color:#4ade80;letter-spacing:.05em">PRIME ATIVADO</div><div class="mono" id="play-lvl-txt" style="font-size:10px;color:#cbd5e1">Nível 10</div></div></div><div class="section-h" style="margin-top:4px">Opções da Partida</div><div id="play-dyn-info" style="padding:8px 10px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.32);border-radius:4px;font-size:11px;color:#cbd5e1;line-height:1.4"><div style="font-weight:800;color:#7dd3fc;font-size:10px;letter-spacing:.08em;text-transform:uppercase">Dificuldade Dinâmica</div><div id="play-dyn-lbl" style="margin-top:2px">Ajustada automaticamente ao seu Nível, Patente e desempenho na partida (5v5).</div></div><div id="play-bot-opts" class="hidden" style="display:flex;flex-direction:column;gap:8px"><div class="field"><label>Dificuldade dos Bots</label><select id="sel-diff"><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option><option value="expert">Especialista</option></select></div><div class="field"><label>Quantidade de Bots <span id="val-bots" class="mono">9</span></label><input id="sel-bots" type="range" min="1" max="9" step="1" value="9"></div></div><div class="field"><label>Lado Preferido</label><select id="sel-side"><option value="CT">CT</option><option value="T">TR</option></select></div><div class="field"><label>Nome / Tag</label><div style="display:flex;gap:5px"><input id="inp-clantag" type="text" placeholder="TAG (10)" maxlength="10" style="width:94px"><input id="inp-clancolor" type="color" value="#38bdf8" title="Cor da Tag" style="width:30px;height:30px;padding:1px;border:1px solid #334155;border-radius:5px;background:#020617;cursor:pointer"><input id="inp-username" type="text" placeholder="Usuário" maxlength="18" style="flex:1"></div></div><div class="hidden"><select id="sel-map"><option value="dust2">Dust2</option><option value="miragego">Mirage GO</option><option value="grandmirage">Grand Mirage</option><option value="poolday">Pool Day</option><option value="fabrica">Factory</option><option value="porto">Porto</option><option value="nevasca">Nevasca</option></select><select id="sel-mode"><option value="premier">Premier</option><option value="comp">Competitive</option><option value="tdm">TDM</option><option value="training">Training</option><option value="practice">Practice</option><option value="bhop">Bhop</option></select><span id="disp-fullname">Striker</span><div id="play-rank-strip"></div><span id="stat-kills">0</span><span id="stat-deaths">0</span><span id="stat-kd">0</span><span id="stat-hs">0%</span><span id="stat-rwon">0</span><span id="stat-mwon">0</span><span id="stat-plant">0/0</span></div></div><div id="cs2-play-posters" class="cs2-posters"></div></div><div class="cs2-play-foot"><div style="display:flex;align-items:center;gap:12px"><div style="background:linear-gradient(135deg,#1d4ed8,#0f172a);border:1px solid rgba(96,165,250,0.45);padding:7px 14px;border-radius:3px"><div style="font-size:10px;font-weight:800;color:#93c5fd;letter-spacing:.08em">Modo escolhido</div><div id="cs2-foot-mode" style="font-size:12px;font-weight:700;color:#fff">Competitivo · Vença partidas</div></div></div><button id="btn-play-bots" class="cs2-ok-btn">Jogar</button></div></section><section id="panel-loadout" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Equipamento</h2><div class="st-sub">Monte o conjunto de cada lado.</div></div></div><div class="cs2-ld-top"><div id="cs2-ld-ct" class="cs2-ld-side ct"><div class="cs2-ld-head"><span class="cs2-ld-badge ct">Contraterroristas</span><button class="btn btn-sm" id="btn-ld-inspect-ct">Inspecionar 3D</button></div><div id="cs2-ld-cols-ct" class="cs2-ld-cols"></div></div><div id="cs2-ld-tr" class="cs2-ld-side tr dim"><div class="cs2-ld-head"><span class="cs2-ld-badge tr">Terroristas</span><button class="btn btn-sm" id="btn-ld-inspect-tr">Inspecionar 3D</button></div><div id="cs2-ld-cols-tr" class="cs2-ld-cols"></div></div></div><div class="cs2-ld-bot"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><strong id="cs2-ld-sel-title" style="font-size:14px;color:#fff">AK-47</strong><span id="cs2-ld-sel-skin" class="mono" style="font-size:12px;color:#facc15">Asiimov</span></div><div style="display:flex;gap:6px"><button id="btn-ld-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">Oficina</button><button id="btn-ld-knife" class="btn btn-sm">Facas</button><button id="btn-ld-open3d" class="btn btn-sm btn-primary">Abrir Preview 3D</button></div></div><div id="cs2-ld-skins" class="cs2-skin-strip"></div></div></section><section id="panel-inventory" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Inventário</h2><div class="st-sub">Suas armas, facas, luvas e pinturas.</div></div></div><div class="cs2-subbar2" id="cs2-inv-filters"><button class="cs2-sub-btn active" data-invcat="all">Tudo</button><button class="cs2-sub-btn" data-invcat="pistol">Pistolas</button><button class="cs2-sub-btn" data-invcat="mid">Intermediárias</button><button class="cs2-sub-btn" data-invcat="rifle">Rifles</button><button class="cs2-sub-btn" data-invcat="sniper">Precisão</button><button class="cs2-sub-btn" data-invcat="knife">Facas</button><button class="cs2-sub-btn" data-invcat="glove">Luvas</button><button id="btn-inv-stickers" class="cs2-sub-btn" style="margin-left:auto;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.55);color:#fde047;border-radius:4px">Oficina</button></div><div id="cs2-inv-grid" class="cs2-inv-grid"></div><div id="cs2-inv-drawer" class="cs2-inv-drawer"><div style="display:flex;justify-content:space-between;align-items:center"><div><strong id="cs2-inv-cur-w" style="font-size:14px">AK-47</strong> <span id="cs2-inv-cur-s" class="mono" style="color:#facc15;font-size:12px;margin-left:6px">Asiimov</span></div><button id="btn-inv-3d" class="btn btn-sm btn-primary">Inspecionar em 3D</button></div><div id="cs2-inv-skins" class="cs2-skin-strip"></div></div></section><section id="panel-store" class="menu-panel hidden"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px"><div><div style="font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff">Loja</div><div style="font-size:11px;color:#94a3b8">Ganhe dinheiro vencendo partidas (Premier +$500 · Competitivo +$350 · Mata-Mata/Bhop +$150) e gire caixas para desbloquear pinturas.</div></div><div style="display:flex;align-items:center;gap:10px"><div class="cs2-coins-pill" style="font-size:14px;height:36px;padding:0 14px 0 10px"><span class="cs2-coins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3 2 2.8 4.5 3.4 4.5 1.6 4.5 3.6-2 3-4.5 3-4.5-1.2-4.5-3"/></svg></span><span id="store-coins-val">$600</span></div><div class="mono" style="font-size:11px;color:#cbd5e1">Desbloqueadas: <strong id="store-owned-cnt" style="color:#facc15">0</strong></div></div></div><div id="store-cases-grid" class="case-grid"></div><div class="section-h" style="margin-top:8px">Conteúdo Possível &amp; Chances</div><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#cbd5e1"><span><strong style="color:#d32ce6">■ Classified (52%)</strong>: Asiimov, Case Hardened, Red quad</span><span><strong style="color:#eb4b4b">■ Covert (38%)</strong>: Fade Red to black, Printstream, Gold Arabesque, Dragon Lore / Ember, Tiger Tooth, Crimson Web</span><span><strong style="color:#facc15">★ Item Especial Raro — Faca (10% / 45% na Caixa Facas)</strong>: Karambit, Butterfly, M9 Bayonet, Tactical (incl. Doppler Ruby, Emerald, Sapphire!)</span></div><div class="section-h" style="margin-top:6px">Últimos Drops</div><div id="store-recent-drops" class="cs2-skin-strip"></div></section><section id="panel-ranks" class="menu-panel hidden"><div class="ranks-hero"><div class="rank-box"><div class="rank-box-h"><span>Perfil &amp; Requisitos</span><span id="rk-prime-pill" class="prime-pill on">PRIME ATIVO</span></div><div style="display:flex;justify-content:space-between;align-items:baseline"><span id="rk-level-lbl" style="font-size:16px;font-weight:800">Nível 10</span><span id="rk-xp-lbl" class="mono" style="font-size:10px;color:var(--tx2)">0 / 5000 XP</span></div><div class="xp-bar"><div id="rk-xp-fill" class="xp-fill" style="width:0%"></div></div><div style="display:flex;gap:6px;margin-top:4px"><button id="btn-toggle-prime" class="btn btn-sm" style="flex:1">Alternar Prime</button><button id="btn-new-season" class="btn btn-sm" style="flex:1">Nova Temporada</button></div></div><div class="rank-box"><div class="rank-box-h"><span>Competitivo (18 Patentes)</span><span id="rk-comp-wl" class="mono">0V / 0D</span></div><div id="rk-comp-badge" style="display:flex;align-items:center;gap:10px"></div><div id="rk-comp-prog" class="mono" style="font-size:10px;color:var(--tx2)"></div></div><div class="rank-box"><div class="rank-box-h"><span>Modo Premier · Temp. <span id="rk-season-num">1</span></span><span id="rk-prem-wl" class="mono">0V / 0D</span></div><div id="rk-prem-badge" style="display:flex;align-items:center;gap:10px"></div><div id="rk-prem-prog" class="mono" style="font-size:10px;color:var(--tx2)"></div></div></div><div class="section-h">Patentes do competitivo</div><div id="ranks-comp-grid" class="rank-grid"></div><div id="ranks-map-row" class="map-ranks-row"></div><div class="section-h" style="margin-top:10px">Premier — Faixas de Cores do Rating STRIKE &amp; Medalha Sazonal</div><div id="ranks-premier-tiers" class="prem-tier-grid"></div><div id="ranks-medal-box" style="margin-top:8px;padding:8px 10px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"></div><div style="font-size:11px;color:var(--tx2);line-height:1.45;margin-top:6px"><strong>Como funciona o Premier:</strong> exige <strong>Prime Status</strong> + <strong>Nível de Perfil 10</strong> · <strong>5v5</strong> com sistema de <strong>Pick &amp; Ban</strong> de mapas · vitória em <strong>13 rounds (MR12)</strong> com <strong>Overtime</strong> em 12×12 ($10.000) · vença <strong>10 partidas</strong> na temporada para revelar seu Rating STRIKE e <strong>25 vitórias com rating ativo</strong> para conquistar a <strong>Medalha Sazonal</strong>.</div></section><section id="panel-global" class="menu-panel hidden">
   <div class="section-h" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
     <span>🏆 TOP GLOBAL — CLASSIFICAÇÃO MUNDIAL</span>
     <span id="fb-cloud-badge" class="mono" style="font-size:11px;color:#4ade80">● Servidor Online</span>
@@ -753,7 +771,7 @@ window.CARREGA=(function(){
     <div class="field"><label>Modo de Jogo</label><select id="online-mode"><option value="comp" selected>Competitivo (MR12 · 1v1 / 5v5)</option><option value="premier">Premier (Pick/Ban · MR12 + OT)</option><option value="tdm">Mata-Mata em Equipe</option></select></div>
     <div class="field"><label>Máx. Jogadores</label><select id="online-max"><option value="2" selected>2 Jogadores (1v1)</option><option value="4">4 Jogadores (2v2)</option><option value="6">6 Jogadores (3v3)</option><option value="10">10 Jogadores (5v5)</option></select></div>
     <div class="field"><label>Preencher com Bots <span id="val-online-bots" class="mono">0 (PvP)</span></label><input id="online-bots" type="range" min="0" max="9" step="1" value="0"></div>
-    <div class="field"><label>Dificuldade dos Bots</label><select id="online-diff"><option value="easy">Fácil</option><option value="medium" selected>Médio</option><option value="hard">Difícil</option><option value="expert">Expert</option></select></div>
+    <div class="field"><label>Dificuldade dos Bots</label><select id="online-diff"><option value="easy">Fácil</option><option value="medium" selected>Médio</option><option value="hard">Difícil</option><option value="expert">Especialista</option></select></div>
   </div>
   <div class="row" style="gap:10px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--tx2)">
     <label class="row" style="gap:6px;cursor:pointer"><input id="online-private" type="checkbox"><span>Sala Privada (oculta na lista, entrada só por Código ou Convite)</span></label>
@@ -770,7 +788,7 @@ window.CARREGA=(function(){
   <div id="rooms-list" style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto"></div>
   <div id="net-status" class="mono" style="font-size:11px;color:#38bdf8;padding:6px 2px">Crie uma sala ou entre por código / lista acima.</div>
   <details style="margin-top:4px;border-top:1px solid var(--bd);padding-top:6px"><summary class="mono" style="font-size:11px;color:var(--tx2);cursor:pointer;user-select:none">Conexão Manual P2P (Firewall Restrito)</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px"><div class="row" style="gap:6px;flex-wrap:wrap"><button id="btn-p2p-offer" class="btn btn-sm">1. Gerar Convite</button><button id="btn-p2p-answer" class="btn btn-sm">2. Responder</button><button id="btn-p2p-accept" class="btn btn-primary btn-sm">3. Conectar</button></div><div class="row" style="gap:6px"><textarea id="txt-p2p" rows="2" placeholder="Cole CS2P2P:... ou CS2ANS:... aqui" style="flex:1;background:var(--bg2);border:1px solid var(--bd);color:var(--tx);padding:6px 8px;border-radius:4px;font-family:var(--mono);font-size:11px;resize:none"></textarea><button id="btn-p2p-copy" class="btn btn-sm">Copiar</button></div></div></details>
-</section><section id="panel-locker" class="menu-panel hidden"><div class="section-h">Oficina 3D</div><div id="locker-cats" class="pill-row"></div><div class="locker-split"><div id="locker-weapons" class="w-list"></div><div style="display:flex;flex-direction:column;gap:8px"><div class="row" style="justify-content:space-between"><span class="mono" style="font-size:11px;color:var(--tx2)">Pinturas</span><button id="btn-apply-cat" class="btn btn-sm">Aplicar à categoria</button></div><div id="locker-skins" class="skins-grid"></div></div></div><div class="section-h">Sprays</div><div id="locker-sprays" class="pill-row"></div><div id="locker-spray-preview-box" style="margin-top:12px;background:rgba(12,15,22,.82);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px"><canvas id="locker-spray-canvas" width="320" height="190" style="width:100%;max-width:340px;height:190px;border-radius:6px;border:1px solid rgba(255,255,255,.14);display:block"></canvas><div class="row" style="width:100%;justify-content:space-between;align-items:center"><strong id="locker-spray-title" style="font-size:13px;color:#facc15">Crown Gold</strong><span style="font-size:11px;color:#94a3b8">Pressione <b style="color:#fff">[T]</b> perto de uma parede ou de um jogador</span></div></div></section><section id="panel-maps" class="menu-panel hidden"><div class="section-h">Competitive Map Pool</div><div id="maps-grid" class="maps-grid"></div></section><section id="panel-settings" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Configurações</h2><div class="st-sub">Quase tudo muda na hora. Só as opções de tela esperam você aplicar.</div></div></div><div class="sc"><nav id="sc-cats" class="sc-cats" aria-label="Categorias"><input id="sc-busca" class="sc-busca" type="text" placeholder="Buscar opção" aria-label="Buscar opção"><button data-c="video" aria-selected="false">Vídeo</button><button data-c="audio" aria-selected="false">Áudio</button><button data-c="jogo" aria-selected="false">Jogo</button><button data-c="teclas" aria-selected="false">Mouse e teclado</button><button data-c="mira" aria-selected="false">Mira e luneta</button></nav><div id="sc-lista" class="sc-lista"></div><aside class="sc-prev"><div id="sc-pv-gfx"><h4 id="pv-tit" style="margin-bottom:8px">Prévia da imagem</h4><canvas id="gfx-preview-cv" width="960" height="540"></canvas><label id="pv-arma-l" class="pv-arma">Arma para ver<select id="pv-arma"></select></label></div><div id="sc-pv-mira"><h4 style="margin-bottom:8px">Prévia da mira</h4><canvas id="xhair-preview-cv" width="960" height="540"></canvas><div style="height:8px"></div><div class="row" style="gap:6px"><button class="btn btn-sm ch-bg-btn" data-bg="mirage">Partida</button><button class="btn btn-sm ch-bg-btn" data-bg="dark">Escuro</button><button class="btn btn-sm ch-bg-btn" data-bg="wall">Claro</button></div><h4 style="margin:14px 0 8px">Miras prontas</h4><div id="mira-gal"></div></div></aside></div><div class="sc-pe"><span id="sc-msg" role="status"></span><button id="sc-padrao" class="btn">Restaurar padrões</button><button id="sc-descarta" class="btn">Descartar</button><button id="sc-aplica" class="btn btn-primary">Aplicar</button><button id="cfg-volta" class="btn">Voltar</button></div><div hidden>
+</section><section id="panel-locker" class="menu-panel hidden"><div class="section-h">Oficina 3D</div><div id="locker-cats" class="pill-row"></div><div class="locker-split"><div id="locker-weapons" class="w-list"></div><div style="display:flex;flex-direction:column;gap:8px"><div class="row" style="justify-content:space-between"><span class="mono" style="font-size:11px;color:var(--tx2)">Pinturas</span><button id="btn-apply-cat" class="btn btn-sm">Aplicar à categoria</button></div><div id="locker-skins" class="skins-grid"></div></div></div><div class="section-h">Sprays</div><div id="locker-sprays" class="pill-row"></div><div id="locker-spray-preview-box" style="margin-top:12px;background:rgba(12,15,22,.82);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px"><canvas id="locker-spray-canvas" width="320" height="190" style="width:100%;max-width:340px;height:190px;border-radius:6px;border:1px solid rgba(255,255,255,.14);display:block"></canvas><div class="row" style="width:100%;justify-content:space-between;align-items:center"><strong id="locker-spray-title" style="font-size:13px;color:#facc15">Crown Gold</strong><span style="font-size:11px;color:#94a3b8">Pressione <b style="color:#fff">[T]</b> perto de uma parede ou de um jogador</span></div></div></section><section id="panel-maps" class="menu-panel hidden"><div class="section-h">Mapas do competitivo</div><div id="maps-grid" class="maps-grid"></div></section><section id="panel-settings" class="menu-panel hidden"><div class="st-cab"><div><h2 class="st-h">Configurações</h2><div class="st-sub">Quase tudo muda na hora. Só as opções de tela esperam você aplicar.</div></div></div><div class="sc"><nav id="sc-cats" class="sc-cats" aria-label="Categorias"><input id="sc-busca" class="sc-busca" type="text" placeholder="Buscar opção" aria-label="Buscar opção"><button data-c="video" aria-selected="false">Vídeo</button><button data-c="audio" aria-selected="false">Áudio</button><button data-c="jogo" aria-selected="false">Jogo</button><button data-c="teclas" aria-selected="false">Mouse e teclado</button><button data-c="mira" aria-selected="false">Mira e luneta</button></nav><div id="sc-lista" class="sc-lista"></div><aside class="sc-prev"><div id="sc-pv-gfx"><h4 id="pv-tit" style="margin-bottom:8px">Prévia da imagem</h4><canvas id="gfx-preview-cv" width="960" height="540"></canvas><label id="pv-arma-l" class="pv-arma">Arma para ver<select id="pv-arma"></select></label></div><div id="sc-pv-mira"><h4 style="margin-bottom:8px">Prévia da mira</h4><canvas id="xhair-preview-cv" width="960" height="540"></canvas><div style="height:8px"></div><div class="row" style="gap:6px"><button class="btn btn-sm ch-bg-btn" data-bg="mirage">Partida</button><button class="btn btn-sm ch-bg-btn" data-bg="dark">Escuro</button><button class="btn btn-sm ch-bg-btn" data-bg="wall">Claro</button></div><h4 style="margin:14px 0 8px">Miras prontas</h4><div id="mira-gal"></div></div></aside></div><div class="sc-pe"><span id="sc-msg" role="status"></span><button id="sc-padrao" class="btn">Restaurar padrões</button><button id="sc-descarta" class="btn">Descartar</button><button id="sc-aplica" class="btn btn-primary">Aplicar</button><button id="cfg-volta" class="btn">Voltar</button></div><div hidden>
   <div class="section-h">Controles &amp; Áudio</div>
   <div class="form-grid">
     <div class="field"><label>Sensibilidade <span id="val-sens" class="mono">1.60</span></label><input id="set-sens" type="range" min="0.2" max="6" step="0.05"></div>
@@ -843,7 +861,7 @@ window.CARREGA=(function(){
   </div>
 
   <button id="btn-reset-save" class="btn btn-sm" style="border-color:#7f1d1d;color:#fca5a5">Resetar Dados Locais</button>
-</div></section><section id="panel-news" class="menu-panel hidden"><div class="st-cab" style="padding:0"><div><h2 class="st-h">Notícias</h2></div></div><div class="st-news"><article class="st-novo"><p id="st-versao" class="st-versao"></p><h3>O que mudou nesta versão</h3><ul><!--NOVIDADES--><li>Voz também no menu: na sala com amigos, segure K ou o botão do microfone. A conversa continua quando a partida começa.</li><li>Online: bots andam com animação, MVP e locutor funcionam para quem entra na sala. Passos mais baixos.</li><li>Botões laterais do mouse (4 e 5) não tiram mais você do jogo ao configurar teclas.</li><li>Voz com o time: segure K para falar com o amigo que joga com você na sala online. No celular há um botão de microfone.</li><li>Pool Day agora é só do mata-mata em equipe, sem bombs.</li><li>Ícones das armas já vêm prontos da tela de carregamento.</li><li>Grand Mirage de visual novo e três mapas novos: Factory, Porto e Nevasca.</li><li>Bots escoltam quem leva a bomba, protegem a bomba caída e desarmam em cima de caixas.</li><li>Movimento mais liso em qualquer resolução, inclusive 4:3.</li><!--/NOVIDADES--></ul></article><article class="p"><h3>Dust2 chegou às salas online</h3><img id="st-news-img" alt="Corvo, personagem do Lite Strike"><p>Entre em Jogar, escolha Dust2 e abra Salas online para criar sua partida. Em Treinamento, pratique as rotas com bots sem alterar a patente.</p><button class="btn btn-primary" data-ir="play">Escolher um mapa</button></article><article><h3>Escolha suas teclas</h3><p>Agora dá para trocar cada comando, inclusive para os botões extras do mouse.</p><button class="btn" data-ir="settings">Abrir configurações</button></article><article><h3>Resolução e proporção</h3><p>Jogue em 16:9, 16:10 ou 4:3, com a imagem esticada ou com barras.</p></article><article><h3>Suas preferências ficam salvas</h3><p>Brilho, contraste, qualidade e mira não voltam mais ao padrão quando a página recarrega.</p></article></div></section></main><footer class="statusbar mono"><span id="gpu-status">Initializing WebGPU...</span></footer></div><div id="locker-preview-hud" class="hidden"><div class="row" style="justify-content:space-between;margin-bottom:4px"><strong id="locker-cur-name">AK-47</strong><div class="row" style="gap:6px"><button id="btn-locker-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">🏷️ Oficina</button><button id="btn-locker-inspect" class="btn btn-sm">Inspect (F)</button></div></div><div id="locker-cur-skin" style="color:var(--gold);font-size:12px;margin-bottom:4px">Asiimov Cyber</div><div id="locker-stats" class="mono" style="font-size:10px;color:var(--tx2)"></div><div class="row" style="gap:5px;margin-top:8px" id="locker-view-modes"><button class="btn btn-sm active" data-lvm="weapon" style="flex:1;font-size:10.5px;padding:4px 6px">🔫 Só Arma</button><button class="btn btn-sm" data-lvm="hands" style="flex:1;font-size:10.5px;padding:4px 6px">🧤 Com Mãos</button><button class="btn btn-sm" data-lvm="fps" style="flex:1;font-size:10.5px;padding:4px 6px">👁️ 1ª Pessoa</button></div><div id="locker-view-hint" style="font-size:10px;color:var(--tx2);margin-top:5px">Arraste o fundo para girar · [F] Inspecionar</div></div><div id="case-open-overlay" class="hidden"><div style="text-align:center"><div id="co-title" style="font-size:26px;font-weight:900;letter-spacing:.05em;color:#fff">Caixa do CS2</div><div id="co-sub" style="font-size:13px;color:#cbd5e1;margin-top:2px">Girando recipiente... boa sorte!</div></div><div id="co-case-art"></div><div class="case-roulette-wrap"><div class="case-roulette-line"></div><div id="co-track" class="case-roulette-track"></div></div><div id="co-win-box" class="case-win-box hidden"><div id="co-win-rar" class="mono" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">COVERT</div><img id="co-win-img" style="width:260px;height:130px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.75))"><div id="co-win-name" style="font-size:20px;font-weight:900;color:#fff">AK-47 | Asiimov</div><div id="co-win-note" class="mono" style="font-size:11px;color:#4ade80">Adicionada ao seu Inventário!</div><div style="display:flex;gap:10px;margin-top:6px"><button id="btn-co-equip" class="btn btn-primary">EQUIPAR AGORA</button><button id="btn-co-3d" class="btn">INSPECIONAR 3D</button><button id="btn-co-again" class="btn" style="border-color:#4ade80;color:#4ade80">ABRIR OUTRA</button><button id="btn-co-close" class="btn">FECHAR</button></div></div><button id="btn-co-abort" class="btn btn-sm">Cancelar / Fechar</button></div><div id="premier-veto-overlay" class="hidden"><div class="veto-box"><div class="veto-head"><div><div class="veto-title">PREMIER 5v5 · PICK &amp; BAN DE MAPAS</div><div id="veto-sub" style="font-size:12px;color:#9ca3af;margin-top:2px">Sua vez: clique em 1 mapa para BANIR</div></div><div class="veto-stakes"><span id="veto-win-pts" style="color:#4ade80">+320</span><span style="color:#6b7280">/</span><span id="veto-loss-pts" style="color:#f87171">-160</span></div></div><div id="veto-maps" class="veto-maps"></div><div id="veto-side-wrap" class="hidden" style="text-align:center"><div style="font-size:12px;color:#d1d5db;margin-bottom:8px;font-weight:600">Mapa selecionado! Escolha o lado inicial:</div><div class="veto-side-row"><button id="veto-side-ct" class="btn" style="border-color:#5da9e9;color:#5da9e9;min-width:160px">COUNTER-TERRORISTS (CT)</button><button id="veto-side-t" class="btn" style="border-color:#e8a838;color:#e8a838;min-width:160px">TERRORISTS (TR)</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262a34;padding-top:10px"><span id="veto-log" class="mono" style="font-size:11px;color:#9ca3af">MR12 · Primeiro a 13 rounds · Overtime em 12×12</span><button id="veto-cancel" class="btn btn-sm">Cancelar</button></div></div></div><div id="team-select" class="hidden"><div class="ts-top"><div id="ts-timer" class="ts-timer mono">10s</div></div><div class="ts-split"><div id="ts-pick-t" class="ts-side ts-side-t"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg></div><div class="ts-title">TERRORISTS</div><div id="ts-count-t" class="ts-sub mono">0 Players · 4 Bots</div><div id="ts-roster-t" class="ts-roster mono"></div><div class="ts-cta">JOIN TERRORISTS [1]</div></div><div id="ts-pick-ct" class="ts-side ts-side-ct"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"/></svg></div><div class="ts-title">COUNTER-TERRORISTS</div><div id="ts-count-ct" class="ts-sub mono">0 Players · 5 Bots</div><div id="ts-roster-ct" class="ts-roster mono"></div><div class="ts-cta">JOIN COUNTER-TERRORISTS [2]</div></div></div><div class="ts-foot"><span id="ts-map-label" class="mono" style="color:var(--tx2)">MIRAGE SECTOR · 5V5 COMPETITIVE</span><div class="row"><button id="ts-cancel" class="btn btn-sm">Back to Menu</button><button id="ts-auto" class="btn btn-sm btn-primary">Auto Select</button></div></div></div><div id="buy-overlay" class="hidden"><div class="buy-panel"><div class="buy-head"><div class="mono" style="font-size:18px;font-weight:800;color:var(--gold)" id="buy-cash">$800</div><div class="mono" style="font-size:12px;color:#d1d5db">BUY TIME REMAINING <strong id="buy-timer-val" style="color:#fff">00:20</strong></div><button id="btn-close-buy" class="btn btn-sm">[ESC / B] Back</button></div><div id="buy-grid"></div><div class="buy-foot mono"><span>Click to buy · Right-click or [DEL] to refund</span><div class="row" style="gap:6px"><button id="btn-refund" class="btn btn-sm">[DEL] Refund</button><button id="btn-autobuy" class="btn btn-sm">[F3] Auto Buy</button></div></div></div></div><div id="devmode-panel" class="hidden">
+</div></section><section id="panel-matches" class="menu-panel hidden"><h2 class="st-h">Partidas</h2><div class="hist"><div id="hist-lista"></div><div id="hist-det"></div></div></section><section id="panel-news" class="menu-panel hidden"><div class="st-cab" style="padding:0"><div><h2 class="st-h">Notícias</h2></div></div><div class="st-news"><article class="st-novo"><p id="st-versao" class="st-versao"></p><h3>O que mudou nesta versão</h3><ul><!--NOVIDADES--><li>Foto de perfil e spray personalizado agora ficam salvos na conta e aparecem em qualquer aparelho.</li><li>Nova aba Partidas: histórico com placar completo e replay das 10 últimas.</li><li>Killcam no Competitivo e no Premier: veja como você morreu pelos olhos de quem te matou.</li><li>DevMode não vale mais no Competitivo e no Premier. Loja da partida, placar e avisos em português.</li><li>Voz também no menu: na sala com amigos, segure K ou o botão do microfone. A conversa continua quando a partida começa.</li><li>Online: bots andam com animação, MVP e locutor funcionam para quem entra na sala. Passos mais baixos.</li><li>Botões laterais do mouse (4 e 5) não tiram mais você do jogo ao configurar teclas.</li><li>Voz com o time: segure K para falar com o amigo que joga com você na sala online. No celular há um botão de microfone.</li><li>Pool Day agora é só do mata-mata em equipe, sem bombs.</li><!--/NOVIDADES--></ul></article><article class="p"><h3>Dust2 chegou às salas online</h3><img id="st-news-img" alt="Corvo, personagem do Lite Strike"><p>Entre em Jogar, escolha Dust2 e abra Salas online para criar sua partida. Em Treinamento, pratique as rotas com bots sem alterar a patente.</p><button class="btn btn-primary" data-ir="play">Escolher um mapa</button></article><article><h3>Escolha suas teclas</h3><p>Agora dá para trocar cada comando, inclusive para os botões extras do mouse.</p><button class="btn" data-ir="settings">Abrir configurações</button></article><article><h3>Resolução e proporção</h3><p>Jogue em 16:9, 16:10 ou 4:3, com a imagem esticada ou com barras.</p></article><article><h3>Suas preferências ficam salvas</h3><p>Brilho, contraste, qualidade e mira não voltam mais ao padrão quando a página recarrega.</p></article></div></section></main><footer class="statusbar mono"><span id="gpu-status">Ligando a placa de vídeo...</span></footer></div><div id="locker-preview-hud" class="hidden"><div class="row" style="justify-content:space-between;margin-bottom:4px"><strong id="locker-cur-name">AK-47</strong><div class="row" style="gap:6px"><button id="btn-locker-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">🏷️ Oficina</button><button id="btn-locker-inspect" class="btn btn-sm">Inspecionar (F)</button></div></div><div id="locker-cur-skin" style="color:var(--gold);font-size:12px;margin-bottom:4px">Asiimov Cyber</div><div id="locker-stats" class="mono" style="font-size:10px;color:var(--tx2)"></div><div class="row" style="gap:5px;margin-top:8px" id="locker-view-modes"><button class="btn btn-sm active" data-lvm="weapon" style="flex:1;font-size:10.5px;padding:4px 6px">🔫 Só Arma</button><button class="btn btn-sm" data-lvm="hands" style="flex:1;font-size:10.5px;padding:4px 6px">🧤 Com Mãos</button><button class="btn btn-sm" data-lvm="fps" style="flex:1;font-size:10.5px;padding:4px 6px">👁️ 1ª Pessoa</button></div><div id="locker-view-hint" style="font-size:10px;color:var(--tx2);margin-top:5px">Arraste o fundo para girar · [F] Inspecionar</div></div><div id="case-open-overlay" class="hidden"><div style="text-align:center"><div id="co-title" style="font-size:26px;font-weight:900;letter-spacing:.05em;color:#fff">Caixa do CS2</div><div id="co-sub" style="font-size:13px;color:#cbd5e1;margin-top:2px">Girando recipiente... boa sorte!</div></div><div id="co-case-art"></div><div class="case-roulette-wrap"><div class="case-roulette-line"></div><div id="co-track" class="case-roulette-track"></div></div><div id="co-win-box" class="case-win-box hidden"><div id="co-win-rar" class="mono" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">COVERT</div><img id="co-win-img" style="width:260px;height:130px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.75))"><div id="co-win-name" style="font-size:20px;font-weight:900;color:#fff">AK-47 | Asiimov</div><div id="co-win-note" class="mono" style="font-size:11px;color:#4ade80">Adicionada ao seu Inventário!</div><div style="display:flex;gap:10px;margin-top:6px"><button id="btn-co-equip" class="btn btn-primary">EQUIPAR AGORA</button><button id="btn-co-3d" class="btn">INSPECIONAR 3D</button><button id="btn-co-again" class="btn" style="border-color:#4ade80;color:#4ade80">ABRIR OUTRA</button><button id="btn-co-close" class="btn">FECHAR</button></div></div><button id="btn-co-abort" class="btn btn-sm">Cancelar / Fechar</button></div><div id="premier-veto-overlay" class="hidden"><div class="veto-box"><div class="veto-head"><div><div class="veto-title">PREMIER 5v5 · PICK &amp; BAN DE MAPAS</div><div id="veto-sub" style="font-size:12px;color:#9ca3af;margin-top:2px">Sua vez: clique em 1 mapa para BANIR</div></div><div class="veto-stakes"><span id="veto-win-pts" style="color:#4ade80">+320</span><span style="color:#6b7280">/</span><span id="veto-loss-pts" style="color:#f87171">-160</span></div></div><div id="veto-maps" class="veto-maps"></div><div id="veto-side-wrap" class="hidden" style="text-align:center"><div style="font-size:12px;color:#d1d5db;margin-bottom:8px;font-weight:600">Mapa selecionado! Escolha o lado inicial:</div><div class="veto-side-row"><button id="veto-side-ct" class="btn" style="border-color:#5da9e9;color:#5da9e9;min-width:160px">CONTRATERRORISTAS (CT)</button><button id="veto-side-t" class="btn" style="border-color:#e8a838;color:#e8a838;min-width:160px">TERRORISTAS (TR)</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262a34;padding-top:10px"><span id="veto-log" class="mono" style="font-size:11px;color:#9ca3af">MR12 · Primeiro a 13 rounds · Overtime em 12×12</span><button id="veto-cancel" class="btn btn-sm">Cancelar</button></div></div></div><div id="team-select" class="hidden"><div class="ts-top"><div id="ts-timer" class="ts-timer mono">10s</div></div><div class="ts-split"><div id="ts-pick-t" class="ts-side ts-side-t"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg></div><div class="ts-title">TERRORISTAS</div><div id="ts-count-t" class="ts-sub mono">0 jogadores · 4 bots</div><div id="ts-roster-t" class="ts-roster mono"></div><div class="ts-cta">ENTRAR NOS TERRORISTAS [1]</div></div><div id="ts-pick-ct" class="ts-side ts-side-ct"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"/></svg></div><div class="ts-title">CONTRATERRORISTAS</div><div id="ts-count-ct" class="ts-sub mono">0 jogadores · 5 bots</div><div id="ts-roster-ct" class="ts-roster mono"></div><div class="ts-cta">ENTRAR NOS CONTRATERRORISTAS [2]</div></div></div><div class="ts-foot"><span id="ts-map-label" class="mono" style="color:var(--tx2)">MIRAGE SECTOR · 5V5 COMPETITIVE</span><div class="row"><button id="ts-cancel" class="btn btn-sm">Voltar ao menu</button><button id="ts-auto" class="btn btn-sm btn-primary">Escolher por mim</button></div></div></div><div id="buy-overlay" class="hidden"><div class="buy-panel"><div class="buy-head"><div class="mono" style="font-size:18px;font-weight:800;color:var(--gold)" id="buy-cash">$800</div><div class="mono" style="font-size:12px;color:#d1d5db">TEMPO DE COMPRA <strong id="buy-timer-val" style="color:#fff">00:20</strong></div><button id="btn-close-buy" class="btn btn-sm">[ESC / B] Voltar</button></div><div id="buy-grid"></div><div class="buy-foot mono"><span>Clique compra · Botão direito ou [DEL] devolve</span><div class="row" style="gap:6px"><button id="btn-refund" class="btn btn-sm">[DEL] Devolver</button><button id="btn-autobuy" class="btn btn-sm">[F3] Compra automática</button></div></div></div></div><div id="devmode-panel" class="hidden">
   <div class="dm-h"><span>DEVMODE // DEBUG</span><button id="dm-close" class="btn btn-sm" style="padding:1px 6px;font-size:10px">✕</button></div>
   <div class="dm-sec">Visuals (ESP)</div>
   <div class="dm-row"><label><input id="dm-esp" type="checkbox"><span>ESP Boxes + HP + Dist</span></label></div>
@@ -874,7 +892,7 @@ window.CARREGA=(function(){
 <label id="ink-drop">＋ Importar ou arrastar imagem<input id="ink-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
 <div id="workshop-msg" role="status"></div>
 </div>
-</div><div id="pause-overlay" class="overlay hidden"><div class="modal" style="width:300px;display:flex;flex-direction:column;gap:10px"><strong>MATCH PAUSED</strong><button id="btn-resume" class="btn btn-primary btn-full">Resume Match</button><button id="btn-cfg-partida" class="btn btn-full">Configurações</button><button id="btn-quit-menu" class="btn btn-full">Return to Main Menu</button></div></div></div><div id="gpu-fallback" class="overlay hidden"><div class="modal" style="width:420px"><strong style="color:var(--acc)">Placa de vídeo indisponível</strong><p id="gpu-fallback-msg" style="margin:10px 0;color:var(--tx2);line-height:1.4"></p><button id="btn-dismiss-gpu" class="btn btn-sm">Fechar e ver o menu</button></div></div><div id="mobile-hud"><div id="mob-borda"></div><div id="mob-aim-zone"></div><div id="mob-joy-zone"></div><div id="mob-joy-base"><div id="mob-joy-knob"></div></div><button id="mob-fire" class="mob-btn " aria-label="Atirar"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="c" d="M9 10c0-4 1.4-6.6 3-8 1.6 1.4 3 4 3 8z"/><path class="c" d="M9 11.4h6V19H9z"/><path class="c" d="M8.3 20.3h7.4v1.9H8.3z"/></g></svg></button><button id="mob-fire2" class="mob-btn viva" aria-label="Atirar com a mão esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="c" d="M9 10c0-4 1.4-6.6 3-8 1.6 1.4 3 4 3 8z"/><path class="c" d="M9 11.4h6V19H9z"/><path class="c" d="M8.3 20.3h7.4v1.9H8.3z"/></g></svg></button><button id="mob-scope" class="mob-btn viva" aria-label="Ação secundária"></button><button id="mob-reload" class="mob-btn viva" aria-label="Recarregar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.8 2.6v4.3h-4.3"/><path class="c" d="M10 9h4v6.4h-4z"/></svg></button><button id="mob-crouch" class="mob-btn viva" aria-label="Agachar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c" cx="14.5" cy="6.6" r="2.3"/><path d="M13 10.6 8.6 13l4.6 2.2-.8 4.8M8.6 13l-3 4.6h3.6M14 11l3.6 2.2"/></svg></button><button id="mob-jump" class="mob-btn " aria-label="Pular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6M6 18l6-6 6 6"/></svg></button><button id="mob-inspect" class="mob-btn viva" aria-label="Inspecionar arma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle class="c" cx="12" cy="12" r="2.7"/></svg></button><button id="mob-use" class="mob-btn viva some" aria-label="Usar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500V6.200a1.500 1.500 0 0 1 3 0V11V4.700a1.500 1.500 0 0 1 3 0V11V6.200a1.500 1.500 0 0 1 3 0V14c0 4-2.200 6.500-5.500 6.500-3 0-4.300-1.600-6.800-6.300a1.500 1.500 0 0 1 2.500-1.500z"/></svg></button><div class="mob-topo"><button id="mob-pause" class="mob-btn " aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M4.500 12h15M4.500 17h15"/></svg></button><button id="mob-tab" class="mob-btn " aria-label="Placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h4.700v7M9.700 20V5h4.700v15M15.400 20v-10H20v10"/></svg></button><button id="mob-buy" class="mob-btn viva" aria-label="Loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500h2.600l2.200 10.700h9.700L20 8H6.600"/><circle class="c" cx="9.300" cy="19.200" r="1.600"/><circle class="c" cx="16.300" cy="19.200" r="1.600"/></svg><span></span></button><button id="mob-voz" class="mob-btn some" aria-label="Segure para falar com o time"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="c" d="M12 2.8a3 3 0 0 1 3 3v5.400a3 3 0 0 1-6 0V5.800a3 3 0 0 1 3-3z"/><path d="M5.800 11a6.200 6.200 0 0 0 12.400 0M12 17.200V21M8.500 21h7"/></svg></button></div><div id="mob-weapons" class="viva"><button class="mob-wbtn" data-slot="1" aria-label="Arma principal"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="2" aria-label="Pistola"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="3" aria-label="Faca"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="4" aria-label="Granadas"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="5" aria-label="C4"><canvas></canvas><i></i></button></div><div id="mob-radar" class="mob-fant">MAPA</div><div id="mob-vida" class="mob-fant"><span>100</span><span>30 / 90</span></div><div id="mob-ed"><div class="l" style="grid-template-columns:1fr 1fr"><button data-p="0">PRESET 1</button><button data-p="1">PRESET 2</button></div><div class="l" style="grid-template-columns:1fr 1fr 1fr"><button class="sai" aria-label="Sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M9.5 12H20M16 8l4 4-4 4"/></svg></button><button class="volta" aria-label="Restaurar o padrão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7.500 7.500 0 1 0 2.400-5.500"/><path d="M7.200 2.600v4.300h4.300"/></svg></button><button class="salva" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg></button></div><div class="msg" role="status"></div><label class="off"><span>Opacidade</span><b></b><input type="range" min="0" max="100" step="1" data-i="3"></label><label class="off"><span>Tamanho</span><b></b><input type="range" min="40" max="200" step="1" data-i="2"></label><button class="seta" aria-label="Recolher o painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div><div id="mob-gira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.700h2"/></svg><span>Vire o celular de lado para jogar</span></div></div><div id="cs2-acc-modal" class="fb-modal-bg hidden">
+</div><div id="pause-overlay" class="overlay hidden"><div class="modal" style="width:300px;display:flex;flex-direction:column;gap:10px"><strong>PARTIDA PAUSADA</strong><button id="btn-resume" class="btn btn-primary btn-full">Continuar</button><button id="btn-cfg-partida" class="btn btn-full">Configurações</button><button id="btn-quit-menu" class="btn btn-full">Sair para o menu</button></div></div></div><div id="gpu-fallback" class="overlay hidden"><div class="modal" style="width:420px"><strong style="color:var(--acc)">Placa de vídeo indisponível</strong><p id="gpu-fallback-msg" style="margin:10px 0;color:var(--tx2);line-height:1.4"></p><button id="btn-dismiss-gpu" class="btn btn-sm">Fechar e ver o menu</button></div></div><div id="mobile-hud"><div id="mob-borda"></div><div id="mob-aim-zone"></div><div id="mob-joy-zone"></div><div id="mob-joy-base"><div id="mob-joy-knob"></div></div><button id="mob-fire" class="mob-btn " aria-label="Atirar"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="c" d="M9 10c0-4 1.4-6.6 3-8 1.6 1.4 3 4 3 8z"/><path class="c" d="M9 11.4h6V19H9z"/><path class="c" d="M8.3 20.3h7.4v1.9H8.3z"/></g></svg></button><button id="mob-fire2" class="mob-btn viva" aria-label="Atirar com a mão esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="c" d="M9 10c0-4 1.4-6.6 3-8 1.6 1.4 3 4 3 8z"/><path class="c" d="M9 11.4h6V19H9z"/><path class="c" d="M8.3 20.3h7.4v1.9H8.3z"/></g></svg></button><button id="mob-scope" class="mob-btn viva" aria-label="Ação secundária"></button><button id="mob-reload" class="mob-btn viva" aria-label="Recarregar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.8 2.6v4.3h-4.3"/><path class="c" d="M10 9h4v6.4h-4z"/></svg></button><button id="mob-crouch" class="mob-btn viva" aria-label="Agachar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c" cx="14.5" cy="6.6" r="2.3"/><path d="M13 10.6 8.6 13l4.6 2.2-.8 4.8M8.6 13l-3 4.6h3.6M14 11l3.6 2.2"/></svg></button><button id="mob-jump" class="mob-btn " aria-label="Pular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6M6 18l6-6 6 6"/></svg></button><button id="mob-inspect" class="mob-btn viva" aria-label="Inspecionar arma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle class="c" cx="12" cy="12" r="2.7"/></svg></button><button id="mob-use" class="mob-btn viva some" aria-label="Usar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500V6.200a1.500 1.500 0 0 1 3 0V11V4.700a1.500 1.500 0 0 1 3 0V11V6.200a1.500 1.500 0 0 1 3 0V14c0 4-2.200 6.500-5.500 6.500-3 0-4.300-1.600-6.800-6.300a1.500 1.500 0 0 1 2.500-1.500z"/></svg></button><div class="mob-topo"><button id="mob-pause" class="mob-btn " aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M4.500 12h15M4.500 17h15"/></svg></button><button id="mob-tab" class="mob-btn " aria-label="Placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h4.700v7M9.700 20V5h4.700v15M15.400 20v-10H20v10"/></svg></button><button id="mob-buy" class="mob-btn viva" aria-label="Loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500h2.600l2.200 10.700h9.700L20 8H6.600"/><circle class="c" cx="9.300" cy="19.200" r="1.600"/><circle class="c" cx="16.300" cy="19.200" r="1.600"/></svg><span></span></button><button id="mob-voz" class="mob-btn some" aria-label="Segure para falar com o time"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="c" d="M12 2.8a3 3 0 0 1 3 3v5.400a3 3 0 0 1-6 0V5.800a3 3 0 0 1 3-3z"/><path d="M5.800 11a6.200 6.200 0 0 0 12.400 0M12 17.200V21M8.500 21h7"/></svg></button></div><div id="mob-weapons" class="viva"><button class="mob-wbtn" data-slot="1" aria-label="Arma principal"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="2" aria-label="Pistola"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="3" aria-label="Faca"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="4" aria-label="Granadas"><canvas></canvas><i></i></button><button class="mob-wbtn" data-slot="5" aria-label="C4"><canvas></canvas><i></i></button></div><div id="mob-radar" class="mob-fant">MAPA</div><div id="mob-vida" class="mob-fant"><span>100</span><span>30 / 90</span></div><div id="mob-ed"><div class="l" style="grid-template-columns:1fr 1fr"><button data-p="0">PRESET 1</button><button data-p="1">PRESET 2</button></div><div class="l" style="grid-template-columns:1fr 1fr 1fr"><button class="sai" aria-label="Sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M9.5 12H20M16 8l4 4-4 4"/></svg></button><button class="volta" aria-label="Restaurar o padrão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7.500 7.500 0 1 0 2.400-5.500"/><path d="M7.200 2.600v4.300h4.300"/></svg></button><button class="salva" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg></button></div><div class="msg" role="status"></div><label class="off"><span>Opacidade</span><b></b><input type="range" min="0" max="100" step="1" data-i="3"></label><label class="off"><span>Tamanho</span><b></b><input type="range" min="40" max="200" step="1" data-i="2"></label><button class="seta" aria-label="Recolher o painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div><div id="mob-gira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.700h2"/></svg><span>Vire o celular de lado para jogar</span></div></div><div id="cs2-acc-modal" class="fb-modal-bg hidden">
   <div class="fb-modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <div style="font-size:15px;font-weight:800;letter-spacing:.6px">Lite Strike // CONTA DO JOGADOR</div>
@@ -1003,7 +1021,7 @@ window.CARREGA=(function(){
 "use strict";
 /* opcoes extras: valor padrao e limites */
 const CFG_P = { fpsMax: 0, sharp: 45, bloom: 60, pixel: !1, hudStretch: !0, hudScale: 100, radarScale: 100, radarZoom: 100, showFps: !1, showNet: !0, blood: !0, tracers: !0, corpsesMax: 110,
-  resW: 1280, resH: 960, vmX: 0, vmY: 0, vmZ: 0, vmFov: 62, vmBob: 100, volMusic: 100, volVoice: 100, volSteps: 100, volGuns: 100, volHits: 100, vozLig: !0, vozAberta: !1, volVoz: 100,
+  resW: 1280, resH: 960, vmX: 0, vmY: 0, vmZ: 0, vmFov: 62, vmBob: 100, volMusic: 100, volVoice: 100, volSteps: 100, volGuns: 100, volHits: 100, vozLig: !0, vozAberta: !1, volVoz: 100, killcam: !0,
   sensY: 100, dpi: 800, rawInput: !0, crouchToggle: !1, walkToggle: !1, scopeHold: !1, autoReload: !0, sprayVer: !0, spraySize: 100 };
 const CFG_L = { fpsMax: [0, 500], sharp: [0, 100], bloom: [0, 150], hudScale: [70, 140], radarScale: [60, 160], radarZoom: [50, 200], corpsesMax: [0, 110], resW: [320, 7680], resH: [240, 4320], vmX: [-8, 8], vmY: [-8, 8], vmZ: [-10, 10], vmFov: [50, 80], vmBob: [0, 150],
   volMusic: [0, 150], volVoice: [0, 150], volSteps: [0, 200], volGuns: [0, 150], volHits: [0, 150], volVoz: [0, 100], sensY: [30, 200], dpi: [100, 6400], spraySize: [50, 170] };
@@ -1766,6 +1784,11 @@ function stLeExtras(o, d) {
   const c = o.crosshair;
   if (c && "object" == typeof c) { for (const k in MIRA_L) Number.isFinite(c[k]) && (d.crosshair[k] = Math.max(MIRA_L[k][0], Math.min(MIRA_L[k][1], c[k]))); for (const k of ["outline", "ext", "recoil"]) "boolean" == typeof c[k] && (d.crosshair[k] = c[k]); /^#[0-9a-fA-F]{6}$/.test(c.dotColor) && (d.crosshair.dotColor = c.dotColor); MIRA_F.some((x) => x[0] === c.style) && (d.crosshair.style = c.style); }
 }
+/* foto e spray: cada um com a sua hora. Vale o mais novo, mesmo que outro aparelho grave um progresso antigo por cima */
+function midiaLimpa(m) {
+  m = m || {};
+  return { avT: Number(m.avT) || 0, idT: Number(m.idT) || 0, sprT: Number(m.sprT) || 0, spr: SPR.valida(m.spr) ? m.spr : "" };
+}
 function loadSaveData() {
   const e = createDefaultSave();
   try {
@@ -1774,6 +1797,7 @@ function loadSaveData() {
     const a = JSON.parse(t);
     if (!a || "object" != typeof a) return e;
     if (a.ownerKey && a.ownerKey !== CS2Cloud.user?.key) return e;
+    a.midia && "object" == typeof a.midia && (e.midia = midiaLimpa(a.midia));
     e.savedAt = Number(a.savedAt) || 0;
     e.ownerKey = a.ownerKey || "";
     if (
@@ -2199,6 +2223,13 @@ const CS2Cloud = (() => {
         base[group] = { ...defaults[group], ...base[group] };
       }
       base.profile.avatar = safeAvatar(base.profile.avatar);
+      {
+        const o = cldNewer ? loc : cld, B = midiaLimpa(base.midia), O = midiaLimpa(o.midia), av = safeAvatar(o.profile && o.profile.avatar);
+        if (O.avT > B.avT || (O.avT === B.avT && !base.profile.avatar)) { base.profile.avatar = av; B.avT = O.avT; }
+        if (O.sprT > B.sprT || (O.sprT === B.sprT && !B.spr)) { B.spr = O.spr; B.sprT = O.sprT; }
+        if (O.idT > B.idT) { base.loadout.sprayId = o.loadout && o.loadout.sprayId; B.idT = O.idT; }
+        base.midia = B;
+      }
       base.profile.username = sanitizeUsername(base.profile.username);
       base.profile.clanTag = sanitizeClanTag(base.profile.clanTag);
       base.profile.clanColor = sanitizeClanColor(base.profile.clanColor);
@@ -2256,17 +2287,21 @@ const CS2Cloud = (() => {
             headers: { "X-Firebase-ETag": "true" },
             signal: AbortSignal.timeout(12000),
           });
-          if (!res.ok || !res.headers.get("etag")) return false;
+          const et = res.headers.get("etag"); // navegador que esconde o etag tambem salva
+          if (!res.ok) return false;
           const remote = await res.json();
           if (session !== user || !remote || save.savedAt !== snapshot.savedAt) return false;
           const merged = this._mergeSaves(snapshot, remote);
           merged.ownerKey = user.key;
-          const put = await fetch(DB + "/" + path + ".json", {
+          const poe = (m) => fetch(DB + "/" + path + ".json", {
             method: "PUT",
-            headers: { "if-match": res.headers.get("etag"), "Content-Type": "application/json" },
-            body: JSON.stringify(merged),
-            signal: AbortSignal.timeout(12000),
+            headers: et ? { "if-match": et, "Content-Type": "application/json" } : { "Content-Type": "application/json" },
+            body: JSON.stringify(m),
+            signal: AbortSignal.timeout(20000),
           });
+          let put = await poe(merged);
+          // se o servidor recusar a imagem, o resto do progresso ainda e salvo
+          if (!put.ok && 412 !== put.status && merged.midia.spr) { console.warn("spray recusado pelo servidor:", put.status); put = await poe({ ...merged, midia: { ...merged.midia, spr: "", sprT: 0 } }); }
           if (put.status === 412) continue;
           if (!put.ok || session !== user) return false;
           if (save.savedAt === snapshot.savedAt) {
@@ -3595,7 +3630,7 @@ const WEAPON_LIST = [
     },
     {
       id: "he",
-      name: "HE Grenade",
+      name: "Granada HE",
       cat: "utility",
       slot: 4,
       team: "BOTH",
@@ -3629,7 +3664,7 @@ const WEAPON_LIST = [
     },
     {
       id: "smoke",
-      name: "Smoke Grenade",
+      name: "Fumaça",
       cat: "utility",
       slot: 4,
       team: "BOTH",
@@ -3663,7 +3698,7 @@ const WEAPON_LIST = [
     },
     {
       id: "decoy",
-      name: "Decoy Grenade",
+      name: "Isca",
       cat: "utility",
       slot: 4,
       team: "BOTH",
@@ -17390,7 +17425,8 @@ const SPR = {
     }
     g.putImageData(d, 0, 0);
     let u = "";
-    for (const z of [0.85, 0.7, 0.5, 0.35]) { u = c.toDataURL("image/webp", z); if (u.length < 6e4) break; }
+    for (const z of [0.85, 0.7, 0.5, 0.35]) { u = c.toDataURL("image/webp", z); if (u.length < 6e4 || !u.startsWith("data:image/webp")) break; }
+    for (const L of [192, 144, 112, 80]) { if (u.length < 6e4) break; const p = document.createElement("canvas"); p.width = p.height = L; p.getContext("2d").drawImage(c, 0, 0, L, L); u = p.toDataURL("image/png"); }
     if (!this.valida(u)) throw new Error("Não consegui usar essa imagem.");
     await this.poe(32, u);
     this.minha = u;
@@ -27462,7 +27498,7 @@ for(const p of this.players){p.radarEvent=null;p.lastRadarSerial=0;p.radarGround
         const t = this.players[e];
         t.active && ((t.team = "CT" === t.team ? "T" : "CT"), (t.cash = 800), (t.alive = !1));
       }
-      this.roundBanner = "HALFTIME — SIDES SWAPPED";
+      this.roundBanner = "INTERVALO · TROCA DE LADOS";
     } else if (
       "premier" === this.mode &&
       this.roundNum >= 25 &&
@@ -27482,8 +27518,8 @@ for(const p of this.players){p.radarEvent=null;p.lastRadarSerial=0;p.radarGround
         t.active && ((t.team = "CT" === t.team ? "T" : "CT"), (t.cash = 1e4), (t.alive = !1));
       }
       this.roundBanner = isNewOT
-        ? `OVERTIME ${this.otNum} · PRIMEIRO A ${this.winTarget} ($10.000)`
-        : `OVERTIME ${this.otNum} · TROCA DE LADOS ($10.000)`;
+        ? `PRORROGAÇÃO ${this.otNum} · PRIMEIRO A ${this.winTarget} ($10.000)`
+        : `PRORROGAÇÃO ${this.otNum} · TROCA DE LADOS ($10.000)`;
     }
     if (
       this.net &&
@@ -27865,7 +27901,7 @@ for(const p of this.players){p.radarEvent=null;p.lastRadarSerial=0;p.radarGround
           if ((bestP.kills || 0) >= 30) _dmDone = !0;
           if (_dmDone) {
             _dmWon = bestP.id === 0;
-            _dmWinTxt = _dmWon ? "VITÓRIA NO MATA-MATA!" : `${bestP.name} VENCEU (${bestP.kills} KILLS)`;
+            _dmWinTxt = _dmWon ? "VITÓRIA NO MATA-MATA!" : `${bestP.name} VENCEU (${bestP.kills} ABATES)`;
           }
         } else {
           let kCT = 0,
@@ -28625,7 +28661,7 @@ e.vy-=GRAVITY*a;
           const fin = this.train.bhopT;
           this.train.bhopActive = !1;
           if (!this.train.bhopBest || fin < this.train.bhopBest) this.train.bhopBest = fin;
-          this.buyWarn = `BHOP FINISHED! ${fin.toFixed(2)}s (Best: ${this.train.bhopBest.toFixed(2)}s)`;
+          this.buyWarn = `Chegou! ${fin.toFixed(2)}s (Melhor: ${this.train.bhopBest.toFixed(2)}s)`;
           this.buyWarnT = 3.5;
           AUDIO.playTone(880, 1320, 0.18, "triangle", 0.2);
         }
@@ -29924,7 +29960,7 @@ this.setShot(tr,e,t,s+o*endD,i+r*endD,n+l*endD);
     const o = e >= 0 ? this.players[e] : null;
     const _isTK = !!(o && "dm" !== this.mode && o.team === t.team && o.id !== t.id);
     (o && !_isTK && (o.dmgDealt += Math.min(a, 100)),
-      _isTK && o.isLocal && ((this.buyWarn = `FRIENDLY FIRE! (${t.name})`), (this.buyWarnT = 1.2)),
+      _isTK && o.isLocal && ((this.buyWarn = `Fogo amigo! (${t.name})`), (this.buyWarnT = 1.2)),
       (t.tagT = 0.35),
       t.isBot &&
         o &&
@@ -30020,7 +30056,7 @@ this.setShot(tr,e,t,s+o*endD,i+r*endD,n+l*endD);
         if (_isTK) {
           o.kills = Math.max(-9, o.kills - 1);
           o.cash = Math.max(0, o.cash - 300);
-          o.isLocal && ((this.buyWarn = `TEAMKILL! -$300 (${t.name})`), (this.buyWarnT = 2.2));
+          o.isLocal && ((this.buyWarn = `Você matou um aliado! -$300 (${t.name})`), (this.buyWarnT = 2.2));
           this.pushKillFeed(o.name, t.name, s + " [TK]", i, n, o.team, t.team, _kfEx);
         } else {
           (o.kills++, o.roundKills++);
@@ -30395,7 +30431,7 @@ radarSound(this,e,"grenade"),
             dmg *= ap;
             a.armor = Math.max(0, a.armor - 0.5 * absorbed);
           }
-          this.applyDamage(e.owner, a, Math.max(1, Math.floor(dmg)), "HE Grenade", !1, !1);
+          this.applyDamage(e.owner, a, Math.max(1, Math.floor(dmg)), "Granada HE", !1, !1);
         }
       }
     } else if ("flash" === e.kind) {
@@ -30446,7 +30482,7 @@ radarSound(this,e,"grenade"),
         const pl = this.players[k];
         if (!pl.active || !pl.alive) continue;
         const d = Math.hypot(pl.x - e.x, pl.z - e.z);
-        if (d < 4.5 && 1 === this._danoTime(e.owner, pl, 0)) this.applyDamage(e.owner, pl, Math.max(1, Math.round(5 * (1 - d / 4.5))), "Decoy Grenade", !1, !1);
+        if (d < 4.5 && 1 === this._danoTime(e.owner, pl, 0)) this.applyDamage(e.owner, pl, Math.max(1, Math.round(5 * (1 - d / 4.5))), "Isca", !1, !1);
       }
     }
   }
@@ -33857,7 +33893,7 @@ receiveBotSound(this.sim,bp,d[16]);
       this.sim._suppressNetRound = !1;
       if (e.swapped)
         this.sim.roundBanner =
-          this.sim.roundNum >= 25 ? "OVERTIME · TROCA DE LADOS ($10.000)" : "HALFTIME — SIDES SWAPPED";
+          this.sim.roundNum >= 25 ? "PRORROGAÇÃO · TROCA DE LADOS ($10.000)" : "INTERVALO · TROCA DE LADOS";
     } else if (
       "match_end" === e.t &&
       "client" === this.role &&
@@ -34551,7 +34587,7 @@ bp.kills||0,bp.deaths||0,bp.reloadT>0?+bp.reloadT.toFixed(2):0,bp.reloadDur||0,
       if (c) { const v = document.createElement("canvas"); v.width = v.height = 128; v.getContext("2d").drawImage(c, 0, 0, 128, 128); b.append(v); }
       else b.append(Object.assign(document.createElement("i"), { textContent: "+" }));
       b.append(Object.assign(document.createElement("span"), { textContent: meu && !c ? "Usar minha imagem" : q.name }));
-      b.onclick = () => { if (meu && !SPR.minha) return e("spr-arq").click(); t.loadout.sprayId = q.id; persistSaveData(t); montaSprays(d); renderSprayPreview(q.id); };
+      b.onclick = () => { if (meu && !SPR.minha) return e("spr-arq").click(); t.loadout.sprayId = q.id; window.__MIDIA__("idT"); montaSprays(d); renderSprayPreview(q.id); };
       d.append(b);
     }
     if (!e("spr-arq")) {
@@ -34565,7 +34601,7 @@ bp.kills||0,bp.deaths||0,bp.reloadT>0?+bp.reloadT.toFixed(2):0,bp.reloadDur||0,
         const f = ev.target.files[0];
         ev.target.value = "";
         if (!f) return;
-        try { await SPR.arquivo(f); t.loadout.sprayId = SPR.N; persistSaveData(t); e("spr-msg").textContent = "Pronto. Sua imagem já é o seu spray."; s._mandaImagem(); } catch (x) { e("spr-msg").textContent = x.message; }
+        try { await SPR.arquivo(f); t.loadout.sprayId = SPR.N; t.midia = midiaLimpa(t.midia); t.midia.spr = SPR.minha; t.midia.idT = Date.now(); window.__MIDIA__("sprT"); e("spr-msg").textContent = CS2Cloud.user ? "Pronto. Sua imagem já é o seu spray e fica salva na sua conta." : "Pronto. Sua imagem já é o seu spray."; s._mandaImagem(); } catch (x) { e("spr-msg").textContent = x.message; }
         montaSprays(d);
         renderSprayPreview(t.loadout.sprayId || 0);
       };
@@ -35999,6 +36035,7 @@ function drawAlly(g,p,x,y,a,hud){
       "locker" === t && z(),
       "maps" === t && _(),
       "online" === t && B(),
+      "matches" === t && window.__FITA__.pinta(),
       "ranks" === t && renderRanksUI(),
       "global" === t && renderGlobalLeaderboard(),
       "settings" === t && syncExtendedSettingsUI());
@@ -36009,7 +36046,7 @@ function drawAlly(g,p,x,y,a,hud){
     for (const e of MAP_LIST) {
       const i = document.createElement("div");
       ((i.className = "card map-card" + (t.settings.preferredMap === e.id ? " selected" : "")),
-        (i.innerHTML = `<div class="card-title">${e.name}</div><div class="card-sub">${e.subtitle}</div><p class="card-desc">${e.desc}</p><div class="card-foot"><span class="tag">${MAPS[e.id] ? MAPS[e.id].callouts.length : 10} Callouts</span><button class="btn btn-sm">${t.settings.preferredMap === e.id ? "Selected" : "Select Map"}</button></div>`),
+        (i.innerHTML = `<div class="card-title">${e.name}</div><div class="card-sub">${e.subtitle}</div><p class="card-desc">${e.desc}</p><div class="card-foot"><span class="tag">${MAPS[e.id] ? MAPS[e.id].callouts.length : 10} Callouts</span><button class="btn btn-sm">${t.settings.preferredMap === e.id ? "Escolhido" : "Escolher"}</button></div>`),
         (i.onclick = () => {
           ((t.settings.preferredMap = e.id), (a.mapId = e.id), persistSaveData(t), A(), _());
         }),
@@ -36046,7 +36083,7 @@ function drawAlly(g,p,x,y,a,hud){
         i = "knife" === e.cat && t.loadout.knifeModel === e.id,
         o = document.createElement("button");
       ((o.className = "w-item" + (l.weaponId === e.id ? " active" : "")),
-        (o.innerHTML = `<span>${e.name}${i ? ' <em class="eq-tag">EQUIPPED</em>' : ""}</span><span class="swatch" style="background:${s.color}"></span>`),
+        (o.innerHTML = `<span>${e.name}${i ? ' <em class="eq-tag">EQUIPADO</em>' : ""}</span><span class="swatch" style="background:${s.color}"></span>`),
         (o.onclick = () => {
           ((l.weaponId = e.id),
             "knife" === e.cat &&
@@ -36110,24 +36147,24 @@ function drawAlly(g,p,x,y,a,hud){
       r = [
         {
           num: 1,
-          title: "Equipment",
+          title: "Equipamento",
           items: [
-            { id: "kevlar", name: "Kevlar Vest", price: 650, owned: t.armor >= 100 && !t.helmet },
-            { id: "helmet", name: "Kevlar + Helmet", price: t.armor >= 100 ? 350 : 1e3, owned: t.helmet },
-            ...(n ? [] : [{ id: "defuse", name: "Defuse Kit", price: 400, owned: t.defuseKit }]),
+            { id: "kevlar", name: "Colete", price: 650, owned: t.armor >= 100 && !t.helmet },
+            { id: "helmet", name: "Colete + Capacete", price: t.armor >= 100 ? 350 : 1e3, owned: t.helmet },
+            ...(n ? [] : [{ id: "defuse", name: "Kit de desarme", price: 400, owned: t.defuseKit }]),
             { ...WEAPONS.zeus, owned: t.hasZeus },
           ],
         },
         {
           num: 2,
-          title: "Pistols",
+          title: "Pistolas",
           items: WEAPON_LIST.filter(
             (e) => "pistol" === e.cat && ("BOTH" === e.team || e.team === t.team),
           ),
         },
         {
           num: 3,
-          title: "Mid-Tier",
+          title: "Intermediárias",
           duas: !0,
           items: WEAPON_LIST.filter(
             (e) => !(("smg" !== e.cat && "heavy" !== e.cat) || ("BOTH" !== e.team && e.team !== t.team)),
@@ -36142,14 +36179,14 @@ function drawAlly(g,p,x,y,a,hud){
         },
         {
           num: 5,
-          title: "Grenades",
+          title: "Granadas",
           items: [
             WEAPONS.flash,
             WEAPONS.smoke,
             WEAPONS.he,
             n
               ? { ...WEAPONS.molotov, name: "Molotov", price: 400 }
-              : { ...WEAPONS.molotov, name: "Incendiary", price: 500 },
+              : { ...WEAPONS.molotov, name: "Incendiária", price: 500 },
             WEAPONS.decoy,
           ],
         },
@@ -36165,7 +36202,7 @@ function drawAlly(g,p,x,y,a,hud){
             r = t.cash >= e.price,
             l = document.createElement("button");
           ((l.className = "buy-card" + (n ? " owned" : "") + (r || n ? "" : " disabled")),
-            (l.innerHTML = `<div class="buy-card-top"><span style="color:#9ca3af">${i + 1}</span><span>${e.name.replace(" Scout", "")}</span></div><div class="buy-card-art" data-arma="${e.id}"></div><div class="buy-card-price mono" style="color:${n ? "#22c55e" : o}">${n ? "EQUIPPED" : "$" + e.price}</div>`),
+            (l.innerHTML = `<div class="buy-card-top"><span style="color:#9ca3af">${i + 1}</span><span>${e.name.replace(" Scout", "")}</span></div><div class="buy-card-art" data-arma="${e.id}"></div><div class="buy-card-price mono" style="color:${n ? "#22c55e" : o}">${n ? "EQUIPADO" : "$" + e.price}</div>`),
             (l.onclick = () => {
               a.buyItem(t, e.id) && w();
             }),
@@ -36340,7 +36377,7 @@ function drawAlly(g,p,x,y,a,hud){
       for (let q = 1; q < MAX_PLAYERS; q++) {
         const pl = a.players[q];
         if (!pl.active) continue;
-        const row = `<div class="ts-row"><span>${pl.name}</span><span style="color:${pl.isBot ? "#9ca3af" : "#4ade80"}">${pl.isBot ? "BOT" : "PLAYER"}</span></div>`;
+        const row = `<div class="ts-row"><span>${pl.name}</span><span style="color:${pl.isBot ? "#9ca3af" : "#4ade80"}">${pl.isBot ? "BOT" : "JOGADOR"}</span></div>`;
         if ("T" === pl.team) {
           pl.isBot ? _bT++ : _pT++;
           _rT.push(row);
@@ -36352,7 +36389,7 @@ function drawAlly(g,p,x,y,a,hud){
     } else if (_isOn && "client" === _net.role) {
       const ht = _net.hostTeam || ("CT" === t.profile.preferredSide ? "T" : "CT"),
         hn = _net.peerName || "Host";
-      const hRow = `<div class="ts-row"><span>${hn}</span><span style="color:#4ade80">PLAYER</span></div>`;
+      const hRow = `<div class="ts-row"><span>${hn}</span><span style="color:#4ade80">JOGADOR</span></div>`;
       if ("T" === ht) {
         _pT = 1;
         _rT.push(hRow);
@@ -36399,8 +36436,8 @@ function drawAlly(g,p,x,y,a,hud){
       window.__TS_LOCK_T__ = !1;
       window.__TS_LOCK_CT__ = !1;
     }
-    ((e("ts-count-t").textContent = `${_pT} Players · ${_bT} Bots`),
-      (e("ts-count-ct").textContent = `${_pCT} Players · ${_bCT} Bots`),
+    ((e("ts-count-t").textContent = `${_pT} jogador${1 === _pT ? "" : "es"} · ${_bT} bots`),
+      (e("ts-count-ct").textContent = `${_pCT} jogador${1 === _pCT ? "" : "es"} · ${_bCT} bots`),
       (e("ts-map-label").textContent =
         `${(MAPS[E.mapId]?.name || E.mapId).toUpperCase()} · ${E.mode.toUpperCase()}`),
       (e("ts-roster-t").innerHTML = _rT.join("")),
@@ -36410,7 +36447,7 @@ function drawAlly(g,p,x,y,a,hud){
     if (_bt) {
       _bt.classList.toggle("ts-locked", !!window.__TS_LOCK_T__);
       const c = _bt.querySelector(".ts-cta");
-      if (c) c.textContent = window.__TS_LOCK_T__ ? "🔒 TIME CHEIO (BALANCEAMENTO)" : "JOIN TERRORISTS [1]";
+      if (c) c.textContent = window.__TS_LOCK_T__ ? "🔒 TIME CHEIO (BALANCEAMENTO)" : "ENTRAR NOS TERRORISTAS [1]";
     }
     if (_bct) {
       _bct.classList.toggle("ts-locked", !!window.__TS_LOCK_CT__);
@@ -36418,7 +36455,7 @@ function drawAlly(g,p,x,y,a,hud){
       if (c)
         c.textContent = window.__TS_LOCK_CT__
           ? "🔒 TIME CHEIO (BALANCEAMENTO)"
-          : "JOIN COUNTER-TERRORISTS [2]";
+          : "ENTRAR NOS CONTRATERRORISTAS [2]";
     }
   }
   function R(side) {
@@ -36481,6 +36518,7 @@ function drawAlly(g,p,x,y,a,hud){
     } catch (e) {}
   }
   function D() {
+    window.__FITA__ && (window.__FITA__.salva(!0), window.__FITA__.fechaKc());
     if (s && "offline" !== s.role) s.disconnect();
     if (e("cs2-chat")) {
       e("cs2-chat").classList.add("hidden");
@@ -36520,7 +36558,7 @@ function drawAlly(g,p,x,y,a,hud){
         ((n.className = "card"),
           (n.style.cssText =
             "display:flex;justify-content:space-between;align-items:center;padding:10px 12px"));
-        const o = 0 === r.botCount ? "PvP Only" : `${r.botCount ?? 4} Bots`,
+        const o = 0 === r.botCount ? "Só jogadores" : `${r.botCount ?? 4} Bots`,
           isSelf = "self" === r.source,
           isLoc = "local" === r.source,
           badge = isSelf
@@ -36575,10 +36613,10 @@ function drawAlly(g,p,x,y,a,hud){
           (p.style.cssText =
             "font-size:10px;padding:2px 7px;border-radius:10px;background:rgba(46,204,113,0.15);color:#2ecc71;border:1px solid rgba(46,204,113,0.4)"))
         : "connecting" === st
-          ? ((p.textContent = "Connecting Online..."),
+          ? ((p.textContent = "Conectando..."),
             (p.style.cssText =
               "font-size:10px;padding:2px 7px;border-radius:10px;background:rgba(232,168,56,0.14);color:var(--gold);border:1px solid rgba(232,168,56,0.35)"))
-          : ((p.textContent = "Local Mode Only"),
+          : ((p.textContent = "Só modo local"),
             (p.style.cssText =
               "font-size:10px;padding:2px 7px;border-radius:10px;background:rgba(160,164,174,0.14);color:var(--tx2);border:1px solid var(--bd)"));
     }));
@@ -36768,7 +36806,7 @@ function drawAlly(g,p,x,y,a,hud){
       s.probeRemoteRoom(
         code,
         (r) => {
-          e("net-status").textContent = `Found "${r.name}" (${r.host})! Connecting...`;
+          e("net-status").textContent = `Achei "${r.name}" (${r.host}). Conectando...`;
           joinNow(r);
         },
         (err) => {
@@ -36783,7 +36821,7 @@ function drawAlly(g,p,x,y,a,hud){
         o = parseInt(e("online-max").value, 10) || 10,
         r = Math.min(o - 1, Math.max(0, parseInt(e("online-bots").value, 10) || 0)),
         l = e("online-diff").value;
-      e("net-status").textContent = "Generating P2P Invite (gathering ICE candidates)...";
+      e("net-status").textContent = "Gerando o convite...";
       try {
         const t = await s.createWebRTCOffer({ name: a, mapId: i, mode: n, maxPlayers: o, bots: r, diff: l });
         e("txt-p2p").value = t;
@@ -36791,13 +36829,13 @@ function drawAlly(g,p,x,y,a,hud){
           await navigator.clipboard.writeText(t);
         } catch (e) {}
       } catch (t) {
-        e("net-status").textContent = "P2P Error: " + t.message;
+        e("net-status").textContent = "Erro na conexão: " + t.message;
       }
     }),
     e("btn-p2p-answer").addEventListener("click", async () => {
       const t = e("txt-p2p").value.trim();
       if (t) {
-        e("net-status").textContent = "Joining P2P Invite & generating Answer...";
+        e("net-status").textContent = "Entrando no convite e gerando a resposta...";
         try {
           const a = await s.acceptOfferCreateAnswer(t);
           e("txt-p2p").value = a.answer;
@@ -36814,9 +36852,9 @@ function drawAlly(g,p,x,y,a,hud){
             );
           }, 400);
         } catch (t) {
-          e("net-status").textContent = "Invalid Invite Code: " + t.message;
+          e("net-status").textContent = "Convite inválido: " + t.message;
         }
-      } else e("net-status").textContent = "Paste the Host Invite code first!";
+      } else e("net-status").textContent = "Cole primeiro o código de convite.";
     }),
     e("btn-p2p-accept").addEventListener("click", async () => {
       const t = e("txt-p2p").value.trim();
@@ -36833,15 +36871,15 @@ function drawAlly(g,p,x,y,a,hud){
             e("online-diff").value,
           );
         } catch (t) {
-          e("net-status").textContent = "Answer Error: " + t.message;
+          e("net-status").textContent = "Erro na resposta: " + t.message;
         }
-      else e("net-status").textContent = "Paste your friend Answer code first!";
+      else e("net-status").textContent = "Cole primeiro o código de resposta do seu amigo.";
     }),
     e("btn-p2p-copy").addEventListener("click", async () => {
       const t = e("txt-p2p").value;
       if (t)
         try {
-          (await navigator.clipboard.writeText(t), (e("net-status").textContent = "Copied to clipboard!"));
+          (await navigator.clipboard.writeText(t), (e("net-status").textContent = "Copiado!"));
         } catch (e) {}
     }),
     e("btn-refresh-rooms").addEventListener("click", () => {
@@ -37238,8 +37276,9 @@ function drawAlly(g,p,x,y,a,hud){
         }
       }
       try {
-        const J = previaSim(b), un = AUDIO.unlocked;
-        if (J) {
+        const Ft = window.__FITA__, Jf = Ft && Ft.tela(b), J = Jf || previaSim(b), un = AUDIO.unlocked;
+        if (Jf && !a.inMatch) r.renderFrame(Jf.fillRenderer(r, { open: !1 }, !1));
+        else if (J) {
           AUDIO.unlocked = !1;
           try { r.renderFrame(J.fillRenderer(r, { open: !1 }, !1)); } finally { AUDIO.unlocked = un; }
           SOM.quadro(a);
@@ -37272,6 +37311,7 @@ function drawAlly(g,p,x,y,a,hud){
         o.setTransform(1, 0, 0, 1, 0, 0);
         o.clearRect(0, 0, _pw, _ph);
         o.setTransform(_k, 0, 0, _k, 0, 0);
+        window.__FITA__ && window.__FITA__.mira(o, e, i);
         if (a.inMatch) {
           const n = a.players[0],
             l = MAPS[a.mapId] || MAPS.grandmirage,
@@ -37343,10 +37383,10 @@ VOZ.desenha(o,a,HUD_TOQUE.on?e*.5-90:18,HUD_TOQUE.on?i*.24:i*.52);
             const bo = document.getElementById("buy-overlay");
             bo && bo.classList.add("hidden");
             a.buyWarn = (AUDIO.playDeny(), !n.alive)
-              ? "Cannot buy while dead"
+              ? "Você não pode comprar morto"
               : !a.isInBuyZone(n)
-                ? "Left Buy Zone"
-                : "Buy time expired";
+                ? "Você saiu da área de compra"
+                : "O tempo de compra acabou";
             a.buyWarnT = 1.8;
           }
 
@@ -37591,8 +37631,8 @@ drawVitals(o,a,n,c,e,i);
               (o.font = "700 12px monospace"),
 o.fillText(t,0.5*e,0.74*i+18),o.restore()));
           }
-          if (!n.alive && "fps" === a.camMode) {
-            const t = ["1st Person", "3rd Person", "Free Cam (WASD/E/Q)"],
+          if (!n.alive && "fps" === a.camMode && !(window.__FITA__.kc && window.__FITA__.kc.X)) {
+            const t = ["1ª PESSOA", "3ª PESSOA", "CÂMERA LIVRE"],
               s = a.findSpectateTarget(),
               n = a.getActiveWeapon(s),
               r = SKINS[a.getActiveSkin(s)] ? SKINS[a.getActiveSkin(s)].name : "",
@@ -37607,29 +37647,29 @@ o.fillText(t,0.5*e,0.74*i+18),o.restore()));
               (o.textAlign = "left"),
               (o.fillStyle = "#f4f4f6"),
               (o.font = "700 15px sans-serif"),
-              o.fillText(2 === a.specMode ? "FREE CAMERA" : `${s.name}  [${s.team}]`, c + 14, h + 23),
+              o.fillText(2 === a.specMode ? "CÂMERA LIVRE" : `${s.name}  [${s.team}]`, c + 14, h + 23),
               (o.font = "600 11px monospace"),
               (o.fillStyle = "#9ca3af"),
               o.fillText(
                 2 === a.specMode
-                  ? "WASD Fly · Shift Boost · E/Q Up/Down"
-                  : `HP ${Math.ceil(s.hp)} · ARM ${Math.ceil(s.armor)} · ${n.name}${r ? " (" + r + ")" : ""}`,
+                  ? "WASD voar · Shift acelera · E/Q sobe e desce"
+                  : `HP ${Math.ceil(s.hp)} · COLETE ${Math.ceil(s.armor)} · ${n.name}${r ? " (" + r + ")" : ""}`,
                 c + 14,
                 h + 46,
               ),
               (o.textAlign = "right"),
               (o.fillStyle = a.specXray ? "#22c55e" : "#9ca3af"),
               (o.font = "700 11px monospace"),
-              HUD_TOQUE.on || o.fillText(`[X] X-RAY ${a.specXray ? "ON" : "OFF"} · ${t[a.specMode]}`, c + l - 14, h + 23),
+              HUD_TOQUE.on || o.fillText(`[X] VER PELA PAREDE ${a.specXray ? "SIM" : "NÃO"} · ${t[a.specMode]}`, c + l - 14, h + 23),
               (o.fillStyle = "#9ca3af"),
               (o.font = "600 10px sans-serif"),
-              HUD_TOQUE.on || o.fillText("[LMB/RMB] Switch Player · [SPACE] Change Camera", c + l - 14, h + 46));
+              HUD_TOQUE.on || o.fillText("[Clique] Trocar jogador · [Espaço] Trocar câmera", c + l - 14, h + 46));
           }
           const z = r.viewProj;
           ((o.font = "600 11px sans-serif"), (o.textAlign = "center"));
           for (let t = 1; t < MAX_PLAYERS; t++) {
             const s = a.players[t];
-            if (!s.active || !s.alive || s.team !== n.team) continue;
+            if (!s.active || !s.alive || s.team !== n.team || (window.__FITA__.kc && window.__FITA__.kc.X)) continue;
             const r = s.x,
               l = s.y + 2.05,
               c = s.z,
@@ -37677,9 +37717,9 @@ drawAlly(o,s,d,m,a,hud);
                 : "practice" === a.mode
                   ? "Treino Livre (Sem Rank · MR12)"
                   : isRankedMode(a.mode)
-                    ? "Competitive (MR12)"
+                    ? "Competitivo (MR12)"
                     : "tdm" === a.mode
-                      ? "Team Deathmatch"
+                      ? "Mata-mata em equipe"
                       : "Deathmatch";
             ((o.fillStyle = "#f4f4f6"),
               (o.font = "700 14px sans-serif"),
@@ -37708,16 +37748,16 @@ drawAlly(o,s,d,m,a,hud);
               (o.textAlign = "center"),
               o.fillText("PING", w, M + 54),
               (o.textAlign = "left"),
-              o.fillText("PLAYER", C, M + 54),
+              o.fillText("JOGADOR", C, M + 54),
               (o.textAlign = "right"),
-              o.fillText("MONEY", k, M + 54),
+              o.fillText("DINHEIRO", k, M + 54),
               (o.textAlign = "center"),
               o.fillText("K", E, M + 54),
               o.fillText("D", P, M + 54),
               o.fillText("A", R, M + 54),
               o.fillText("MVPs", N, M + 54),
               (o.textAlign = "right"),
-              o.fillText("SCORE", D, M + 54));
+              o.fillText("PONTOS", D, M + 54));
             const B = (e, t, i, r) => {
                 const l = "CT" === t,
                   h = l ? "#5da9e9" : "#e8a838",
@@ -37742,10 +37782,10 @@ drawAlly(o,s,d,m,a,hud);
                   o.fillText(String(l ? a.scoreCT : a.scoreT), u, x + 8),
                   (o.fillStyle = h),
                   (o.font = "700 10px sans-serif"),
-                  o.fillText(l ? "COUNTER-TERRORISTS" : "TERRORISTS", u, x + 42),
+                  o.fillText(l ? "CT" : "TERRORISTAS", u, x + 42),
                   (o.fillStyle = "#9ca3af"),
                   (o.font = '600 10px "JetBrains Mono", monospace'),
-                  o.fillText(`Alive: ${f}/${e.length}`, u, x + 56));
+                  o.fillText(`Vivos: ${f}/${e.length}`, u, x + 56));
                 const g = t === n.team || !n.alive || !isRankedMode(a.mode);
                 for (let t = 0; t < e.length; t++) {
                   const a = e[t],
@@ -37916,14 +37956,14 @@ drawAlly(o,s,d,m,a,hud);
           o.textAlign = "left";
           o.font = '700 11px "JetBrains Mono", monospace';
           o.fillStyle = "#facc15";
-          o.fillText(`BHOP RACE · POS ${myRank}/${racers.length}`, tx + 10, ty + 18);
+          o.fillText(`CORRIDA BHOP · POSIÇÃO ${myRank}/${racers.length}`, tx + 10, ty + 18);
           o.textAlign = "right";
           o.fillStyle = "#f4f4f6";
           o.fillText(`${_br.time.toFixed(2)}s`, tx + tw - 10, ty + 18);
           o.textAlign = "left";
           o.font = '600 10px "JetBrains Mono", monospace';
           o.fillStyle = "#9ca3af";
-          o.fillText("UNCAPPED SPEED · [R] RESTART", tx + 10, ty + 34);
+          o.fillText("SEM LIMITE DE VELOCIDADE · [R] RECOMEÇAR", tx + 10, ty + 34);
           for (let k = 0; k < racers.length; k++) {
             const rc = racers[k],
               ry = ty + 52 + k * 18;
@@ -37952,16 +37992,16 @@ drawAlly(o,s,d,m,a,hud);
           o.textAlign = "left";
           o.font = '700 11px "JetBrains Mono", monospace';
           o.fillStyle = "#86efac";
-          o.fillText(`TRAINING · ${_tr.zone.toUpperCase()}`, tx + 10, ty + 18);
+          o.fillText(`TREINO · ${_tr.zone.toUpperCase()}`, tx + 10, ty + 18);
           const mins = Math.max(0.05, (a.time - _tr.startT) / 60),
             kpm = Math.round(_tr.kills / mins),
             hsp = _tr.kills ? Math.round((100 * _tr.hs) / _tr.kills) : 0;
           o.font = '600 11px "JetBrains Mono", monospace';
           o.fillStyle = "#f4f4f6";
-          o.fillText(`KILLS: ${_tr.kills}  HS: ${hsp}%  KPM: ${kpm}`, tx + 10, ty + 38);
+          o.fillText(`ABATES: ${_tr.kills}  CABEÇA: ${hsp}%  POR MIN: ${kpm}`, tx + 10, ty + 38);
           o.fillStyle = "#cbd5e1";
           o.fillText(
-            `BOTS: ${_tr.botMove ? "STRAFE" : "STATIC"}  HS-ONLY: ${_tr.hsOnly ? "ON" : "OFF"}`,
+            `BOTS: ${_tr.botMove ? "ANDANDO" : "PARADOS"}  SÓ CABEÇA: ${_tr.hsOnly ? "SIM" : "NÃO"}`,
             tx + 10,
             ty + 56,
           );
@@ -37969,13 +38009,13 @@ drawAlly(o,s,d,m,a,hud);
           const bStr = _tr.bhopActive
             ? `${_tr.bhopT.toFixed(2)}s`
             : _tr.bhopBest
-              ? `BEST ${_tr.bhopBest.toFixed(2)}s`
-              : "READY";
-          o.fillText(`BHOP: ${bStr}  PEAK: ${Math.round(_tr.peakSpd)}`, tx + 10, ty + 74);
+              ? `MELHOR ${_tr.bhopBest.toFixed(2)}s`
+              : "PRONTO";
+          o.fillText(`BHOP: ${bStr}  MÁXIMO: ${Math.round(_tr.peakSpd)}`, tx + 10, ty + 74);
           o.font = "600 10px sans-serif";
           o.fillStyle = "#9ca3af";
           o.fillText(a.mapId==="training"?"[6]Mira [7]Bots [8]HS [9]Bhop [0]Spray":"[7] Movimento dos bots    [8] Só cabeça", tx + 10, ty + 94);
-          o.fillText("[B] Any Weapon · Infinite Ammo & Nades", tx + 10, ty + 108);
+          o.fillText("[B] Qualquer arma · Munição e granadas infinitas", tx + 10, ty + 108);
         }
         if (p) {
           const _px = e - 260,
@@ -38208,10 +38248,10 @@ function acceptLookDelta(dx,dy,gain){
         if (!h) {
           if (!a.canBuy(s)) {
             a.buyWarn = (AUDIO.playDeny(), !s.alive)
-              ? "Cannot buy while dead"
+              ? "Você não pode comprar morto"
               : !a.isInBuyZone(s)
-                ? "Outside Buy Zone (return to Spawn)"
-                : "Buy time expired";
+                ? "Fora da área de compra (volte para a base)"
+                : "O tempo de compra acabou";
             a.buyWarnT = 2;
             return;
           }
@@ -38239,10 +38279,10 @@ function acceptLookDelta(dx,dy,gain){
         t.preventDefault();
         if (a.refundItem(s)) {
           if (h) w();
-          a.buyWarn = "Item refunded";
+          a.buyWarn = "Item devolvido";
           a.buyWarnT = 1.2;
         } else if (h && a.canBuy(s)) {
-          a.buyWarn = "Nothing to refund";
+          a.buyWarn = "Nada para devolver";
           a.buyWarnT = 1.2;
         }
       } else if ("KeyR" === t.code) {
@@ -38298,15 +38338,15 @@ function acceptLookDelta(dx,dy,gain){
           s.yaw = 0;
           s.pitch = 0;
           a.train.bhopActive = !1;
-          a.buyWarn = "Teleported: Aim Botz Range";
+          a.buyWarn = "Você foi para o treino de mira";
           a.buyWarnT = 1.5;
         } else if ("Digit7" === t.code) {
           a.train.botMove = !a.train.botMove;
-          a.buyWarn = `Training Bots: ${a.train.botMove ? "STRAFING" : "STATIC"}`;
+          a.buyWarn = `Bots do treino: ${a.train.botMove ? "andando" : "parados"}`;
           a.buyWarnT = 1.5;
         } else if ("Digit8" === t.code) {
           a.train.hsOnly = !a.train.hsOnly;
-          a.buyWarn = `Headshot-Only Mode: ${a.train.hsOnly ? "ON" : "OFF"}`;
+          a.buyWarn = `Só tiro na cabeça: ${a.train.hsOnly ? "ligado" : "desligado"}`;
           a.buyWarnT = 1.5;
         } else if ("Digit9" === t.code) {
           s.x = 33;
@@ -38319,7 +38359,7 @@ function acceptLookDelta(dx,dy,gain){
           s.pitch = 0;
           a.train.bhopActive = !1;
           a.train.bhopT = 0;
-          a.buyWarn = "Teleported: Bhop Course Start";
+          a.buyWarn = "Você foi para o começo do bhop";
           a.buyWarnT = 1.5;
         } else if ("Digit0" === t.code) {
           s.x = -29;
@@ -38331,7 +38371,7 @@ function acceptLookDelta(dx,dy,gain){
           s.yaw = Math.PI / 2;
           s.pitch = 0;
           a.train.bhopActive = !1;
-          a.buyWarn = "Teleported: Spray & Recoil Wall";
+          a.buyWarn = "Você foi para a parede de recuo";
           a.buyWarnT = 1.5;
         }
       }
@@ -38683,15 +38723,19 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     };
     const dp = e("devmode-panel"),
       dh = dp && dp.querySelector(".dm-h");
+    // no Competitivo e no Premier o DevMode nao vale (o ranking conta essas partidas)
+    const _devVeto = () => a.inMatch && !a.previa && ("comp" === a.mode || "premier" === a.mode);
     const syncDev = () => {
       if (!dp) return;
+      if (_devOn && _devPanelOpen && _devVeto()) { _devPanelOpen = !1; a.buyWarn = "DevMode não vale no Competitivo e no Premier"; a.buyWarnT = 2.4; }
       dp.classList.toggle("hidden", !(_devOn && _devPanelOpen));
       if (_devOn && _devPanelOpen && document.pointerLockElement)
         try {
           document.exitPointerLock();
         } catch (er) {}
     };
-    window._isDevPanelOpen = () => _devOn && _devPanelOpen;
+    setInterval(() => { if (dp && _devOn && _devPanelOpen) dp.classList.toggle("hidden", _devVeto()); }, 300);
+    window._isDevPanelOpen = () => _devOn && _devPanelOpen && !_devVeto();
     window._setDevPanelOpen = (v) => {
       _devPanelOpen = !!v;
       syncDev();
@@ -38719,7 +38763,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     Object.defineProperty(window, "DevMode", {
       configurable: !0,
       get() {
-        return _devOn;
+        return _devOn && !_devVeto();
       },
       set(v) {
         _devOn = !!v;
@@ -38817,7 +38861,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     e("dm-add-10k") && e("dm-add-10k").addEventListener("click", () => _dmCoins(10000));
     e("dm-add-mcash") &&
       e("dm-add-mcash").addEventListener("click", () => {
-        if (a.players[0]) {
+        if (a.players[0] && !_devVeto()) {
           a.players[0].cash = 16000;
           if (h) w();
           console.log("[DevMode] Dinheiro da partida: $16.000");
@@ -39656,6 +39700,34 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
       e("disp-fullname").innerHTML = tag ? `<span style="color:${col}">[${tag}]</span> ${un}` : un;
     if (a.players[0]) a.players[0].name = getDisplayName(t.profile);
   }
+  /* grava agora na conta; se a rede falhar, continua tentando */
+  function midiaHora(k) {
+    t.midia = midiaLimpa(t.midia);
+    t.midia[k] = Date.now();
+    persistSaveData(t);
+    syncProfileVisuals();
+    if (CS2Cloud.user) CS2Cloud.pushSave(t).then((ok) => ok || CS2Cloud.scheduleSync(t));
+  }
+  window.__MIDIA__ = midiaHora;
+  /* spray da conta <-> este aparelho */
+  const SPR_DE = "strike_spray_de";
+  let sprMexe = !1;
+  setInterval(async () => {
+    const u = CS2Cloud.user;
+    if (sprMexe || !u || t.ownerKey !== u.key || !SPR.cel.length) return;
+    sprMexe = !0;
+    try {
+      const m = (t.midia = midiaLimpa(t.midia)), de = localStorage.getItem(SPR_DE) || "";
+      if (m.spr) {
+        if (m.spr !== SPR.minha) { await SPR.poe(32, m.spr); SPR.minha = m.spr; localStorage.setItem("strike_spray", m.spr); SPR.pronto && SPR.pronto(); s._mandaImagem(); }
+        de !== u.key && localStorage.setItem(SPR_DE, u.key);
+      } else if (SPR.minha && performance.now() > 9000) {
+        // imagem escolhida antes de a conta guardar sprays: sobe uma vez. De outra conta: sai
+        if (de && de !== u.key) { SPR.minha = null; SPR.cel[32] = null; localStorage.removeItem("strike_spray"); localStorage.removeItem(SPR_DE); SPR.pronto && SPR.pronto(); }
+        else { m.spr = SPR.minha; m.sprT = 1; localStorage.setItem(SPR_DE, u.key); persistSaveData(t); }
+      }
+    } catch (er) { console.warn("spray:", er); } finally { sprMexe = !1; }
+  }, 1500);
   function setTagAndColor(tagVal, colVal) {
     if (tagVal !== null) t.profile.clanTag = sanitizeClanTag(tagVal);
     if (colVal !== null) t.profile.clanColor = sanitizeClanColor(colVal);
@@ -39693,9 +39765,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
             mn = Math.min(img.width, img.height);
           cx.drawImage(img, (img.width - mn) / 2, (img.height - mn) / 2, mn, mn, 0, 0, 96, 96);
           t.profile.avatar = cv.toDataURL("image/jpeg", 0.78);
-          persistSaveData(t);
-          syncProfileVisuals();
-          CS2Cloud.pushSave(t);
+          midiaHora("avT");
         };
         img.src = rd.result;
       };
@@ -39704,9 +39774,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
   e("fb-av-clear") &&
     e("fb-av-clear").addEventListener("click", () => {
       t.profile.avatar = "";
-      persistSaveData(t);
-      syncProfileVisuals();
-      CS2Cloud.pushSave(t);
+      midiaHora("avT");
     });
 
   /* ===== SALA DE AMIGOS (lobby) =====
@@ -39940,6 +40008,307 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     },
   };
   window.__SALA__ = SALA;
+  /* ===== GRAVADOR, REPLAY E KILLCAM =====
+     Toda partida e gravada: 12,5 quadros por segundo com 20 bytes por jogador, mais uma lista de eventos (tiros, granadas, mortes, rounds).
+     O replay roda numa segunda CS2Simulation (como a previa das configuracoes) em que a fita move os jogadores no lugar da simulacao. */
+  const FITA = {
+    PASSO: 0.08, CAB: 16, POR: 20, GUARDA: 10, rec: null, J: null,
+    get TAM() { return this.CAB + this.POR * MAX_PLAYERS; },
+    /* ---------- gravar ---------- */
+    comeca() {
+      this.kc = null;
+      this.rec = a.inMatch && !a.previa && !a.drill && ("comp" === a.mode || "premier" === a.mode || "tdm" === a.mode) ? { t: 0, ac: 1, n: 0, b: new Uint8Array(this.TAM * 1500), ev: [], ini: Date.now(), mapa: a.mapId, modo: a.mode, on: !!(a.net && "offline" !== a.net.role), nomes: [], c4: "" } : null;
+    },
+    ev(...v) { this.rec && this.rec.ev.push([Math.round(this.rec.t * 1000), ...v]); },
+    passo(d) {
+      const R = this.rec; if (!R || !a.inMatch) return;
+      R.t += d; R.ac += d;
+      if (R.ac < this.PASSO) return;
+      R.ac = R.ac > 1 ? 0 : R.ac - this.PASSO;
+      const T = this.TAM; if ((R.n + 1) * T > R.b.length) { if (R.n > 45000) return; const N = new Uint8Array(R.b.length * 2); N.set(R.b); R.b = N; }
+      const V = new DataView(R.b.buffer, R.n++ * T, T), c4 = a.c4, i16 = (o, v) => V.setInt16(o, Math.max(-32767, Math.min(32767, Math.round(v))), !0);
+      V.setFloat32(0, R.t, !0); i16(4, a.phaseTimer * 100);
+      V.setUint8(6, ["carried", "dropped", "planted", "defused", "exploded"].indexOf(c4.state) & 15); V.setUint8(7, Math.max(0, Math.min(255, c4.timer * 5)));
+      i16(8, c4.x * 100); i16(10, c4.y * 100); i16(12, c4.z * 100); V.setUint8(14, ["freeze", "live", "round_end", "match_end"].indexOf(a.phase) & 15);
+      for (let k = 0; k < MAX_PLAYERS; k++) {
+        const p = a.players[k], o = this.CAB + k * this.POR; if (!p.active) continue;
+        if (R.nomes[k] !== p.name) { R.nomes[k] = p.name; this.ev("N", k, p.name, p.isBot ? 1 : 0); }
+        const w = a.getActiveWeapon(p), Y = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw));
+        i16(o, p.x * 100); i16(o + 2, p.y * 100); i16(o + 4, p.z * 100); i16(o + 6, Y * 10000); i16(o + 8, p.pitch * 10000);
+        V.setInt8(o + 10, Math.max(-127, Math.min(127, Math.round((p.vx || 0) * 8)))); V.setInt8(o + 11, Math.max(-127, Math.min(127, Math.round((p.vz || 0) * 8))));
+        V.setUint16(o + 12, 1 | (p.alive ? 2 : 0) | (!1 !== p.onGround ? 4 : 0) | ("CT" === p.team ? 8 : 0) | (p.reloadT > 0 ? 16 : 0) | (p.inspectT > 0 ? 32 : 0) | (p.plantProg > 0 ? 64 : 0) | (p.defuseProg > 0 ? 128 : 0) | ((p.scopeLevel & 3) << 8) | (p.silencerOn ? 1024 : 0) | (p.walking ? 2048 : 0) | (p.hasC4 ? 4096 : 0) | (p.nadePin > 0 ? 8192 : 0) | ("knife" === w.cat && p.kickT > 0 ? 16384 : 0), !0);
+        V.setUint8(o + 14, w.index || 0); V.setUint8(o + 15, Math.max(0, Math.min(100, Math.round(p.hp)))); V.setUint16(o + 16, a.getActiveSkin(p) || 0, !0);
+        V.setUint8(o + 18, Math.round((p.crouchAmt || 0) * 200)); V.setUint8(o + 19, Math.min(255, (p.flashT || 0) * 50));
+      }
+      const g = a.grenades.map((q, i) => (q.active ? [i, q.kind, +q.x.toFixed(2), +q.y.toFixed(2), +q.z.toFixed(2)] : 0)).filter(Boolean);
+      (g.length || R.g) && this.ev("g", g); R.g = g.length;
+    },
+    /* escuta a partida de verdade */
+    liga() {
+      const antes = (n, f) => { const o = a[n]; a[n] = function (...z) { f(...z); return o.apply(a, z); }; }, depois = (n, f) => { const o = a[n]; a[n] = function (...z) { const q = o.apply(a, z); f(...z); return q; }; };
+      depois("startMatch", () => this.comeca());
+      antes("startMatch", () => this.salva(!0));
+      const D2 = (v) => +(+v).toFixed(2);
+      depois("setShot", (tr, p, w, x, y, z) => { const R = this.rec; if (!R || !p) return; const u = R.ev[R.ev.length - 1], ms = Math.round(R.t * 1000); u && "S" === u[1] && u[0] === ms && u[2] === p.id && u[5].length < 12 ? u[5].push([D2(x), D2(y), D2(z)]) : this.ev("S", p.id, w.index || 0, (p.silencerOn || w.silenced ? 1 : 0) | (p.leftShot ? 2 : 0), [[D2(x), D2(y), D2(z)]]); });
+      antes("detonateGrenade", (g) => { g._esp > 0 || this.ev("D", g.kind, D2(g.x), D2(g.y), D2(g.z), g.owner); });
+      depois("pushKillFeed", (k, v, w, hs, wb) => { const q = (n) => a.players.find((p) => p.active && p.name === n), K = q(k), V = q(v); this.ev("K", K ? K.id : -1, V ? V.id : -1, String(w), hs ? 1 : 0, wb ? 1 : 0); });
+      depois("startRound", () => this.ev("R", a.roundNum, a.scoreCT, a.scoreT));
+      depois("endRound", (w) => { const E = this.rec && this.rec.ev, u = E && E[E.length - 1]; u && "W" === u[1] || this.ev("W", w, a.roundSub || "", a.scoreCT, a.scoreT); });
+      antes("applyMatchRankResult", (g) => { this.venceu = !!g; });
+      antes("explodeC4", () => this.ev("E", D2(a.c4.x), D2(a.c4.y), D2(a.c4.z)));
+      antes("applyDamage", (de, v) => { v && v.isLocal && v.alive && (this.ult = { de, t: this.rec ? this.rec.t : 0 }); });
+      depois("update", (d) => { a.inMatch && (this.passo(d), this.vigia(), "match_end" === a.phase && this.rec && a.victoryT >= 2.6 && this.salva(!1)); });
+    },
+    /* ---------- guardar no navegador ---------- */
+    db() {
+      return (this._db = this._db || new Promise((ok, no) => {
+        const q = indexedDB.open("litestrike-partidas", 1);
+        q.onupgradeneeded = () => { q.result.createObjectStore("lista", { keyPath: "id" }); q.result.createObjectStore("fitas"); };
+        q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error);
+      }));
+    },
+    async op(loja, modo, f) { const d = await this.db(); return new Promise((ok, no) => { const x = d.transaction(loja, modo), q = f(x.objectStore(loja)); x.oncomplete = () => ok(q && q.result); x.onerror = () => no(x.error); }); },
+    async salva(saiu) {
+      const R = this.rec; this.rec = null;
+      if (!R || R.t < 40 || R.n < 100) return;
+      const p0 = a.players[0], P = a.players.filter((p) => p.active).map((p) => ({ id: p.id, n: p.name, tm: p.team, b: p.isBot ? 1 : 0, k: p.kills || 0, d: p.deaths || 0, m: p.mvps || 0, eu: p.isLocal ? 1 : 0 })),
+        meta = { id: R.ini, mapa: R.mapa, modo: R.modo, on: R.on, dur: Math.round(R.t), sCT: a.scoreCT, sT: a.scoreT, eu: p0.team, saiu: !!saiu, ganhou: !saiu && !!this.venceu, txt: saiu ? "" : a.rankSummary || "", P, rounds: R.ev.filter((v) => "W" === v[1]).map((v) => [v[0], v[2], v[3]]), fita: 1 };
+      for (const v of R.ev) if ("K" === v[1] && v[5]) { const q = P.find((z) => z.id === v[2]); q && (q.hs = (q.hs || 0) + 1); }
+      try {
+        const cab = new TextEncoder().encode(JSON.stringify({ v: 1, tam: this.TAM, n: R.n, ev: R.ev })), B = new Uint8Array(4 + cab.length + R.n * this.TAM);
+        new DataView(B.buffer).setUint32(0, cab.length, !0); B.set(cab, 4); B.set(R.b.subarray(0, R.n * this.TAM), 4 + cab.length);
+        let dado = B, z = 0;
+        if ("undefined" != typeof CompressionStream) { dado = new Uint8Array(await new Response(new Blob([B]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()); z = 1; }
+        meta.z = z; meta.kb = Math.round(dado.length / 1024);
+        await this.op("fitas", "readwrite", (s) => s.put(dado, meta.id));
+        await this.op("lista", "readwrite", (s) => s.put(meta));
+        const L = (await this.lista()).filter((m) => m.fita);
+        for (const m of L.slice(this.GUARDA)) { m.fita = 0; await this.op("fitas", "readwrite", (s) => s.delete(m.id)); await this.op("lista", "readwrite", (s) => s.put(m)); }
+        for (const m of (await this.lista()).slice(60)) await this.op("lista", "readwrite", (s) => s.delete(m.id));
+      } catch (er) { console.warn("fita:", er); }
+      "matches" === c && this.pinta();
+    },
+    async lista() { const L = (await this.op("lista", "readonly", (s) => s.getAll())) || []; return L.sort((x, y) => y.id - x.id); },
+    async abre(m) {
+      let B = await this.op("fitas", "readonly", (s) => s.get(m.id));
+      if (!B) throw Error("sem fita");
+      if (m.z) B = new Uint8Array(await new Response(new Blob([B]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+      const n = new DataView(B.buffer, B.byteOffset).getUint32(0, !0), h = JSON.parse(new TextDecoder().decode(B.subarray(4, 4 + n)));
+      return { b: B.slice(4 + n), n: h.n, tam: h.tam, ev: h.ev, mapa: m.mapa, modo: m.modo };
+    },
+    /* ---------- tocar ---------- */
+    toca(F, vista, t0, mudo) {
+      const sv = JSON.parse(JSON.stringify(t)); sv._previa = !0; sv.settings = t.settings;
+      const J = new CS2Simulation(sv), nada = () => {};
+      J.previa = !0; J.inMatch = !0; J.mapId = F.mapa; J.mode = F.modo; J.phase = "live"; J.camMode = "fps";
+      J.applyDamage = J.endRound = J.startRound = J.dropWeapon = nada;
+      const X = { F, J, t: t0, ord: J.players.map((p, i) => i), vel: 1, corre: !0, cam: 0, mudo, iE: 0, gr: [], dir: {}, nomes: [], bot: [], k: {}, d: {}, sCT: 0, sT: 0, rd: 1, feed: [], V: new DataView(F.b.buffer, F.b.byteOffset), fim: this.tempo(F, F.n - 1) };
+      J.players.forEach((p, i) => { p.id = i; p.isRemote = !0; p.isBot = !1; p.isLocal = 0 === i; p.active = !1; });
+      this.pula(X, t0); this.vista(X, vista); return X;
+    },
+    tempo(F, i) { return new DataView(F.b.buffer, F.b.byteOffset).getFloat32(i * F.tam, !0); },
+    quadro(X, tt) { let lo = 0, hi = X.F.n - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; X.V.getFloat32(m * X.F.tam, !0) <= tt ? (lo = m) : (hi = m - 1); } return lo; },
+    vista(X, k) {
+      const J = X.J, s = X.ord.indexOf(k); if (s <= 0) return;
+      [X.ord[0], X.ord[s]] = [X.ord[s], X.ord[0]]; [J.players[0], J.players[s]] = [J.players[s], J.players[0]];
+      J.players[0].id = 0; J.players[s].id = s; J.players[0].isLocal = !0; J.players[s].isLocal = !1;
+    },
+    pula(X, tt) {
+      const J = X.J, un = AUDIO.unlocked; tt = Math.max(0, Math.min(X.fim, tt));
+      J.clearWorldEffects(!0); J.players.forEach((p) => { p.rag = null; p.deathT = 0; p.alive = !0; p.hudWeapon = ""; });
+      Object.assign(X, { iE: 0, k: {}, d: {}, feed: [], gr: [], sCT: 0, sT: 0, rd: 1 }); X.J.c4Blast = null;
+      AUDIO.unlocked = !1;
+      try {
+        // refaz placar e nomes desde o comeco e os efeitos so dos ultimos 22 s
+        const de = Math.max(0, tt - 22); X.t = de; this.eventos(X, !0);
+        while (X.t < tt) this.anda(X, Math.min(0.1, tt - X.t + 1e-4));
+      } finally { AUDIO.unlocked = un; }
+      X.t = tt;
+    },
+    eventos(X, seco) {
+      const E = X.F.ev, J = X.J, sl = (k) => J.players[X.ord.indexOf(k)], w3 = MAPS[J.mapId];
+      for (; X.iE < E.length && E[X.iE][0] <= X.t * 1000; X.iE++) {
+        const v = E[X.iE];
+        switch (v[1]) {
+          case "N": X.nomes[v[2]] = v[3]; X.bot[v[2]] = v[4]; break;
+          case "R": X.rd = v[2]; X.sCT = v[3]; X.sT = v[4]; X.faixa = null; J.clearWorldEffects(!0); J.players.forEach((p) => ((p.rag = null), (p.deathT = 0))); X.dir = {}; break;
+          case "W": X.sCT = v[4]; X.sT = v[5]; X.faixa = [v[2], v[3], X.t]; seco || X.mudo || AUDIO.announceRadio("CT" === v[2] ? "Counter-Terrorists win." : "Terrorists win."); break;
+          case "K": { X.d[v[3]] = (X.d[v[3]] || 0) + 1; v[2] >= 0 && v[2] !== v[3] && (X.k[v[2]] = (X.k[v[2]] || 0) + 1); X.feed.unshift([X.t, v[2], v[3], v[4], v[5]]); X.feed.length = Math.min(6, X.feed.length); const K = sl(v[2]), V = sl(v[3]); K && V && (X.dir[v[3]] = [V.x - K.x, V.z - K.z, v[5]]); break; }
+          case "g": X.gr = v[2]; break;
+          case "D": if (!seco) { const g = J.grenades[15]; Object.assign(g, { active: !0, kind: v[2], x: v[3], y: v[4], z: v[5], vx: 0, vy: 0, vz: 0, owner: Math.max(0, X.ord.indexOf(v[6])), fuse: 0, groundT: 0 }); J.detonateGrenade(g, !0); g.active = !1; } break;
+          case "E": if (!seco) { J.c4.x = v[2]; J.c4.y = v[3]; J.c4.z = v[4]; try { J.explodeC4(); } catch (er) {} } break;
+          case "S": if (!seco) {
+            const p = sl(v[2]), w = WEAPON_LIST[v[3]]; if (!p || !w) break;
+            p.kickT = 0.16; p.inspectT = 0; p.leftShot = !!(v[4] & 2); p.sprayIdx = Math.min(29, (p.sprayIdx || 0) + 1); p.sprayDecay = 0.36;
+            AUDIO.playShot({ ...w, silenced: !!(v[4] & 1) }, ...(p.isLocal && !X.cam ? [] : [p.x, p.y + 1.5, p.z]));
+            v[5].forEach((q, i) => { const tr = J.tracers[J.tracerHead++ % J.tracers.length]; J.setShot(tr, p, w, ...q); i || (tr.flash = !(v[4] & 1)); J.furo(p.x, p.y + 1.62 - 0.56 * (p.crouchAmt || 0), p.z, q, w); });
+          } break;
+        }
+      }
+    },
+    anda(X, d) {
+      const J = X.J, F = X.F, V = X.V, map = MAPS[J.mapId]; X.t = Math.min(X.fim, X.t + d); J.time += d;
+      const i = this.quadro(X, X.t), i2 = Math.min(F.n - 1, i + 1), A = i * F.tam, B = i2 * F.tam, tA = V.getFloat32(A, !0), tB = V.getFloat32(B, !0), u = tB > tA ? Math.min(1, (X.t - tA) / (tB - tA)) : 0;
+      this.eventos(X, !1);
+      const st = V.getUint8(A + 6), c4 = J.c4; c4.state = ["carried", "dropped", "planted", "defused", "exploded"][st] || "carried"; X.rel = V.getInt16(A + 4, !0) / 100; c4.timer = V.getUint8(A + 7) / 5; c4.x = V.getInt16(A + 8, !0) / 100; c4.y = V.getInt16(A + 10, !0) / 100; c4.z = V.getInt16(A + 12, !0) / 100; X.fase = V.getUint8(A + 14);
+      if (2 === st) { c4.beepAcc = (c4.beepAcc || 0) + d; if (c4.beepAcc > Math.max(0.14, (c4.timer / 40) * 0.95)) { c4.beepAcc = 0; AUDIO.playC4Beep(c4.timer < 10, c4.x, c4.y, c4.z); } }
+      X.c4st !== st && (2 === st && 0 === X.c4st && AUDIO.announceRadio("Bomb has been planted."), (X.c4st = st));
+      for (let s = 0; s < MAX_PLAYERS; s++) {
+        const p = J.players[s], k = X.ord[s], o = A + this.CAB + k * this.POR, q = B + this.CAB + k * this.POR, f = V.getUint16(o + 12, !0), g = (z, e) => V.getInt16(z + e, !0);
+        p.active = !!(f & 1); if (!p.active) continue;
+        p.name = X.nomes[k] || "Jogador"; p.team = f & 8 ? "CT" : "T";
+        const vivo = !!(f & 2), perto = Math.hypot(g(q, 0) - g(o, 0), g(q, 4) - g(o, 4)) < 300 && V.getUint16(q + 12, !0) & 2, m = perto ? u : 0;
+        if (vivo) {
+          p.x = (g(o, 0) + (g(q, 0) - g(o, 0)) * m) / 100; p.y = (g(o, 2) + (g(q, 2) - g(o, 2)) * m) / 100; p.z = (g(o, 4) + (g(q, 4) - g(o, 4)) * m) / 100;
+          const y = g(o, 6) / 10000, dy = g(q, 6) / 10000 - y; p.yaw = y + Math.atan2(Math.sin(dy), Math.cos(dy)) * m; p.pitch = (g(o, 8) + (g(q, 8) - g(o, 8)) * m) / 10000;
+          p.vx = V.getInt8(o + 10) / 8; p.vz = V.getInt8(o + 11) / 8; p.onGround = !!(f & 4); p.crouchAmt = (V.getUint8(o + 18) + (V.getUint8(q + 18) - V.getUint8(o + 18)) * m) / 200; p.crouch = p.crouchAmt > 0.4;
+          if (!p.alive || p.rag) { p.rag = null; p.deathT = 0; }
+          p.alive = !0;
+        } else {
+          p.vx = p.vz = 0;
+          if (p.alive || !p.rag) { p.alive = !1; p.deathT = 0; p.deathYaw = p.yaw; const D = X.dir[k] || [Math.sin(p.yaw), Math.cos(p.yaw), 0], l = Math.hypot(D[0], D[1]) || 1; p.deathDir = 1; p.rag = createRagdoll(p, D[0] / l, D[1] / l, D[2] ? 2.4 : 1.7, !!D[2], !1); }
+          p.deathT += d; stepRagdoll(map, p, d);
+        }
+        p.hp = V.getUint8(o + 15); p.flashT = V.getUint8(o + 19) / 50; p.scopeLevel = (f >> 8) & 3; p.silencerOn = !!(f & 1024); p.walking = !!(f & 2048); p.hasC4 = !!(f & 4096); p.nadePin = f & 8192 ? 1 : 0;
+        const w = WEAPON_LIST[V.getUint8(o + 14)] || WEAPONS.knife_default, sk = V.getUint16(o + 16, !0), sl = "knife" === w.cat ? 3 : "c4" === w.id ? 5 : "utility" === w.cat ? 4 : w.slot || 1;
+        if (p.hudWeapon !== w.id) { p.drawT = p.hudWeapon ? 0.45 : 0; p.hudWeapon = w.id; p.reloadT = 0; p.inspectT = 0; }
+        p.activeSlot = sl; 1 === sl ? ((p.primary = w.id), (p.primarySkin = sk)) : 2 === sl ? ((p.secondary = w.id), (p.secondarySkin = sk)) : 3 === sl ? ((p.knife = w.id), (p.knifeSkin = sk)) : 4 === sl && (p.activeNade = w.id);
+        f & 16 ? p.reloadT > 0 || p._rf || ((p.reloadDur = p.reloadT = w.reload || 2.2), (p._rf = 1)) : ((p.reloadT = 0), (p._rf = 0));
+        f & 32 ? p.inspectT > 0 || p._if || ((p.inspectT = nvInspDur(w)), (p._if = 1)) : ((p.inspectT = 0), (p._if = 0));
+        f & 16384 ? p._mf || ((p.kickT = 0.22), (p._mf = 1)) : (p._mf = 0);
+        p.plantProg = f & 64 ? (p.plantProg || 0) + d : 0; p.defuseProg = f & 128 ? (p.defuseProg || 0) + d : 0;
+        for (const n of ["kickT", "drawT", "reloadT", "inspectT", "awpBoltT"]) p[n] > 0 && (p[n] = Math.max(0, p[n] - d));
+        p.sprayDecay > 0 && (p.sprayDecay -= d) <= 0 && (p.sprayIdx = 0);
+        const v = Math.hypot(p.vx, p.vz); if (vivo && p.onGround && !p.walking && !p.crouch && v > 3.6) { p.stepDist = (p.stepDist || 0) + v * d; if (p.stepDist > 2.4) { p.stepDist = 0; AUDIO.playFootstep(...(p.isLocal && !X.cam ? [null, null, null] : [p.x, p.y, p.z])); } }
+      }
+      J.grenades.forEach((g) => (g.active = !1)); for (const g of X.gr) { const o = J.grenades[g[0] % 15], pe = o._k === g[1] && Math.hypot(o.x - g[2], o.z - g[4]) < 5, h = pe ? Math.min(1, 14 * d) : 1; o.active = !0; o.kind = o._k = g[1]; o.x += (g[2] - o.x) * h; o.y += (g[3] - o.y) * h; o.z += (g[4] - o.z) * h; o.vx = o.vy = o.vz = 0; o.fuse = 9; o.groundT = 0; }
+      const gp = J.grenades.map((g) => [g.x, g.y, g.z]); J.updateFXAndUtilities(map, d); J.grenades.forEach((g, n) => { if (g.active) { [g.x, g.y, g.z] = gp[n]; } });
+      J.scoreCT = X.sCT; J.scoreT = X.sT; J.flashT = 0;
+    },
+    camera(X, d) {
+      const J = X.J, p = J.players[0]; J.deathCamT = 1; J._thirdPersonDance = !1;
+      if (0 === X.cam) { J.camMode = "fps"; J.updateCamera(0); return; }
+      J.camMode = "fita";
+      if (1 === X.cam) {
+        const y = p.yaw + (X.gy || 0), pt = Math.max(-1.2, Math.min(1.2, (p.alive ? p.pitch * 0.5 : -0.3) - 0.12 + (X.gp || 0))), cx = Math.sin(y) * Math.cos(pt), cy = -Math.sin(pt), cz = Math.cos(y) * Math.cos(pt), h = raycastMap(MAPS[J.mapId], p.x, p.y + 1.6, p.z, cx, cy, cz, 3.1, !1), D = h.hit ? Math.max(0.5, h.t - 0.25) : 2.9;
+        J.camX = p.x + cx * D; J.camY = p.y + 1.6 + cy * D; J.camZ = p.z + cz * D; J.camYaw = y; J.camPitch = pt;
+      } else {
+        const L = X.livre || (X.livre = { x: J.camX, y: J.camY + 1, z: J.camZ, yaw: J.camYaw, p: J.camPitch }), K = a.keys, v = (K.ShiftLeft ? 18 : 8) * d, fr = (K.KeyW ? 1 : 0) - (K.KeyS ? 1 : 0), la = (K.KeyD ? 1 : 0) - (K.KeyA ? 1 : 0), so = (K.KeyE ? 1 : 0) - (K.KeyQ ? 1 : 0), c = Math.cos(L.p);
+        L.x += (-Math.sin(L.yaw) * c * fr + Math.cos(L.yaw) * la) * v; L.y = Math.max(0.4, Math.min(40, L.y + (Math.sin(L.p) * fr + so) * v)); L.z += (-Math.cos(L.yaw) * c * fr - Math.sin(L.yaw) * la) * v;
+        J.camX = L.x; J.camY = L.y; J.camZ = L.z; J.camYaw = L.yaw; J.camPitch = L.p;
+      }
+    },
+    /* devolve a simulacao que deve ir para a tela, ou null */
+    tela(d) {
+      const X = this.X; if (X && !a.inMatch) { X.corre && X.t < X.fim && this.anda(X, Math.min(0.1, d * X.vel)); X.t >= X.fim && X.corre && (X.corre = !1); this.camera(X, d); this.barra(X); return X.J; }
+      const K = this.kc; if (!K || !K.X) return null;
+      const un = AUDIO.unlocked; AUDIO.unlocked = !1;
+      try { const x = K.X, le = K.fim - x.t < 1.1 ? 0.4 : 1; this.anda(x, d * le); this.vista(x, K.de); this.camera(x, d); if (x.t >= K.fim) { this.fechaKc(); } return x.J; } catch (er) { console.warn("killcam:", er); this.fechaKc(); return null; } finally { AUDIO.unlocked = un; }
+    },
+    /* luneta e mira por cima da imagem, no HUD */
+    mira(o, W, H) {
+      const X = this.X || (this.kc && this.kc.X); if (!X || X.cam) return;
+      const p = X.J.players[0]; if (!p.alive) return;
+      if (p.scopeLevel > 0) {
+        const R = 0.44 * Math.min(W, H); o.fillStyle = "#000"; o.beginPath(); o.rect(0, 0, W, H); o.arc(W / 2, H / 2, R, 0, 2 * Math.PI, !0); o.fill("evenodd");
+        o.strokeStyle = "#000d"; o.lineWidth = 2; o.beginPath(); o.moveTo(W / 2 - R, H / 2); o.lineTo(W / 2 + R, H / 2); o.moveTo(W / 2, H / 2 - R); o.lineTo(W / 2, H / 2 + R); o.stroke();
+      } else desenhaMira(o, t.settings.crosshair, W / 2, H / 2, 0, 1);
+      if (p.flashT > 0.1) { o.fillStyle = `rgba(255,255,255,${Math.min(0.85, p.flashT * 0.5)})`; o.fillRect(0, 0, W, H); }
+    },
+    /* ---------- killcam ---------- */
+    vigia() {
+      const p = a.players[0], R = this.rec;
+      if (p.alive) { this.vivoT = R ? R.t : 0; this.morto = !1; this.kc && this.fechaKc(); return; }
+      if (!R || !cfg("killcam") || !isRankedMode(a.mode)) return;
+      if (!this.morto) { this.morto = !0; const u = this.ult; this.kc = u && u.de > 0 && a.players[u.de] && a.players[u.de].team !== p.team && R.t - u.t < 0.5 ? { de: u.de, tm: R.t, nome: a.players[u.de].name, arma: a.getActiveWeapon(a.players[u.de]).name, hp: Math.max(0, Math.round(a.players[u.de].hp)) } : null; return; }
+      const K = this.kc;
+      if (K && !K.X && !K.foi && a.deathCamT <= 0) {
+        K.foi = !0; if (K.tm < 1.5) return;
+        K.fim = K.tm + 0.35;
+        const F = { b: R.b.slice(0, R.n * this.TAM), n: R.n, tam: this.TAM, ev: R.ev.slice(), mapa: a.mapId, modo: a.mode };
+        K.X = this.toca(F, K.de, Math.max(0.1, K.tm - 3.6), !0);
+        const D = e("killcam"); D.classList.remove("hidden"); D.querySelector("b").textContent = K.nome; D.querySelector("span").textContent = `${K.arma} · ficou com ${K.hp} de vida`;
+      }
+    },
+    fechaKc() { this.kc && (this.kc.X = null); e("killcam").classList.add("hidden"); },
+    /* ---------- tela do replay ---------- */
+    async assiste(m, k) {
+      if (a.inMatch) return;
+      try {
+        avisoSala("Abrindo o replay...");
+        const F = await this.abre(m), eu = (m.P.find((p) => p.eu) || {}).id || 0;
+        this.meta = m; this.X = this.toca(F, k ?? eu, 0.1, !1);
+        e("main-menu").classList.add("hidden"); e("fita").classList.remove("hidden");
+        const T = e("fita-marcas"), f = this.X.fim; T.innerHTML = "";
+        const poe = (t, c, ti) => { const i = document.createElement("i"); i.className = c; i.style.left = (100 * t) / f + "%"; i.title = ti; T.append(i); };
+        F.ev.forEach((v) => { "R" === v[1] && v[2] > 1 && poe(v[0] / 1000, "rd", "Round " + v[2]); "K" === v[1] && v[2] === eu && v[3] !== eu && poe(v[0] / 1000, "eu", "Você eliminou " + (this.X.nomes[v[3]] || "")); "K" === v[1] && v[3] === eu && poe(v[0] / 1000, "mo", "Você morreu"); });
+        this._ch = ""; this.barra(this.X);
+      } catch (er) { console.warn("replay:", er); avisoSala("Não consegui abrir esse replay."); this.sai(); }
+    },
+    sai() { this.X = null; e("fita").classList.add("hidden"); a.inMatch || e("main-menu").classList.remove("hidden"); AUDIO.stopTenSecMusic(); },
+    barra(X) {
+      const hm = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`, L = X.ord.map((k, s) => [k, X.J.players[s]]).filter((q) => q[1].active).sort((x, y) => x[0] - y[0]), v = X.ord[0],
+        ch = [Math.floor(X.t), X.corre, X.vel, X.cam, v, X.sCT, X.sT, X.rd, X.feed.length && X.feed[0][0], L.map((q) => q[1].alive + q[1].hp + q[1].team).join(), X.faixa && X.faixa[2]].join("|");
+      const b = e("fita-pos"); b._mexe || (b.value = (1000 * X.t) / X.fim);
+      if (ch === this._ch) return; this._ch = ch;
+      e("fita-tempo").textContent = `${hm(X.t)} / ${hm(X.fim)}`; e("fita-play").textContent = X.corre ? "Pausar" : "Tocar"; e("fita-vel").value = String(X.vel); e("fita-cam").value = String(X.cam);
+      e("fita-placar").innerHTML = `<b class="ct">${X.sCT}</b><span>Round ${X.rd}</span><b class="tr">${X.sT}</b>`;
+      const N = (k) => { const s = document.createElement("span"); s.textContent = k < 0 ? "C4" : X.nomes[k] || "?"; const p = X.J.players[X.ord.indexOf(k)]; s.className = p && "CT" === p.team ? "ct" : "tr"; return s; };
+      const fd = e("fita-feed"); fd.replaceChildren(...X.feed.filter((q) => X.t - q[0] < 7 && X.t >= q[0]).map((q) => { const d = document.createElement("div"), w = document.createElement("em"); w.textContent = q[3] + (q[4] ? " (cabeça)" : ""); d.append(N(q[1]), w, N(q[2])); return d; }));
+      const g = e("fita-gente"); g.replaceChildren(...["CT", "T"].map((tm) => { const col = document.createElement("div"); col.append(...L.filter((q) => q[1].team === tm).map(([k, p]) => { const b = document.createElement("button"), n = document.createElement("span"), i = document.createElement("small"); b.className = (tm === "CT" ? "ct" : "tr") + (k === v ? " on" : "") + (p.alive ? "" : " morto"); n.textContent = p.name; i.textContent = p.alive ? p.hp : "morto"; b.append(n, i); b.onclick = () => { this.vista(X, k); X.livre = null; 2 === X.cam && (X.cam = 0); }; return b; })); return col; }));
+      const fx = e("fita-faixa"), F = X.faixa && X.t - X.faixa[2] < 5 ? X.faixa : null; fx.textContent = F ? ("CT" === F[0] ? "Contraterroristas venceram" : "Terroristas venceram") + (F[1] ? " · " + F[1] : "") : ""; fx.classList.toggle("hidden", !F);
+    },
+    round(q) { const X = this.X, R = X.F.ev.filter((v) => "R" === v[1]).map((v) => v[0] / 1000); let al = q > 0 ? R.find((t) => t > X.t + 0.5) : R.filter((t) => t < X.t - 3).pop(); null == al && (al = q > 0 ? X.fim : 0.1); this.pula(X, al + 0.1); this._ch = ""; },
+    troca(q) { const X = this.X, V = X.ord.map((k, s) => [k, X.J.players[s]]).filter((z) => z[1].active && z[1].alive).map((z) => z[0]).sort((x, y) => x - y); if (!V.length) return; const i = V.indexOf(X.ord[0]); this.vista(X, V[(i + q + V.length) % V.length]); },
+    /* ---------- lista de partidas ---------- */
+    async pinta(sel) {
+      const P = e("panel-matches"), L = await this.lista().catch(() => null), C = e("hist-lista"), D = e("hist-det");
+      const nm = (m) => (MAPS[m.mapa] ? (MAP_LIST.find((x) => x.id === m.mapa) || MAPS[m.mapa]).name : m.mapa), md = { comp: "Competitivo", premier: "Premier", tdm: "Mata-mata em equipe" };
+      if (!L) { C.textContent = "Este navegador não deixa guardar partidas."; D.innerHTML = ""; return; }
+      if (!L.length) { C.innerHTML = "<p class='hist-vazio'>Nenhuma partida ainda. Jogue uma no Competitivo, no Premier ou no mata-mata em equipe e ela aparece aqui com o replay.</p>"; D.innerHTML = ""; return; }
+      this.sel = sel || (L.some((m) => m.id === this.sel) ? this.sel : L[0].id);
+      const qd = (id) => new Date(id).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), res = (m) => (m.saiu ? "Saiu antes do fim" : m.ganhou ? "Vitória" : m.sCT === m.sT && "tdm" !== m.modo ? "Empate" : "Derrota");
+      C.replaceChildren(...L.map((m) => {
+        const b = document.createElement("button"), eu = m.P.find((p) => p.eu) || {}, meu = "CT" === m.eu;
+        b.className = "hist-i " + (m.saiu ? "nada" : m.ganhou ? "vit" : "der") + (m.id === this.sel ? " on" : "");
+        b.innerHTML = `<strong>${nm(m)}</strong><span class="hist-p">${"tdm" === m.modo ? "" : meu ? `${m.sCT} : ${m.sT}` : `${m.sT} : ${m.sCT}`}</span><small>${md[m.modo] || m.modo} · ${qd(m.id)}${m.on ? " · online" : ""}</small><small>${eu.k || 0} / ${eu.d || 0}${m.fita ? "" : " · sem replay"}</small>`;
+        b.onclick = () => this.pinta(m.id); return b;
+      }));
+      const m = L.find((x) => x.id === this.sel), eu = m.P.find((p) => p.eu) || {}, tab = (tm, n) => {
+        const G = m.P.filter((p) => p.tm === tm).sort((x, y) => y.k - x.k), T = document.createElement("table"); T.className = "CT" === tm ? "ct" : "tr";
+        T.innerHTML = `<thead><tr><th>${n}</th><th>Abates</th><th>Mortes</th><th>K/D</th><th>Cabeça</th><th>MVP</th></tr></thead>`;
+        const B = document.createElement("tbody"); for (const p of G) { const r = document.createElement("tr"); p.eu && (r.className = "eu"); for (const v of [p.n + (p.b ? " (bot)" : ""), p.k, p.d, (p.k / Math.max(1, p.d)).toFixed(2), p.k ? Math.round((100 * (p.hs || 0)) / p.k) + "%" : "0%", p.m]) { const c = document.createElement("td"); c.textContent = v; r.append(c); } B.append(r); }
+        T.append(B); return T;
+      };
+      D.innerHTML = `<div class="hist-cab"><div><h3>${nm(m)}</h3><p>${res(m)} · ${md[m.modo] || m.modo} · ${Math.floor(m.dur / 60)} min ${m.dur % 60} s</p></div><div class="hist-bt"></div></div><div class="hist-rd"></div>`;
+      const bt = D.querySelector(".hist-bt"), B = (tx, cl, f) => { const b = document.createElement("button"); b.className = "btn " + cl; b.textContent = tx; b.onclick = f; bt.append(b); };
+      m.fita ? B("Ver replay", "btn-primary", () => this.assiste(m)) : (bt.textContent = `Só as ${this.GUARDA} últimas partidas guardam replay.`);
+      B("Apagar", "", async (ev) => { const b = ev.target; if (!b._c) { b._c = 1; b.textContent = "Apagar mesmo?"; setTimeout(() => b.isConnected && ((b._c = 0), (b.textContent = "Apagar")), 3000); return; } await this.op("fitas", "readwrite", (s) => s.delete(m.id)); await this.op("lista", "readwrite", (s) => s.delete(m.id)); this.pinta(); });
+      const rd = D.querySelector(".hist-rd"); m.rounds.forEach((r, i) => { const x = document.createElement("i"); x.className = "CT" === r[1] ? "ct" : "tr"; x.textContent = i + 1; x.title = `Round ${i + 1}: ${"CT" === r[1] ? "CT" : "TR"}${r[2] ? " · " + r[2] : ""}`; rd.append(x); });
+      D.append(tab("CT", "Contraterroristas"), tab("T", "Terroristas"));
+    },
+    botoes() {
+      const X = () => this.X, on = (id, ev, f) => e(id).addEventListener(ev, f);
+      on("fita-play", "click", () => { const x = X(); if (x.t >= x.fim - 0.05) this.pula(x, 0.1); x.corre = !x.corre || x.t < 0.3; }); on("fita-ant", "click", () => this.round(-1)); on("fita-pro", "click", () => this.round(1)); on("fita-sai", "click", () => this.sai());
+      on("fita-vel", "change", (v) => ((X().vel = +v.target.value), v.target.blur())); on("fita-cam", "change", (v) => ((X().cam = +v.target.value), (X().livre = null), (X().gy = X().gp = 0), v.target.blur()));
+      const p = e("fita-pos"); p.addEventListener("input", () => { p._mexe = 1; e("fita-tempo").textContent = ""; }); p.addEventListener("change", () => { p._mexe = 0; this.pula(X(), (p.value / 1000) * X().fim); this._ch = ""; p.blur(); });
+      const area = e("fita-area"); let q = null;
+      area.addEventListener("pointerdown", (v) => { q = [v.clientX, v.clientY, 0]; area.setPointerCapture(v.pointerId); });
+      area.addEventListener("pointermove", (v) => { const x = X(); if (!q || !x) return; const dx = v.clientX - q[0], dy = v.clientY - q[1]; q = [v.clientX, v.clientY, q[2] + Math.abs(dx) + Math.abs(dy)]; if (2 === x.cam && x.livre) { x.livre.yaw -= dx * 0.004; x.livre.p = Math.max(-1.5, Math.min(1.5, x.livre.p - dy * 0.004)); } else if (1 === x.cam) { x.gy = (x.gy || 0) - dx * 0.006; x.gp = Math.max(-0.9, Math.min(0.9, (x.gp || 0) - dy * 0.004)); } });
+      area.addEventListener("pointerup", () => { q && q[2] < 6 && X() && 2 !== X().cam && this.troca(1); q = null; });
+      window.addEventListener("keydown", (v) => {
+        const x = X();
+        if (!x) { this.kc && this.kc.X && "Space" === v.code && (this.fechaKc(), v.preventDefault(), v.stopImmediatePropagation()); return; }
+        const f = { Space: () => e("fita-play").click(), ArrowLeft: () => (this.pula(x, x.t - 5), (this._ch = "")), ArrowRight: () => (this.pula(x, x.t + 5), (this._ch = "")), ArrowUp: () => this.troca(-1), ArrowDown: () => this.troca(1), Escape: () => this.sai(), Digit1: () => (x.cam = 0), Digit2: () => (x.cam = 1), Digit3: () => ((x.cam = 2), (x.livre = null)) }[v.code];
+        if (f) { v.preventDefault(); v.stopImmediatePropagation(); f(); }
+      }, !0);
+      window.addEventListener("mousedown", (v) => { this.kc && this.kc.X && (this.fechaKc(), v.preventDefault(), v.stopImmediatePropagation()); }, !0);
+      e("killcam").addEventListener("click", () => this.fechaKc());
+    },
+  };
+  window.__FITA__ = FITA;
+  FITA.liga();
+  FITA.botoes();
   // janela sem foco: o microfone de segurar fecha na hora; escondida, a conexao continua cuidada
   window.addEventListener("blur", () => { VOZ.botao = !1; a.keys.KeyK = !1; if (!cfg("vozAberta") && VOZ.mic) { VOZ.mic.getAudioTracks()[0].enabled = !1; VOZ.falando = !1; } });
   setInterval(() => document.hidden && VOZ.quadro(a), 1000);
@@ -40495,7 +40864,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
         { n: "Tamanho na parede", id: "spraySize", r: [50, 170, 5], f: pc, ...S1("spraySize") },
         { n: "Escolher meu spray", soMenu: 1, id: "sprayIr", btn: "Abrir sprays", go: () => { S("locker"); setTimeout(() => e("locker-sprays") && e("locker-sprays").scrollIntoView({ block: "center" }), 80); } },
       ]],
-      ["Partida", [{ n: "Recarregar sozinho", d: "Quando o pente acaba.", id: "autoReload", b: 1, ...S1("autoReload") }, { n: "Lado preferido", soMenu: 1, id: "lado", o: [["CT", "CT"], ["T", "TR"]], solto: !0, get: () => t.profile.preferredSide, set: (v) => { t.profile.preferredSide = v; e("sel-side") && (e("sel-side").value = v); } }]],
+      ["Partida", [{ n: "Recarregar sozinho", d: "Quando o pente acaba.", id: "autoReload", b: 1, ...S1("autoReload") }, { n: "Killcam", d: "Depois de morrer, mostra os últimos segundos pelos olhos de quem te matou. Só no Competitivo e no Premier.", id: "killcam", b: 1, ...S1("killcam") }, { n: "Lado preferido", soMenu: 1, id: "lado", o: [["CT", "CT"], ["T", "TR"]], solto: !0, get: () => t.profile.preferredSide, set: (v) => { t.profile.preferredSide = v; e("sel-side") && (e("sel-side").value = v); } }]],
       ["Dados", [{ n: "Apagar os dados deste navegador", soMenu: 1, d: "Volta tudo ao início. Não dá para desfazer.", id: "apaga", btn: "Apagar dados", go: () => e("btn-reset-save").click() }]],
     ]],
     teclas: ["Mouse e teclado", [
@@ -40805,7 +41174,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
         console.error(t);
         // a placa tem WebGPU mas ele falhou no meio: tenta de novo em WebGL2, uma vez
         if (!r.gl2 && !gl2Forca()) { gl2Forca("1"); return void location.reload(); }
-        ((e("gpu-status").textContent = "WebGPU Unavailable: " + t.message),
+        ((e("gpu-status").textContent = "Placa de vídeo indisponível: " + t.message),
           e("gpu-fallback").classList.remove("hidden"),
           (e("gpu-fallback-msg").textContent =
             "Não deu para ligar a placa de vídeo deste aparelho. Atualize o navegador (Chrome no Android, Safari no iPhone) e ligue a aceleração gráfica. " + t.message),
