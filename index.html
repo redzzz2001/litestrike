@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-num" content="101"><meta name="strike-versao" content="20261231182235"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-num" content="103"><meta name="strike-versao" content="20261231203725"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
 (async function setupLiteManifest(){
  const url=new URL("./lite-strick.webmanifest?v=3",location.href);
  const link=document.createElement("link");
@@ -150,7 +150,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .ts-cta{padding:10px 26px;font-size:13px;font-weight:700;letter-spacing:.08em;border-radius:4px;border:1px solid;cursor:pointer}
 .ts-side-t .ts-cta{background:rgba(232,168,56,0.22);border-color:#e8a838;color:#fde68a}
 .ts-side-ct .ts-cta{background:rgba(93,169,233,0.22);border-color:#5da9e9;color:#bae6fd}
-.ts-foot{height:52px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:rgba(17,17,19,0.86);border-top:1px solid var(--bd)}
+@media(max-height:760px){.ts-top{padding:10px 0 0}.ts-split{min-height:0;overflow:auto}.ts-side{padding:8px!important}.ts-emblem{width:40px;height:40px;margin-bottom:4px}.ts-emblem svg{width:22px;height:22px}.ts-title{font-size:22px}.ts-sub{margin:2px 0 8px}.ts-roster{gap:2px;padding:6px 12px;margin-bottom:10px}}
+@media(max-height:480px){.ts-emblem{display:none}.ts-roster{display:none}}
+.ts-foot{flex:none;height:52px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:rgba(17,17,19,0.86);border-top:1px solid var(--bd)}
 
 html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none}
 #mobile-hud{--u:1px;position:fixed;inset:0;z-index:8;pointer-events:none;display:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -727,7 +729,13 @@ html.lite-phone #lite-turn{display:flex;position:fixed;inset:0;z-index:214748364
      if(full())done();
    }catch{await landscape()}finally{busy=false}
  }
- function changed(){if(full())done();else locked=false}
+ function changed(){
+   if(full())return done();
+   // saiu da tela cheia (botao voltar do aparelho): o proximo toque volta para ela, deitado
+   locked=false;
+   addEventListener("touchend",start,true);
+   addEventListener("click",start,true);
+ }
  document.addEventListener("fullscreenchange",changed);
  document.addEventListener("webkitfullscreenchange",changed);
  if(full())done();
@@ -738,7 +746,7 @@ html.lite-phone #lite-turn{display:flex;position:fixed;inset:0;z-index:214748364
  }
 })();
 </script>
-</head><body><div id="carrega" role="status" data-total="5174119"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
+</head><body><div id="carrega" role="status" data-total="5180683"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
 /* Arquivos grandes, fora da pagina: dados/<nome>.js?v=<codigo do conteudo>. O codigo so muda quando o arquivo muda, entao cada um
    e baixado uma vez e fica guardado no aparelho; atualizar o jogo baixa so a pagina. */
 window.DADOS=(function(){
@@ -904,7 +912,7 @@ window.CARREGA=(function(){
   </div>
 
   <button id="btn-reset-save" class="btn btn-sm" style="border-color:#7f1d1d;color:#fca5a5">Resetar Dados Locais</button>
-</div></section><section id="panel-matches" class="menu-panel hidden"><h2 class="st-h">Partidas</h2><div class="hist"><div id="hist-lista"></div><div id="hist-det"></div></div></section><section id="panel-news" class="menu-panel hidden"><div class="st-cab" style="padding:0"><div><h2 class="st-h">Notícias</h2></div></div><div class="st-news"><article class="st-novo"><p id="st-versao" class="st-versao"></p><h3>O que mudou nesta versão</h3><ul><!--NOVIDADES--><li>Sala: até cinco pessoas aparecem juntas no menu. No iPhone, vídeo, som e tela cheia ajustados para o Safari.</li><li>Partida normal com amigos: monte a sala e jogue valendo o rank de verdade, com o nível dos bots ajustado ao rank do grupo. A Personalizada continua, sem rank.</li><li>Mapas mais leves: a placa de vídeo faz bem menos conta para desenhar paredes, chão e madeira, com o mesmo visual.</li><li>15 skins novas de luxo: ouro, mármore, ônix, matelassê e outras, para todas as armas e facas. Rubi, Safira, Esmeralda e Nebulosa agora são só de faca; quem tinha numa arma recebeu uma das novas no lugar.</li><li>Música de vitória nova na Loja: Father Stretch My Hands Pt. 1.</li><li>Online mais firme: a partida não congela quando alguém minimiza o jogo, a conexão direta volta sozinha se cair e mensagens perdidas são reenviadas.</li><li>Fábrica: três caminhões tampavam os corredores que levam aos bombs; agora os caminhos estão abertos. A música do MVP toca igual para todos na sala. A killcam e as falas dos bots saíram.</li><li>Fábrica com pontes rolantes, dutos e sinalização; Nevasca com varais de luzes. No Banco Central os bots agora usam granadas ensaiadas.</li><li>Recargas com mais peso e uma animação própria para AK, M4, AWP e Deagle. Inspeção melhor nas pistolas e armas curtas. Seus companheiros agora falam: militares no CT, ladrões no TR. E o Banco Central ganhou alarme quando a C4 é armada.</li><!--/NOVIDADES--></ul></article><article class="p"><h3>Dois mapas novos: Casario e Santuário</h3><img id="st-news-img" alt="Corvo, personagem do Lite Strike"><p>Uma vila colonial à beira-mar e um templo japonês entre bambus e cerejeiras entram no lugar da Dust2 e da Mirage GO. Conheça as rotas contra bots antes de jogar valendo.</p><button class="btn btn-primary" data-ir="play">Escolher um mapa</button></article><article><h3>Escolha suas teclas</h3><p>Agora dá para trocar cada comando, inclusive para os botões extras do mouse.</p><button class="btn" data-ir="settings">Abrir configurações</button></article><article><h3>Resolução e proporção</h3><p>Jogue em 16:9, 16:10 ou 4:3, com a imagem esticada ou com barras.</p></article><article><h3>Suas preferências ficam salvas</h3><p>Brilho, contraste, qualidade e mira não voltam mais ao padrão quando a página recarrega.</p></article></div></section></main><footer class="statusbar mono"><span id="gpu-status">Ligando a placa de vídeo...</span></footer></div><div id="locker-preview-hud" class="hidden"><div class="row" style="justify-content:space-between;margin-bottom:4px"><strong id="locker-cur-name">AK-47</strong><div class="row" style="gap:6px"><button id="btn-locker-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">🏷️ Oficina</button><button id="btn-locker-inspect" class="btn btn-sm">Inspecionar (F)</button></div></div><div id="locker-cur-skin" style="color:var(--gold);font-size:12px;margin-bottom:4px">Asiimov Cyber</div><div id="locker-stats" class="mono" style="font-size:10px;color:var(--tx2)"></div><div class="row" style="gap:5px;margin-top:8px" id="locker-view-modes"><button class="btn btn-sm active" data-lvm="weapon" style="flex:1;font-size:10.5px;padding:4px 6px">🔫 Só Arma</button><button class="btn btn-sm" data-lvm="hands" style="flex:1;font-size:10.5px;padding:4px 6px">🧤 Com Mãos</button><button class="btn btn-sm" data-lvm="fps" style="flex:1;font-size:10.5px;padding:4px 6px">👁️ 1ª Pessoa</button></div><div id="locker-view-hint" style="font-size:10px;color:var(--tx2);margin-top:5px">Arraste o fundo para girar · [F] Inspecionar</div></div><div id="case-open-overlay" class="hidden"><div style="text-align:center"><div id="co-title" style="font-size:26px;font-weight:900;letter-spacing:.05em;color:#fff">Caixa do CS2</div><div id="co-sub" style="font-size:13px;color:#cbd5e1;margin-top:2px">Girando recipiente... boa sorte!</div></div><div id="co-case-art"></div><div class="case-roulette-wrap"><div class="case-roulette-line"></div><div id="co-track" class="case-roulette-track"></div></div><div id="co-win-box" class="case-win-box hidden"><div id="co-win-rar" class="mono" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">COVERT</div><img id="co-win-img" style="width:260px;height:130px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.75))"><div id="co-win-name" style="font-size:20px;font-weight:900;color:#fff">AK-47 | Asiimov</div><div id="co-win-note" class="mono" style="font-size:11px;color:#4ade80">Adicionada ao seu Inventário!</div><div style="display:flex;gap:10px;margin-top:6px"><button id="btn-co-equip" class="btn btn-primary">EQUIPAR AGORA</button><button id="btn-co-3d" class="btn">INSPECIONAR 3D</button><button id="btn-co-again" class="btn" style="border-color:#4ade80;color:#4ade80">ABRIR OUTRA</button><button id="btn-co-close" class="btn">FECHAR</button></div></div><button id="btn-co-abort" class="btn btn-sm">Cancelar / Fechar</button></div><div id="premier-veto-overlay" class="hidden"><div class="veto-box"><div class="veto-head"><div><div class="veto-title">PREMIER 5v5 · PICK &amp; BAN DE MAPAS</div><div id="veto-sub" style="font-size:12px;color:#9ca3af;margin-top:2px">Sua vez: clique em 1 mapa para BANIR</div></div><div class="veto-stakes"><span id="veto-win-pts" style="color:#4ade80">+320</span><span style="color:#6b7280">/</span><span id="veto-loss-pts" style="color:#f87171">-160</span></div></div><div id="veto-maps" class="veto-maps"></div><div id="veto-side-wrap" class="hidden" style="text-align:center"><div style="font-size:12px;color:#d1d5db;margin-bottom:8px;font-weight:600">Mapa selecionado! Escolha o lado inicial:</div><div class="veto-side-row"><button id="veto-side-ct" class="btn" style="border-color:#5da9e9;color:#5da9e9;min-width:160px">CONTRATERRORISTAS (CT)</button><button id="veto-side-t" class="btn" style="border-color:#e8a838;color:#e8a838;min-width:160px">TERRORISTAS (TR)</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262a34;padding-top:10px"><span id="veto-log" class="mono" style="font-size:11px;color:#9ca3af">MR12 · Primeiro a 13 rounds · Overtime em 12×12</span><button id="veto-cancel" class="btn btn-sm">Cancelar</button></div></div></div><div id="team-select" class="hidden"><div class="ts-top"><div id="ts-timer" class="ts-timer mono">10s</div></div><div class="ts-split"><div id="ts-pick-t" class="ts-side ts-side-t"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg></div><div class="ts-title">TERRORISTAS</div><div id="ts-count-t" class="ts-sub mono">0 jogadores · 4 bots</div><div id="ts-roster-t" class="ts-roster mono"></div><div class="ts-cta">ENTRAR NOS TERRORISTAS [1]</div></div><div id="ts-pick-ct" class="ts-side ts-side-ct"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"/></svg></div><div class="ts-title">CONTRATERRORISTAS</div><div id="ts-count-ct" class="ts-sub mono">0 jogadores · 5 bots</div><div id="ts-roster-ct" class="ts-roster mono"></div><div class="ts-cta">ENTRAR NOS CONTRATERRORISTAS [2]</div></div></div><div class="ts-foot"><span id="ts-map-label" class="mono" style="color:var(--tx2)">MIRAGE SECTOR · 5V5 COMPETITIVE</span><div class="row"><button id="ts-cancel" class="btn btn-sm">Voltar ao menu</button><button id="ts-auto" class="btn btn-sm btn-primary">Escolher por mim</button></div></div></div><div id="buy-overlay" class="hidden"><div class="buy-panel"><div class="buy-head"><div class="mono" style="font-size:18px;font-weight:800;color:var(--gold)" id="buy-cash">$800</div><div class="mono" style="font-size:12px;color:#d1d5db">TEMPO DE COMPRA <strong id="buy-timer-val" style="color:#fff">00:20</strong></div><button id="btn-close-buy" class="btn btn-sm">[ESC / B] Voltar</button></div><div id="buy-grid"></div><div class="buy-foot mono"><span>Clique compra · Botão direito ou [DEL] devolve</span><div class="row" style="gap:6px"><button id="btn-refund" class="btn btn-sm">[DEL] Devolver</button><button id="btn-autobuy" class="btn btn-sm">[F3] Compra automática</button></div></div></div></div><div id="devmode-panel" class="hidden">
+</div></section><section id="panel-matches" class="menu-panel hidden"><h2 class="st-h">Partidas</h2><div class="hist"><div id="hist-lista"></div><div id="hist-det"></div></div></section><section id="panel-news" class="menu-panel hidden"><div class="st-cab" style="padding:0"><div><h2 class="st-h">Notícias</h2></div></div><div class="st-news"><article class="st-novo"><p id="st-versao" class="st-versao"></p><h3>O que mudou nesta versão</h3><ul><!--NOVIDADES--><li>Celular: depois de aplicar as configurações dá para voltar à partida.</li><li>Equipamento, inventário e caixas abrem sem travar.</li><li>Trocar de time com M continua a mesma partida, com o placar e o mapa. Escolher o seu próprio time só fecha a tela.</li><li>iPhone: botões, vida e munição no tamanho certo depois de virar a tela.</li><li>Sala: até cinco pessoas aparecem juntas no menu. No iPhone, vídeo, som e tela cheia ajustados para o Safari.</li><li>Partida normal com amigos: monte a sala e jogue valendo o rank de verdade, com o nível dos bots ajustado ao rank do grupo. A Personalizada continua, sem rank.</li><li>Mapas mais leves: a placa de vídeo faz bem menos conta para desenhar paredes, chão e madeira, com o mesmo visual.</li><li>15 skins novas de luxo: ouro, mármore, ônix, matelassê e outras, para todas as armas e facas. Rubi, Safira, Esmeralda e Nebulosa agora são só de faca; quem tinha numa arma recebeu uma das novas no lugar.</li><li>Música de vitória nova na Loja: Father Stretch My Hands Pt. 1.</li><!--/NOVIDADES--></ul></article><article class="p"><h3>Dois mapas novos: Casario e Santuário</h3><img id="st-news-img" alt="Corvo, personagem do Lite Strike"><p>Uma vila colonial à beira-mar e um templo japonês entre bambus e cerejeiras entram no lugar da Dust2 e da Mirage GO. Conheça as rotas contra bots antes de jogar valendo.</p><button class="btn btn-primary" data-ir="play">Escolher um mapa</button></article><article><h3>Escolha suas teclas</h3><p>Agora dá para trocar cada comando, inclusive para os botões extras do mouse.</p><button class="btn" data-ir="settings">Abrir configurações</button></article><article><h3>Resolução e proporção</h3><p>Jogue em 16:9, 16:10 ou 4:3, com a imagem esticada ou com barras.</p></article><article><h3>Suas preferências ficam salvas</h3><p>Brilho, contraste, qualidade e mira não voltam mais ao padrão quando a página recarrega.</p></article></div></section></main><footer class="statusbar mono"><span id="gpu-status">Ligando a placa de vídeo...</span></footer></div><div id="locker-preview-hud" class="hidden"><div class="row" style="justify-content:space-between;margin-bottom:4px"><strong id="locker-cur-name">AK-47</strong><div class="row" style="gap:6px"><button id="btn-locker-stickers" class="btn btn-sm" style="background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde047">🏷️ Oficina</button><button id="btn-locker-inspect" class="btn btn-sm">Inspecionar (F)</button></div></div><div id="locker-cur-skin" style="color:var(--gold);font-size:12px;margin-bottom:4px">Asiimov Cyber</div><div id="locker-stats" class="mono" style="font-size:10px;color:var(--tx2)"></div><div class="row" style="gap:5px;margin-top:8px" id="locker-view-modes"><button class="btn btn-sm active" data-lvm="weapon" style="flex:1;font-size:10.5px;padding:4px 6px">🔫 Só Arma</button><button class="btn btn-sm" data-lvm="hands" style="flex:1;font-size:10.5px;padding:4px 6px">🧤 Com Mãos</button><button class="btn btn-sm" data-lvm="fps" style="flex:1;font-size:10.5px;padding:4px 6px">👁️ 1ª Pessoa</button></div><div id="locker-view-hint" style="font-size:10px;color:var(--tx2);margin-top:5px">Arraste o fundo para girar · [F] Inspecionar</div></div><div id="case-open-overlay" class="hidden"><div style="text-align:center"><div id="co-title" style="font-size:26px;font-weight:900;letter-spacing:.05em;color:#fff">Caixa do CS2</div><div id="co-sub" style="font-size:13px;color:#cbd5e1;margin-top:2px">Girando recipiente... boa sorte!</div></div><div id="co-case-art"></div><div class="case-roulette-wrap"><div class="case-roulette-line"></div><div id="co-track" class="case-roulette-track"></div></div><div id="co-win-box" class="case-win-box hidden"><div id="co-win-rar" class="mono" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">COVERT</div><img id="co-win-img" style="width:260px;height:130px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.75))"><div id="co-win-name" style="font-size:20px;font-weight:900;color:#fff">AK-47 | Asiimov</div><div id="co-win-note" class="mono" style="font-size:11px;color:#4ade80">Adicionada ao seu Inventário!</div><div style="display:flex;gap:10px;margin-top:6px"><button id="btn-co-equip" class="btn btn-primary">EQUIPAR AGORA</button><button id="btn-co-3d" class="btn">INSPECIONAR 3D</button><button id="btn-co-again" class="btn" style="border-color:#4ade80;color:#4ade80">ABRIR OUTRA</button><button id="btn-co-close" class="btn">FECHAR</button></div></div><button id="btn-co-abort" class="btn btn-sm">Cancelar / Fechar</button></div><div id="premier-veto-overlay" class="hidden"><div class="veto-box"><div class="veto-head"><div><div class="veto-title">PREMIER 5v5 · PICK &amp; BAN DE MAPAS</div><div id="veto-sub" style="font-size:12px;color:#9ca3af;margin-top:2px">Sua vez: clique em 1 mapa para BANIR</div></div><div class="veto-stakes"><span id="veto-win-pts" style="color:#4ade80">+320</span><span style="color:#6b7280">/</span><span id="veto-loss-pts" style="color:#f87171">-160</span></div></div><div id="veto-maps" class="veto-maps"></div><div id="veto-side-wrap" class="hidden" style="text-align:center"><div style="font-size:12px;color:#d1d5db;margin-bottom:8px;font-weight:600">Mapa selecionado! Escolha o lado inicial:</div><div class="veto-side-row"><button id="veto-side-ct" class="btn" style="border-color:#5da9e9;color:#5da9e9;min-width:160px">CONTRATERRORISTAS (CT)</button><button id="veto-side-t" class="btn" style="border-color:#e8a838;color:#e8a838;min-width:160px">TERRORISTAS (TR)</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262a34;padding-top:10px"><span id="veto-log" class="mono" style="font-size:11px;color:#9ca3af">MR12 · Primeiro a 13 rounds · Overtime em 12×12</span><button id="veto-cancel" class="btn btn-sm">Cancelar</button></div></div></div><div id="team-select" class="hidden"><div class="ts-top"><div id="ts-timer" class="ts-timer mono">10s</div></div><div class="ts-split"><div id="ts-pick-t" class="ts-side ts-side-t"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg></div><div class="ts-title">TERRORISTAS</div><div id="ts-count-t" class="ts-sub mono">0 jogadores · 4 bots</div><div id="ts-roster-t" class="ts-roster mono"></div><div class="ts-cta">ENTRAR NOS TERRORISTAS [1]</div></div><div id="ts-pick-ct" class="ts-side ts-side-ct"><div class="ts-emblem"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"/></svg></div><div class="ts-title">CONTRATERRORISTAS</div><div id="ts-count-ct" class="ts-sub mono">0 jogadores · 5 bots</div><div id="ts-roster-ct" class="ts-roster mono"></div><div class="ts-cta">ENTRAR NOS CONTRATERRORISTAS [2]</div></div></div><div class="ts-foot"><span id="ts-map-label" class="mono" style="color:var(--tx2)">MIRAGE SECTOR · 5V5 COMPETITIVE</span><div class="row"><button id="ts-cancel" class="btn btn-sm">Voltar ao menu</button><button id="ts-auto" class="btn btn-sm btn-primary">Escolher por mim</button></div></div></div><div id="buy-overlay" class="hidden"><div class="buy-panel"><div class="buy-head"><div class="mono" style="font-size:18px;font-weight:800;color:var(--gold)" id="buy-cash">$800</div><div class="mono" style="font-size:12px;color:#d1d5db">TEMPO DE COMPRA <strong id="buy-timer-val" style="color:#fff">00:20</strong></div><button id="btn-close-buy" class="btn btn-sm">[ESC / B] Voltar</button></div><div id="buy-grid"></div><div class="buy-foot mono"><span>Clique compra · Botão direito ou [DEL] devolve</span><div class="row" style="gap:6px"><button id="btn-refund" class="btn btn-sm">[DEL] Devolver</button><button id="btn-autobuy" class="btn btn-sm">[F3] Compra automática</button></div></div></div></div><div id="devmode-panel" class="hidden">
   <div class="dm-h"><span>DEVMODE // DEBUG</span><button id="dm-close" class="btn btn-sm" style="padding:1px 6px;font-size:10px">✕</button></div>
   <div class="dm-sec">Visuals (ESP)</div>
   <div class="dm-row"><label><input id="dm-esp" type="checkbox"><span>ESP Boxes + HP + Dist</span></label></div>
@@ -921,7 +929,7 @@ window.CARREGA=(function(){
   <div class="dm-row"><label><input id="dm-norec" type="checkbox"><span>No Recoil / No Spread</span></label></div>
   <div class="dm-row"><label><input id="dm-bhop" type="checkbox"><span>Auto Bhop (Uncapped)</span></label></div>
   <div class="dm-sec">Economia &amp; Skins (Dev)</div><div class="dm-row" style="gap:4px"><button id="dm-add-1k" class="btn btn-sm" style="flex:1;padding:3px 6px;font-size:10px;border-color:#22c55e;color:#4ade80">+$1.000</button><button id="dm-add-10k" class="btn btn-sm" style="flex:1;padding:3px 6px;font-size:10px;border-color:#22c55e;color:#4ade80">+$10.000</button><button id="dm-add-mcash" class="btn btn-sm" style="flex:1;padding:3px 6px;font-size:10px;border-color:#facc15;color:#fde047">$16k Partida</button></div><div class="dm-row" style="gap:4px;margin-top:4px"><select id="dm-skin-wep" style="flex:1"></select><select id="dm-skin-id" style="flex:1"></select></div><div class="dm-row" style="gap:4px;margin-top:4px"><button id="dm-give-skin" class="btn btn-sm" style="flex:1;padding:4px 6px;font-size:10px;border-color:#38bdf8;color:#7dd3fc">Dar &amp; Equipar</button><button id="dm-unlock-all" class="btn btn-sm" style="flex:1;padding:4px 6px;font-size:10px;border-color:#facc15;color:#facc15">Liberar TODAS</button></div>
-  <div style="margin-top:8px;font-size:10px;color:#9ca3af;border-top:1px solid rgba(255,255,255,0.08);padding-top:5px">['] Hide/Show Menu · Arraste o topo p/ mover</div>
+  <div style="margin-top:8px;font-size:10px;color:#9ca3af;border-top:1px solid rgba(255,255,255,0.08);padding-top:5px">[F9] Hide/Show Menu · Arraste o topo p/ mover</div>
 </div><div id="cs2-chat" class="hidden"><div id="cs2-chat-log"></div><div id="cs2-chat-bar" class="hidden"><span id="cs2-chat-scope">TODOS</span><input id="cs2-chat-input" type="text" maxlength="120" autocomplete="off" placeholder="Digite sua mensagem... (Enter p/ enviar, Esc p/ fechar)"></div></div><div id="sticker-overlay" class="hidden"><div id="ring-stage"></div>
 <div id="ring-bar"><button id="ring-view">Lateral</button><button id="ring-fps">Em mãos</button><button id="ring-check">Inspecionar</button></div>
 <div class="stk-panel">
@@ -21239,13 +21247,15 @@ st.lo=d>cutoff+(st.lo?-1:1);
     tx.destroy();
     window.dispatchEvent(new Event("strike-padroes"));
   }
-  miniatura(id, sid) {
+  miniatura(id, sid) { const g = this.miniG(id, sid); let x; do x = g.next(); while (!x.done); return x.value; }
+  // a mesma conta em fatias, para a fila de miniaturas nao segurar a tela
+  *miniG(id, sid) {
     const A = this.D.armas[id];
     if (!A) return null;
     const S = 2, W = 240 * S, H = 120 * S,
       lz = A.hi[2] - A.lo[2], ly = A.hi[1] - A.lo[1],
       esc = Math.min((W * 0.92) / lz, (H * 0.88) / ly),
-      R = this.lateral(id, W, H, esc, A.centro[2], A.centro[1]),
+      R = this._latU && this._latU.id === id && this._latU.p === this._par ? this._latU.R : (this._latU = { id, p: this._par, R: this.lateral(id, W, H, esc, A.centro[2], A.centro[1]) }).R,
       cv = document.createElement("canvas");
     cv.width = W;
     cv.height = H;
@@ -21254,7 +21264,9 @@ st.lo=d>cutoff+(st.lo?-1:1);
       sk = SKINS[sid] || SKINS[0],
       C = [sk.c1, sk.c2, sk.c3].map((h) => [nvLin(h, 0), nvLin(h, 1), nvLin(h, 2)]),
       pat = sk.pat || 0;
+    yield;
     for (let o = 0; o < W * H; o++) {
+      if (o && o % 9600 === 0) yield;
       const m = R.mt[o];
       if (255 === m) continue;
       const P = this.D.pal[m];
@@ -21287,6 +21299,7 @@ st.lo=d>cutoff+(st.lo?-1:1);
       for (let e = 0; e < 3; e++) im.data[4 * o + e] = 255 * Math.pow(Math.min(1, c[e] * l * (1 - 0.3 * me) + sp + 0.012), 1 / 2.2);
       im.data[4 * o + 3] = 255;
     }
+    yield;
     g.putImageData(im, 0, 0);
     const c2 = document.createElement("canvas");
     c2.width = 240;
@@ -28574,6 +28587,7 @@ this.tracers[e]={active:false,owner:-1,wid:"",flash:false,endX:0,endY:0,endZ:0,t
       };
     }
     this.sozinho = !1;
+    this._ladoNovo = "";
     this.difficulty = s || this.save.settings.botDifficulty || "medium";
     const _isOnline = !!(this.net && (this.net.roomCode || this.net.connected || this.net.relayActive));
     const _hum = _isOnline ? this.net.vagasHumanas() : null;
@@ -29089,6 +29103,23 @@ for(const p of this.players){p.radarEvent=null;p.lastRadarSerial=0;p.radarGround
     this.smokeHoleTimers.fill(0);
     if (clearFeed) for (let q = 0; q < this.killFeed.length; q++) this.killFeed[q].active = !1;
   }
+  /* trocar de time sem recomecar: troca de lugar com um bot. Na preparacao vale na hora; com o round correndo, no proximo */
+  trocaLado(L) {
+    const p = this.players[0];
+    if (!isRankedMode(this.mode)) { this._ladoNovo = L; const b = this._fazTroca(); this.respawnDM(p); b && this.respawnDM(b); return; }
+    this._ladoNovo = L;
+    if ("freeze" === this.phase) return this.startRound();
+    this.buyWarn = "Você entra nos " + ("T" === L ? "terroristas" : "contraterroristas") + " no próximo round"; this.buyWarnT = 3;
+  }
+  _fazTroca() {
+    const L = this._ladoNovo, p = this.players[0], V = p.team;
+    this._ladoNovo = ""; this.buyWarnT = 0;
+    if (!L || L === V) return null;
+    const b = this.players.find((q, i) => i && q.active && q.isBot && q.team === L);
+    for (const q of [p, b]) if (q) { q.team = q === p ? L : V; q.alive = !1; q.hasC4 = !1; isRankedMode(this.mode) && (q.cash = Math.max(800, q.cash)); q.botTarget = -1; q.navLen = 0; q.navGoal = -1; q.mapaMem = q.mapaAlvo = null; }
+    for (const q of this.players) q.active && q.isBot && (q.botTarget = -1);
+    return b;
+  }
   startRound() {
     this._rnFeito = this.roundNum;
     if (!this.previa) {
@@ -29152,6 +29183,7 @@ for(const p of this.players){p.radarEvent=null;p.lastRadarSerial=0;p.radarGround
         ? `PRORROGAÇÃO ${this.otNum} · PRIMEIRO A ${this.winTarget} ($10.000)`
         : `PRORROGAÇÃO ${this.otNum} · TROCA DE LADOS ($10.000)`;
     }
+    this._ladoNovo && this._fazTroca();
     if (
       this.net &&
       "host" === this.net.role &&
@@ -37025,6 +37057,41 @@ function drawAlly(g,p,x,y,a,hud){
  g.restore();
 }
 
+  /* fila de miniaturas: a tela abre na hora e os desenhos entram aos poucos, primeiro os que estao a vista */
+  const MINI = { on: !1, g: null, k: "", w: "", s: 0 }, MINI_V = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  function miniSrc(wid, sid) {
+    const u = _THUMB_CACHE[`${wid}_${sid}`];
+    if (u) return `src="${u}"`;
+    MINI.on || ((MINI.on = !0), (MINI.u = 0), setTimeout(miniPasso, 0));
+    return `src="${MINI_V}" data-mini="${wid}_${sid}"`;
+  }
+  function miniPasso() {
+    // aparelho lento passa muito tempo entre uma vez e outra: a fatia cresce junto, senao os desenhos demoram demais
+    const t0 = performance.now(), lim = Math.max(6, Math.min(40, 0.4 * (t0 - (MINI.u || t0)))); MINI.u = t0;
+    do {
+      if (!MINI.g) {
+        const L = document.querySelectorAll("img[data-mini]");
+        if (!L.length) return void (MINI.on = !1);
+        let el = null;
+        for (const x of L) { const b = x.getBoundingClientRect(); if (b.width && b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth) { el = x; break; } }
+        el = el || L[0];
+        const k = (MINI.k = el.dataset.mini), c = k.lastIndexOf("_");
+        MINI.w = k.slice(0, c); MINI.s = +k.slice(c + 1);
+        MINI.g = !_THUMB_CACHE[k] && r && r.novo && r.novo.miniG ? r.novo.miniG(MINI.w, MINI.s) : [][Symbol.iterator]();
+      }
+      let q;
+      try { q = MINI.g.next(); } catch (er) { q = { done: !0 }; }
+      if (q.done) {
+        const k = MINI.k;
+        q.value && !_THUMB_CACHE[k] && (_THUMB_CACHE[k] = RAINBOW === MINI.s ? q.value + "#rainbow" : q.value);
+        let u = MINI_V;
+        try { u = renderWeaponSkinThumb(MINI.w, MINI.s); } catch (er) {}
+        for (const x of document.querySelectorAll(`img[data-mini="${k}"]`)) { x.src = u; x.removeAttribute("data-mini"); }
+        MINI.g = null;
+      }
+    } while (performance.now() - t0 < lim);
+    setTimeout(miniPasso, 8);
+  }
   function renderWeaponSkinThumb(wid, sid) {
     const key = `${wid}_${sid}`;
     if (_THUMB_CACHE[key]) return _THUMB_CACHE[key];
@@ -37787,7 +37854,7 @@ function drawAlly(g,p,x,y,a,hud){
         `<div><div class="cs2-ld-col-h">${title}</div>${arr
           .map((w) => {
             const sk = SKINS[getWeaponSkinId(t, w.id)] || SKINS[0];
-            return `<div class="cs2-ld-slot${_ldSel === w.id ? " active" : ""}" data-ldw="${w.id}" style="border-bottom-color:${_rarCol(sk.rarity)}"><div><div style="font-size:11px;font-weight:700">${w.name}</div><div style="font-size:9.5px;color:#94a3b8">${sk.name}</div></div><img class="cs2-ld-slot-img" src="${renderWeaponSkinThumb(w.id, sk.id)}"></div>`;
+            return `<div class="cs2-ld-slot${_ldSel === w.id ? " active" : ""}" data-ldw="${w.id}" style="border-bottom-color:${_rarCol(sk.rarity)}"><div><div style="font-size:11px;font-weight:700">${w.name}</div><div style="font-size:9.5px;color:#94a3b8">${sk.name}</div></div><img class="cs2-ld-slot-img" ${miniSrc(w.id, sk.id)}></div>`;
           })
           .join("")}</div>`;
       el.innerHTML = mkCol("PISTOLAS", pist) + mkCol("INTERMEDIÁRIAS", mid) + mkCol("RIFLES", rif);
@@ -37830,8 +37897,7 @@ function drawAlly(g,p,x,y,a,hud){
           persistSaveData(t);
           renderCS2Loadout();
         };
-        const thumb=document.createElement("img");
-      thumb.className="skin-preview";thumb.alt="";thumb.src=renderWeaponSkinThumb(w.id,sk.id);b.prepend(thumb);
+        b.insertAdjacentHTML("afterbegin", `<img class="skin-preview" alt="" ${miniSrc(w.id, sk.id)}>`);
       skBox.appendChild(b);
       }
     }
@@ -37876,8 +37942,8 @@ function drawAlly(g,p,x,y,a,hud){
         isTR = "T" === w.team || "BOTH" === w.team;
       const c = document.createElement("div");
       c.className = "cs2-inv-card" + (_invSel === w.id ? " active" : "");
-      const thumb = renderWeaponSkinThumb(w.id, sk.id);
-      c.innerHTML = `<div class="cs2-inv-art"><div class="cs2-inv-dots">${isCT ? '<span class="cs2-dot-ct"></span>' : ""}${isTR ? '<span class="cs2-dot-tr"></span>' : ""}</div><img src="${thumb}" alt="${w.name}"></div><div class="cs2-inv-bar" style="background:${_rarCol(sk.rarity)}"></div><div class="cs2-inv-meta"><div class="cs2-inv-w">${w.name}${"knife" === w.cat && t.loadout.knifeModel === w.id ? " ★" : ""}</div><div class="cs2-inv-s">${sk.name}</div></div>`;
+      const thumb = miniSrc(w.id, sk.id);
+      c.innerHTML = `<div class="cs2-inv-art"><div class="cs2-inv-dots">${isCT ? '<span class="cs2-dot-ct"></span>' : ""}${isTR ? '<span class="cs2-dot-tr"></span>' : ""}</div><img ${thumb} alt="${w.name}"></div><div class="cs2-inv-bar" style="background:${_rarCol(sk.rarity)}"></div><div class="cs2-inv-meta"><div class="cs2-inv-w">${w.name}${"knife" === w.cat && t.loadout.knifeModel === w.id ? " ★" : ""}</div><div class="cs2-inv-s">${sk.name}</div></div>`;
       c.onclick = () => {
         _invSel = w.id;
         if ("knife" === w.cat) {
@@ -38023,7 +38089,7 @@ function drawAlly(g,p,x,y,a,hud){
               }
               const w = WEAPONS[x.wid] || WEAPONS.ak47,
                 sk = SKINS[x.sid] || SKINS[0];
-              return `<div class="cs2-skin-chip" style="border-bottom-color:${x.isGold ? "#ffd700" : _rarCol(sk.rarity)};min-width:162px"><img src="${renderWeaponSkinThumb(w.id, sk.id)}" style="width:128px;height:56px;object-fit:contain;display:block;margin:0 auto 4px"><div style="font-size:11px;font-weight:700">${x.isGold ? "★ " : ""}${w.name}</div><div style="font-size:10px;color:${_rarCol(sk.rarity)}">${sk.name}</div></div>`;
+              return `<div class="cs2-skin-chip" style="border-bottom-color:${x.isGold ? "#ffd700" : _rarCol(sk.rarity)};min-width:162px"><img ${miniSrc(w.id, sk.id)} style="width:128px;height:56px;object-fit:contain;display:block;margin:0 auto 4px"><div style="font-size:11px;font-weight:700">${x.isGold ? "★ " : ""}${w.name}</div><div style="font-size:10px;color:${_rarCol(sk.rarity)}">${sk.name}</div></div>`;
             })
             .join("")
         : `<div style="font-size:11px;color:#94a3b8">Nenhuma caixa aberta ainda — compre uma caixa acima!</div>`;
@@ -38130,7 +38196,7 @@ function drawAlly(g,p,x,y,a,hud){
       if (it.isGold) {
         div.innerHTML = `<div style="font-size:10px;font-weight:800;color:#fde047">★ ITEM ESPECIAL RARO</div><div style="font-size:46px;font-weight:900;color:#facc15;text-shadow:0 0 14px rgba(250,204,21,0.7)">?</div><div style="font-size:10px;color:#fef08a;font-weight:700">FACA / LUVA RARA</div>`;
       } else {
-        div.innerHTML = `<img src="${renderWeaponSkinThumb(w.id, sk.id)}"><div style="text-align:center"><div style="font-size:11px;font-weight:700;color:#fff">${w.name}</div><div style="font-size:9.5px;color:#cbd5e1">${sk.name}</div></div>`;
+        div.innerHTML = `<img ${miniSrc(w.id, sk.id)}><div style="text-align:center"><div style="font-size:11px;font-weight:700;color:#fff">${w.name}</div><div style="font-size:9.5px;color:#cbd5e1">${sk.name}</div></div>`;
       }
       track.appendChild(div);
     }
@@ -38516,6 +38582,7 @@ function drawAlly(g,p,x,y,a,hud){
       }),
       (a.mapId = E.mapId),
       (C = !0),
+      (e("ts-cancel").textContent = "Voltar ao menu"),
       (k = 10),
       e("main-menu").classList.add("hidden"),
       e("locker-preview-hud").classList.add("hidden"),
@@ -38620,7 +38687,19 @@ function drawAlly(g,p,x,y,a,hud){
           : "ENTRAR NOS CONTRATERRORISTAS [2]";
     }
   }
+  /* fecha a escolha de time e volta para a partida que ja esta correndo */
+  function voltaTime() {
+    C = !1; E = null; m = !1;
+    e("team-select").classList.add("hidden");
+    try { const q = prendeMouse(i); q && q.catch && q.catch(() => {}); } catch (er) {}
+  }
   function R(side) {
+    if (a.inMatch && E && E.troca) {
+      voltaTime();
+      if (("T" === side || "CT" === side) && side !== a.players[0].team) a.trocaLado(side);
+      else a._ladoNovo = "";
+      return;
+    }
     if ("T" === side && window.__TS_LOCK_T__) {
       if (window.__TS_LOCK_CT__) return;
       side = "CT";
@@ -39185,6 +39264,7 @@ function drawAlly(g,p,x,y,a,hud){
       R(window.__TS_LOCK_T__ ? "CT" : window.__TS_LOCK_CT__ ? "T" : Math.random() < 0.5 ? "T" : "CT");
     }),
     e("ts-cancel").addEventListener("click", () => {
+      if (a.inMatch && E && E.troca) return voltaTime();
       ((C = !1), e("team-select").classList.add("hidden"), D());
     }));
   e("veto-cancel") &&
@@ -39379,7 +39459,7 @@ function drawAlly(g,p,x,y,a,hud){
   let _tempoP = 0, _tempoN = 0;
   function F(i) {
     window.__cfgS = t.settings;
-    const _lim = a.inMatch ? cfg("fpsMax") || (NO_TOQUE && stHz >= 110 ? 60 : 0) : 0; // celular de 120 Hz: 60 constante esquenta menos que 80 a 110 variando
+    const _lim = cfgP.aberta ? 24 : a.inMatch ? cfg("fpsMax") || (NO_TOQUE && stHz >= 110 ? 60 : 0) : 0; // celular de 120 Hz: 60 constante esquenta menos que 80 a 110 variando
     if (_lim && i > M && i - M < 1000 / _lim - 1.2) return void (t.settings.uncappedFps ? setTimeout(_schedNext, Math.max(0, 1000 / _lim - (i - M) - 2)) : _schedNext());
     _lastFrameTs = performance.now();
     const c = Math.max(0.1, Math.min(100, i - M));
@@ -39397,7 +39477,7 @@ function drawAlly(g,p,x,y,a,hud){
       C &&
         ((k -= b),
         (e("ts-timer").textContent = Math.max(0, Math.ceil(k)) + "s"),
-        k <= 0 && R(t.profile.preferredSide || "CT")),
+        k <= 0 && (a.inMatch && E && E.troca ? voltaTime() : R(t.profile.preferredSide || "CT"))),
       l.open &&
         (!l.custom && !l.dragging && "fps" !== l.viewMode && (l.rotYaw += 0.55 * b),
         l.inspectT > 0 && (l.inspectT = Math.max(0, l.inspectT - b))));
@@ -40426,19 +40506,31 @@ function acceptLookDelta(dx,dy,gain){
       if (
         ((a.keys[t.code] = !0),
         "Space" === t.code && a.inMatch && a.players[0].alive && (a.players[0].jumpBufT = 0.14),
-        "KeyH" === t.code)
+        !1)
       )
-        return void (p = !p);
+        return;
       if (C)
         return void ("Digit1" === t.code
           ? !window.__TS_LOCK_T__ && R("T")
           : "Digit2" === t.code
             ? !window.__TS_LOCK_CT__ && R("CT")
-            : "Escape" === t.code && ((C = !1), e("team-select").classList.add("hidden"), D()));
+            : ("Escape" === t.code || "KeyM" === t.code) && a.inMatch && E && E.troca
+              ? voltaTime()
+              : "Escape" === t.code && ((C = !1), e("team-select").classList.add("hidden"), D()));
       if (!a.inMatch) return;
       if ("KeyM" === t.code) {
-        if ("premier" === a.mode) return;
-        return void P(a.mapId, a.mode, a.botCount, a.difficulty);
+        if ("premier" === a.mode || "training" === a.mode || "practice" === a.mode || "bhop" === a.mode || a.drill || a.previa || cfgP.aberta) return;
+        if (a.net && ("offline" !== a.net.role || a.net.roomCode || a.net.connected)) { a.buyWarn = "Na sala online, o time se escolhe antes da partida"; a.buyWarnT = 2.4; return; }
+        if ("live" !== a.phase && "freeze" !== a.phase && "planted" !== a.phase) return;
+        for (const q in a.keys) a.keys[q] = !1;
+        a.mouseL = a.mouseR = !1; m = h = !1;
+        P(a.mapId, a.mode, a.botCount, a.difficulty);
+        E.troca = !0; e("ts-cancel").textContent = "Voltar para a partida"; window.__TS_LOCK_T__ = window.__TS_LOCK_CT__ = !1;
+        for (const [id, L, n] of [["ts-pick-t", "T", "TERRORISTAS [1]"], ["ts-pick-ct", "CT", "CONTRATERRORISTAS [2]"]]) {
+          const b = e(id), c = b && b.querySelector(".ts-cta"); b && b.classList.remove("ts-locked");
+          c && (c.textContent = a.players[0].team === L ? "CONTINUAR NESTE TIME" : "ENTRAR NOS " + n);
+        }
+        return;
       }
       const s = a.players[0];
       if ("Tab" === t.code) (t.preventDefault(), (d = !0));
@@ -40608,10 +40700,13 @@ function acceptLookDelta(dx,dy,gain){
         crouchOn = !1,
         lockerTouchId = null,
         U = 1;
-      const medida = () => { U = Math.min(1.35 * VP.f, innerHeight / 390, innerWidth / 640); mh.style.setProperty("--u", U + "px"); e("mob-ed").style.zoom = VP.f; joyR = 52 * U; HUD_TOQUE.u = U; };
+      let mW = 0, mH = 0;
+      const medida = () => { mW = innerWidth; mH = innerHeight; U = Math.min(1.35 * VP.f, innerHeight / 390, innerWidth / 640); mh.style.setProperty("--u", U + "px"); e("mob-ed").style.zoom = VP.f; joyR = 52 * U; HUD_TOQUE.u = U; };
       // recorte da tela (notch): empurra o radar e, se faltar largura, empilha os botoes de cima
       const borda = () => { HUD_TOQUE.esq = e("mob-borda").offsetWidth; mh.classList.toggle("estreito", (innerWidth - 2 * HUD_TOQUE.esq) / U < 790); };
       addEventListener("resize", () => { medida(); setTimeout(borda, 300); });
+      // o iPhone avisa que girou antes de trocar o tamanho, e depois nao avisa mais: confere sempre
+      setInterval(() => { (innerWidth !== mW || innerHeight !== mH) && window.dispatchEvent(new Event("resize")); }, 400);
       medida();
       const ICO = {
         mira: '<circle cx="12" cy="12" r="7.200"/><path d="M12 2v5.500M12 16.500V22M2 12h5.500M16.500 12H22"/>',
@@ -41131,14 +41226,10 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
       )
         return;
       if (
-        "'" === ev.key ||
-        '"' === ev.key ||
-        "Backquote" === ev.code ||
-        "Quote" === ev.code ||
-        "Insert" === ev.code ||
         "F9" === ev.code
       ) {
         ev.preventDefault();
+        if (_devVeto()) return;
         if (_fbDev && !_devOn) _devOn = !0;
         _devPanelOpen = !_devPanelOpen;
         syncDev();
@@ -43340,7 +43431,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
   const stTela = () => [Math.round(screen.width * (devicePixelRatio || 1)), Math.round(screen.height * (devicePixelRatio || 1))];
   function stListaRes(asp) {
     const [W, H] = stTela(), nat = W + "x" + H, L = ST_RL.includes(nat) ? [...ST_RL] : [nat, ...ST_RL];
-    const f = L.filter((x) => { const [w, h] = x.split("x").map(Number); return (x === nat || (w <= Math.max(W, 1920) && h <= Math.max(H, 1080))) && ("auto" === asp || "1366x768" === x || stAsp(w, h) === asp); });
+    const f = L.filter((x) => { const [w, h] = x.split("x").map(Number); return (!NO_TOQUE || w * h <= 1.3e6) && (x === nat || (w <= Math.max(W, 1920) && h <= Math.max(H, 1080))) && ("auto" === asp || "1366x768" === x || stAsp(w, h) === asp); });
     f.sort((x, y) => y.split("x")[0] * y.split("x")[1] - x.split("x")[0] * x.split("x")[1]);
     return [["auto", "Automática"], ...f.map((x) => { const [w, h] = x.split("x"), q = stAsp(w, h); return [x, `${w} × ${h}${q && ("auto" === asp || q !== asp) ? "  (" + q + ")" : ""}${x === nat ? "  · nativa" : ""}`]; }), ["custom", "Personalizada"]];
   }
@@ -43351,6 +43442,8 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     else if ("auto" !== re) fx = re.split("x").map(Number);
     // sem resolucao escolhida: usa todos os pontos da tela na proporcao pedida
     else if (ST_ASP[asp]) { const q = ST_ASP[asp]; fx = W / H > q ? [Math.round(H * q * dp), Math.round(H * dp)] : [Math.round(W * dp), Math.round((W / q) * dp)]; }
+    // no celular, uma resolucao maior do que o aparelho aguenta deixava a tela sem responder
+    if (NO_TOQUE && fx && fx[0] * fx[1] > 1.3e6) { const q = Math.sqrt(1.3e6 / (fx[0] * fx[1])); fx = [Math.round(fx[0] * q), Math.round(fx[1] * q)]; }
     r.fixedRes = fx;
     // resolucao escolhida pelo jogador nao e reduzida pelo ajuste automatico
     r.resFixa = "auto" !== re;
@@ -43379,7 +43472,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
   const ST_CFG = {
     video: ["Vídeo", [
       ["Tela", [
-        { n: "Modo de exibição", id: "modo", o: [["janela", "Janela"], ["cheia", "Tela cheia"]], pend: !0, get: () => (document.fullscreenElement ? "cheia" : "janela"), set: (v) => stTelaCheia("cheia" === v) },
+        { n: "Modo de exibição", id: "modo", se: () => !NO_TOQUE, o: [["janela", "Janela"], ["cheia", "Tela cheia"]], pend: !0, get: () => (document.fullscreenElement ? "cheia" : "janela"), set: (v) => stTelaCheia("cheia" === v) },
         { n: "Proporção", id: "aspect", o: [["auto", "Igual à janela"], ["4:3", "4:3"], ["5:4", "5:4"], ["3:2", "3:2"], ["16:10", "16:10"], ["16:9", "16:9"], ["21:9", "21:9 (ultralargo)"]], pend: !0, ...S1("aspect") },
         { n: "Resolução", id: "resolution", o: () => stListaRes(stRasc.aspect ?? stVal("aspect")), pend: !0, ...S1("resolution") },
         { n: "Largura", id: "resW", num: CFG_L.resW, se: () => "custom" === (stRasc.resolution ?? stVal("resolution")), pend: !0, ...S1("resW") },
@@ -43586,7 +43679,19 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
   e("pv-arma").onchange = (ev) => (PREV.arma = ev.target.value);
   function stAbreCfg() { stFoto = stClona(); stRasc = {}; stOuvindo = null; stDesenha(); renderGfxPreview(); renderXhairPreview(); }
   const stTodos = () => Object.values(ST_CFG).flatMap((x) => x[1].flatMap((y) => y[1]));
-  e("sc-aplica").onclick = () => { const r0 = { ...stRasc }; stRasc = {}; for (const o of stTodos()) if (o.id in r0) o.set(r0[o.id]); stResolucao(); persistSaveData(t); setTimeout(() => { stFoto = stClona(); stDesenha(); }, 150); };
+  e("sc-aplica").onclick = () => { const r0 = { ...stRasc }; stRasc = {}; for (const o of stTodos()) if (o.id in r0) o.set(r0[o.id]); stResolucao(); persistSaveData(t); setTimeout(() => { stFoto = stClona(); stDesenha(); }, 150); NO_TOQUE && stConfere(); };
+  // celular: se a resolucao aplicada deixar a imagem quase parada, volta para a automatica em vez de prender o jogador na tela
+  function stConfere() {
+    document.activeElement && document.activeElement.blur && document.activeElement.blur(); scrollTo(0, 0);
+    let n = 0; const t0 = performance.now(), q = () => {
+      if (!r.resFixa || !a.inMatch) return;
+      if (++n < 8 && performance.now() - t0 < 6000) return void requestAnimationFrame(q);
+      if ((performance.now() - t0) / n < 220) return;
+      t.settings.resolution = "auto"; stResolucao(); persistSaveData(t); stFoto = stClona(); stDesenha();
+      avisoSala("Essa resolução ficou pesada para o aparelho. Voltei para a automática.");
+    };
+    requestAnimationFrame(q);
+  }
   e("sc-descarta").onclick = () => { const [cf, ld] = JSON.parse(stFoto); for (const k of Object.keys(t.settings)) delete t.settings[k]; Object.assign(t.settings, cf); t.profile.preferredSide = ld; persistSaveData(t); stReaplica(); stAbreCfg(); };
   e("sc-padrao").onclick = () => { const d = createDefaultSave().settings, s0 = t.settings; for (const k of ["preferredMap", "gameMode", "botDifficulty", "botCount", "wsSignalUrl"]) d[k] = s0[k]; for (const k of Object.keys(s0)) delete s0[k]; Object.assign(s0, d, JSON.parse(JSON.stringify(ST_PADRAO))); stRasc = {}; persistSaveData(t); stReaplica(); stDesenha(); };
   if (NO_TOQUE) {
@@ -43688,6 +43793,7 @@ s0.pitch = Math.max(-1.45, Math.min(1.45, s0.pitch + pitchStep));
     cfgP.fecha = () => {
       if (!cfgP.aberta) return;
       cfgP.ultima = stCat; stCat = cfgP.cat; stOuvindo = null; stRasc = {}; cfgP.aberta = !1;
+      document.activeElement && document.activeElement.blur && document.activeElement.blur(); NO_TOQUE && scrollTo(0, 0);
       ov.classList.add("hidden"); pn.classList.toggle("hidden", cfgP.oculto); lugar.replaceWith(pn);
     };
     e("btn-cfg-partida").onclick = cfgP.abre;
