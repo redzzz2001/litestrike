@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-num" content="117"><meta name="strike-versao" content="20270101035511"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="strike-num" content="118"><meta name="strike-versao" content="20270101040048"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><title>Lite Strike</title><meta name="application-name" content="Lite Strike"><script>
 (async function setupLiteManifest(){
  const url=new URL("./lite-strick.webmanifest?v=3",location.href);
  const link=document.createElement("link");
@@ -759,7 +759,7 @@ html.lite-phone #lite-turn{display:flex;position:fixed;inset:0;z-index:214748364
  }
 })();
 </script>
-</head><body><div id="carrega" role="status" data-total="5279182"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
+</head><body><div id="carrega" role="status" data-total="5281189"><img alt=""><div>Lite Strike</div><div class="b"><i></i></div><small>Baixando o jogo</small></div><script>
 /* Arquivos grandes, fora da pagina: dados/<nome>.js?v=<codigo do conteudo>. O codigo so muda quando o arquivo muda, entao cada um
    e baixado uma vez e fica guardado no aparelho; atualizar o jogo baixa so a pagina. */
 window.DADOS=(function(){
@@ -37725,8 +37725,21 @@ function drawAlly(g,p,x,y,a,hud){
   const ehFaca = (k) => k.startsWith("knife_"), ehGold = (k) => ehFaca(k) || k.startsWith("glove:") || k.endsWith(":" + RAINBOW);
   const rarItem = (k) => (ACES(k) ? RAR_AC[k] : k.startsWith("glove:") ? "Extraordinary" : (SKINS[+k.split(":")[1]] || SKINS[0]).rarity);
   const rarNome = (k) => (k.endsWith(":" + RAINBOW) ? "★ Rainbow" : ehFaca(k) ? "★ Faca" : k.startsWith("glove:") ? "★ Luvas" : _rarLabel(rarItem(k)));
-  const VAL_R = { "Mil-Spec": 70, Restricted: 160, Classified: 420, Covert: 1300, Contraband: 5500 }, VAL_A = { "Mil-Spec": 40, Restricted: 90, Classified: 220, Covert: 650 };
-  const valItem = (k) => { if (ACES(k)) return VAL_A[RAR_AC[k]] || 0; if (k.startsWith("glove:")) return 7500; if (k.endsWith(":" + RAINBOW)) return ehFaca(k) ? 3e4 : 25e3; const v = VAL_R[rarItem(k)] || 0; return ehFaca(k) ? 8000 + v : v; };
+  /* PRECOS. Cada skin tem o seu: FAIXA da raridade (a proxima comeca logo depois do fim da anterior) e lugar dela na fila, da mais simples a mais desejada. A arma multiplica. */
+  const FAIXA = { "Mil-Spec": [45, 110], Restricted: [125, 255], Classified: [285, 620], Covert: [690, 1900], Contraband: [2600, 3600] }, FAIXA_A = { "Mil-Spec": [25, 55], Restricted: [70, 125], Classified: [150, 300], Covert: [380, 800] };
+  const FILA = { "Mil-Spec": [148, 150, 153, 156, 147, 152, 173, 151, 155, 188], Restricted: [136, 144, 161, 182, 167, 146, 126, 184, 186, 160, 185, 139, 172, 175, 134, 149, 154, 145], Classified: [168, 183, 159, 135, 166, 171, 174, 143, 169, 179, 187, 164, 163, 141, 138, 128, 176], Covert: [165, 170, 180, 158, 181, 127, 177, 133, 125, 142, 178, 137, 162], Contraband: [140, 157] };
+  const FILA_F = [...FILA["Mil-Spec"], ...FILA.Restricted, ...FILA.Classified, ...FILA.Covert, ...FILA.Contraband, 132, 131, 130, 129].filter((n) => SKINS[n] && SKINS[n].faca);
+  const PESO = { ak47: 1.2, awp: 1.25, m4a4: 1.15, m4a1s: 1.15, deagle: 1.1, usp: 1.05, glock: 1.05, knife_butterfly: 1.25, knife_karambit: 1.2, knife_m9: 1.05, knife_skeleton: 1, knife_bayonet: 0.9, knife_default: 0.75 }, PESO_C = { rifle: 0.95, sniper: 0.85, pistol: 0.85 };
+  const naFila = (L, n, [a0, b0]) => { const i = L.indexOf(n); return a0 * Math.pow(b0 / a0, L.length > 1 && i >= 0 ? i / (L.length - 1) : 0.5); };
+  const arred = (v) => { const p = v < 200 ? 5 : v < 1000 ? 10 : v < 5000 ? 50 : 100; return Math.max(5, Math.round(v / p) * p); };
+  const _VAL = {}, valItem = (k) => {
+    if (_VAL[k]) return _VAL[k]; const [w, x] = k.split(":"), n = +x; let v = 0;
+    if (ACES(k)) { const r0 = RAR_AC[k]; if (!r0) return 0; v = naFila(Object.keys(RAR_AC).filter((q) => RAR_AC[q] === r0 && q.startsWith(w + ":")), k, FAIXA_A[r0]); }
+    else if ("glove" === w) v = naFila(GLOVES.filter((g) => g.id).map((g) => g.id), n, [4800, 9000]);
+    else if (n === RAINBOW) v = ehFaca(k) ? 3e4 : 25e3;
+    else { const r0 = (SKINS[n] || SKINS[0]).rarity; if (!FAIXA[r0]) return 0; v = (ehFaca(k) ? naFila(FILA_F, n, [5600, 10500]) : naFila(FILA[r0], n, FAIXA[r0])) * (PESO[w] || PESO_C[(WEAPONS[w] || {}).cat] || 0.75); }
+    return (_VAL[k] = arred(v));
+  };
   const nomeItem = (k) => {
     const [w, n] = k.split(":");
     return "glove" === w ? (GLOVES[+n] || GLOVES[0]).name.replace("★ ", "") : "spray" === w ? "Spray | " + (SPRAYS[+n] || SPRAYS[0]).name : "stk" === w ? "Figurinha | " + (+n > 24 ? (SPRAYS[n - 25] || SPRAYS[0]).name : (STICKER_BY_ID[+n] || { name: n }).name) : "chv" === w ? "Chaveiro | " + (atelier.names[+n] || n) : `${(WEAPONS[w] || {}).name} | ${(SKINS[+n] || SKINS[0]).name}`;
@@ -37816,8 +37829,9 @@ function drawAlly(g,p,x,y,a,hud){
   }
   /* preco = valor medio do que sai, com folga de 10% */
   for (const cs of CASES) {
-    const q = grade(cs), V = cs.ac ? VAL_A : VAL_R; let v = RO.reduce((s, x) => s + (q.C[x] || 0) * (V[x] || 0), 0);
-    if (!cs.ac) v = v * (1 - chGold(cs) - chRb(cs)) + chRb(cs) * 25e3 + chGold(cs) * (0.36 * 7500 + 0.64 * (cs.facas.reduce((s, n) => s + valItem("knife_karambit:" + n), 0) / (cs.facas.length || 1)));
+    const q = grade(cs), med = (L) => L.reduce((x, y) => x + y, 0) / (L.length || 1);
+    let v = RO.reduce((x, r0) => x + (q.C[r0] ? q.C[r0] * med(cs.ac ? q.G[r0].map(valItem) : q.G[r0].flatMap((n) => q.armas.map((w) => valItem(w + ":" + n)))) : 0), 0);
+    if (!cs.ac) v = v * (1 - chGold(cs) - chRb(cs)) + chRb(cs) * 25e3 + chGold(cs) * (0.36 * med((cs.luvas || []).map((n) => valItem("glove:" + n))) + 0.64 * med((cs.facas || []).flatMap((n) => KNIFE_MODELS.map((m) => valItem(m.id + ":" + n)))));
     cs.price = Math.round((v * 1.1) / 10) * 10;
   }
   window.__MENU_HERO__ = {
